@@ -1,13 +1,13 @@
 import { useState, type FormEvent } from "react";
+import { Link } from "react-router-dom";
 import styles from "./Reserva.module.scss";
 import { destinos, formatarPreco } from "../../data/destinos";
-
-const EMAIL_AGENCIA = "agenciatravel@gmail.com";
 
 const hoje = () => new Date().toLocaleDateString("en-CA"); // aaaa-mm-dd no fuso local
 
 const Reserva = () => {
-    const [pedido, setPedido] = useState<{ resumo: string[]; link: string } | null>(null);
+    const [pedido, setPedido] = useState<string[] | null>(null);
+    const [enviado, setEnviado] = useState(false);
 
     const enviar = (evento: FormEvent<HTMLFormElement>) => {
         evento.preventDefault();
@@ -20,33 +20,28 @@ const Reserva = () => {
         const pessoas = Number(campo("pessoas"));
         const resumo = [
             `Nome: ${campo("nome")}`,
-            `E-mail: ${campo("email")}`,
             `Telefone: ${campo("telefone")}`,
             `Destino: ${destino.local} (${destino.cidade} - ${destino.uf})`,
             `Data: ${campo("data").split("-").reverse().join("/")}`,
             `Pessoas: ${pessoas}`,
             `Total estimado: ${formatarPreco(destino.preco * pessoas)}`,
         ];
-        const assunto = encodeURIComponent(`Pedido de reserva - ${destino.local}`);
-        const corpo = encodeURIComponent(resumo.join("\n"));
-
-        setPedido({ resumo, link: `mailto:${EMAIL_AGENCIA}?subject=${assunto}&body=${corpo}` });
+        setPedido(resumo);
+        // os dois botões validam o formulário; o value diz qual foi clicado
+        const { submitter } = evento.nativeEvent as SubmitEvent;
+        setEnviado(submitter?.getAttribute("value") === "enviar");
     };
 
     return (
         <section className={styles.reserva} aria-labelledby="titulo-reserva">
             <h1 id="titulo-reserva">Reserva</h1>
-            <p className={styles.intro}>Preencha o pedido e envie para a agência. Preços ilustrativos.</p>
+            <p className={styles.intro}>Faça seu pedido. Preços ilustrativos.</p>
 
             {/* qualquer alteração descarta o resumo antigo */}
             <form onSubmit={enviar} onChange={() => setPedido(null)}>
                 <label>
                     Nome
                     <input name="nome" type="text" autoComplete="name" required />
-                </label>
-                <label>
-                    E-mail
-                    <input name="email" type="email" autoComplete="email" required />
                 </label>
                 <label>
                     Telefone
@@ -69,17 +64,26 @@ const Reserva = () => {
                     Número de pessoas
                     <input name="pessoas" type="number" min={1} max={20} defaultValue={1} required />
                 </label>
-                <button type="submit">Revisar pedido</button>
+                <div className={styles.acoes}>
+                    <button type="submit" value="revisar">Revisar pedido</button>
+                    <button type="submit" value="enviar">Enviar pedido</button>
+                </div>
             </form>
 
             {pedido && (
                 <div className={styles.resumo} role="status">
                     <h2>Confira seu pedido</h2>
                     <ul>
-                        {pedido.resumo.map((linha) => <li key={linha}>{linha}</li>)}
+                        {pedido.map((linha) => <li key={linha}>{linha}</li>)}
                     </ul>
-                    <a href={pedido.link}>Enviar por e-mail</a>
-                    <p>A reserva só vale depois da confirmação da agência.</p>
+                    {/* ainda não há servidor: nada é transmitido, e a mensagem deixa isso claro */}
+                    {enviado && (
+                        <p>
+                            O envio pelo site ainda não está disponível, então a agência não recebeu este pedido.
+                            Fale com a gente pela página <Link to="/contatos">Contatos</Link>.
+                        </p>
+                    )}
+                    {!enviado && <p>A reserva só vale depois da confirmação da agência.</p>}
                 </div>
             )}
         </section>

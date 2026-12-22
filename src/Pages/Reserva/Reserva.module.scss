@@ -51,15 +51,25 @@
     font-size: 16px;
   }
 
-  button,
-  a {
-    height: 50px;
+  .acoes {
+    @include m.flex-center;
+    gap: 12px;
+
+    // dividem toda a largura do formulário
+    button {
+      flex: 1;
+    }
+  }
+
+  button {
+    height: 60px;
+    padding: 0 8px;
     @include m.flex-center;
     border: 0;
     border-radius: 7px;
     background-color: c.$color-primary;
     color: c.$color-white;
-    font-size: 18px;
+    font-size: 16px;
     font-weight: bold;
     text-decoration: none;
     cursor: pointer;
@@ -90,11 +100,20 @@
       font-size: 14px;
       color: c.$color-secondary;
     }
+
+    a {
+      color: c.$color-tertiary;
+      font-weight: bold;
+    }
   }
 
   @include m.from(bp.$breakpoint-sm) {
     h1 {
       font-size: 32px;
+    }
+
+    button {
+      font-size: 20px;
     }
   }
 }
