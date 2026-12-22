@@ -9,8 +9,9 @@
     color: c.$color-white;
     padding: 10px 12px;
     display: flex;
+    flex-direction: column;
     align-items: center;
-    justify-content: space-between;
+    gap: 6px;
     position: fixed;
     top: 0;
 
@@ -25,7 +26,7 @@
 
     nav {
         display: flex;
-        gap: 10px;
+        gap: 12px;
 
         a {
             text-decoration: none;
@@ -41,7 +42,6 @@
 
     @include m.from(bp.$breakpoint-sm) {
         padding-inline: 20px;
-        justify-content: space-around;
 
         img {
             width: 80px;
@@ -51,8 +51,17 @@
             gap: 20px;
 
             a {
-                font-size: 22px;
+                font-size: 18px;
             }
+        }
+    }
+
+    @include m.from(bp.$breakpoint-md) {
+        flex-direction: row;
+        justify-content: space-around;
+
+        nav a {
+            font-size: 22px;
         }
     }
 }

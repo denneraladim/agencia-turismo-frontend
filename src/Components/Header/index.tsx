@@ -13,6 +13,7 @@ const Header = () => {
                 <Link to='/'>Home</Link>
                 <Link to='/sobre'>Sobre</Link>
                 <Link to='/destinos'>Destinos</Link>
+                <Link to='/reserva'>Reserva</Link>
                 <Link to='/contatos'>Contatos</Link>
             </nav>
         </header>
