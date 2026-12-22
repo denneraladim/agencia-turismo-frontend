@@ -6,8 +6,9 @@ import { Link } from "react-router-dom";
 const Header = () => {
     return (
         <header className={styles.header}>
-            
+            <Link to='/' className={styles.logo}>
                 <img src={Logo} alt="Logo da Agência Travel"/>
+            </Link>
             <nav>
                 <Link to='/'>Home</Link>
                 <Link to='/sobre'>Sobre</Link>

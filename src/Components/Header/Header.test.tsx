@@ -15,6 +15,16 @@ describe('Header', () => {
     expect(logo).toBeInTheDocument();
   });
 
+  it('leva para a Home ao clicar na logo', () => {
+    render(
+      <BrowserRouter>
+        <Header />
+      </BrowserRouter>
+    );
+
+    expect(screen.getByRole('link', { name: /logo/i })).toHaveAttribute('href', '/');
+  });
+
   it('renderiza os links de navegação', () => {
     render(
       <BrowserRouter>
