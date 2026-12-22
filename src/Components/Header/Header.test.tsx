@@ -34,6 +34,7 @@ describe('Header', () => {
 
     expect(screen.getByText('Home')).toBeInTheDocument();
     expect(screen.getByText('Sobre')).toBeInTheDocument();
+    expect(screen.getByText('Destinos')).toBeInTheDocument();
     expect(screen.getByText('Contatos')).toBeInTheDocument();
   });
 });

@@ -1,0 +1,76 @@
+@use "../../styles/breakpoints" as bp;
+@use "../../styles/colors" as c;
+@use "../../styles/mixins" as m;
+
+.destinos {
+  width: 100%;
+  flex: 1;
+  @include m.flex-column-align-center;
+  gap: 16px;
+  padding: 20px 16px;
+
+  h1 {
+    font-size: 26px;
+    @include m.text-align(center);
+  }
+
+  .intro {
+    font-size: 14px;
+    line-height: 1.5;
+    color: c.$color-secondary;
+    @include m.text-align(center);
+  }
+
+  .lista {
+    width: 100%;
+    max-width: 1100px;
+    list-style: none;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .card {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    border: 1px solid c.$color-gray;
+    border-top: 6px solid c.$color-primary;
+    border-radius: 7px;
+    padding: 16px;
+
+    h2 {
+      font-size: 18px;
+      color: c.$color-primary;
+    }
+
+    .cidade {
+      font-size: 14px;
+      color: c.$color-secondary;
+    }
+
+    // margem automática alinha os preços no rodapé dos cards da mesma linha
+    .preco {
+      margin-top: auto;
+      font-size: 20px;
+      font-weight: bold;
+      color: c.$color-tertiary;
+    }
+  }
+
+  @include m.from(bp.$breakpoint-sm) {
+    h1 {
+      font-size: 32px;
+    }
+
+    .lista {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @include m.from(bp.$breakpoint-md) {
+    .lista {
+      grid-template-columns: repeat(4, 1fr);
+    }
+  }
+}
