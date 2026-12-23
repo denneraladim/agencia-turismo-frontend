@@ -3,9 +3,11 @@ import { formatarPreco, type Destino } from "../../data/destinos";
 import praia from "../../Pages/img/praia.svg";
 import natureza from "../../Pages/img/natureza.svg";
 import cidadeImg from "../../Pages/img/cidade.svg";
+import historica from "../../Pages/img/historica.svg";
+import serra from "../../Pages/img/serra.svg";
 import styles from "./CardPacote.module.scss";
 
-const imagens: Record<string, string> = { praia, natureza, cidade: cidadeImg };
+const imagens: Record<string, string> = { praia, natureza, cidade: cidadeImg, historica, serra };
 
 const CardPacote = ({ local, cidade, uf, preco, dias, tipo, descricao }: Destino) => (
     <li className={styles.card}>
