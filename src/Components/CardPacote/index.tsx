@@ -24,6 +24,7 @@ import fotoInhotim from "../img/inhotim.png";
 import fotoZoologico from "../img/zoologico bh.png";
 import fotoParque from "../img/parque municipal bh.png";
 import fotoNoronha from "../img/fernando noronha.png";
+import fotoCaboFrio from "../img/cabo frio.png";
 import styles from "./CardPacote.module.scss";
 
 const imagens: Record<string, string> = { praia, natureza, cidade: cidadeImg, historica, serra, canion, inhotim, zoologico, parque };
@@ -44,6 +45,7 @@ const fotos: Record<string, string> = {
     Inhotim: fotoInhotim,
     "Zoológico de BH": fotoZoologico,
     "Parque Municipal": fotoParque,
+    "Cabo Frio": fotoCaboFrio,
     "Fernando de Noronha": fotoNoronha,
 };
 

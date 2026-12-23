@@ -1,5 +1,5 @@
 // ATENÇÃO: preços, durações e textos de exemplo, trocar pelos dados reais da agência
-export const destinos = [
+const lista = [
     { local: "Parque Ibirapuera", cidade: "São Paulo", uf: "SP", preco: 70, dias: 1, tipo: "cidade", descricao: "Passeio pelo parque mais conhecido da capital paulista." },
     { local: "Cataratas do Iguaçu", cidade: "Foz do Iguaçu", uf: "PR", preco: 220, dias: 4, tipo: "natureza", descricao: "Um dos cenários naturais mais famosos do Brasil." },
     { local: "Pão de Açúcar", cidade: "Rio de Janeiro", uf: "RJ", preco: 190, dias: 3, tipo: "cidade", descricao: "Vista da Baía de Guanabara a bordo do bondinho." },
@@ -14,8 +14,12 @@ export const destinos = [
     { local: "Inhotim", cidade: "Brumadinho", uf: "MG", preco: 150, dias: 2, tipo: "inhotim", descricao: "Museu de arte contemporânea a céu aberto, com jardim botânico." },
     { local: "Zoológico de BH", cidade: "Belo Horizonte", uf: "MG", preco: 60, dias: 1, tipo: "zoologico", descricao: "Animais e jardins na região da Pampulha." },
     { local: "Parque Municipal", cidade: "Belo Horizonte", uf: "MG", preco: 50, dias: 1, tipo: "parque", descricao: "Área verde com lago no centro da capital mineira." },
+    { local: "Cabo Frio", cidade: "Cabo Frio", uf: "RJ", preco: 160, dias: 3, tipo: "praia", descricao: "Praias de areia branca, mar azul e o Forte São Mateus." },
     { local: "Fernando de Noronha", cidade: "Fernando de Noronha", uf: "PE", preco: 400, dias: 5, tipo: "praia", descricao: "Arquipélago de águas claras e vida marinha." },
 ];
+
+// Ordem de exibição: alfabética pelo nome do local
+export const destinos = [...lista].sort((a, b) => a.local.localeCompare(b.local, "pt-BR"));
 
 export type Destino = (typeof destinos)[number];
 
