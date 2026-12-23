@@ -1,113 +1,82 @@
-
 # Agencia Turismo React
 
-Aplicação front-end de uma agência de turismo fictícia, desenvolvida com React e TypeScript, com foco em boas práticas de desenvolvimento, componentização, responsividade, testes unitários e acessibilidade básica.
-
-O projeto simula um site institucional com múltiplas páginas, navegação fluida e layout adaptável a diferentes dispositivos.
+Aplicação front-end de uma agência de turismo fictícia, desenvolvida com React e TypeScript, com foco em componentização, responsividade, testes e acessibilidade básica.
 
 🔗 Projeto online: https://agencia-turismo-react.vercel.app/
 
-## Diferenciais do Projeto
-
-- Componentização reutilizável
-
-- Navegação entre páginas com React Router
-
-- Estilização modular com Sass
-
-- Layout responsivo
-
-- Testes unitários com Vitest e React Testing Library
-
-- Código tipado com TypeScript
-
-- Aplicação de princípios básicos de acessibilidade 
-
-
-## Acessibilidade Básica
-
--  A aplicação foi desenvolvida considerando princípios de **acessibilidade básica**, garantindo uma experiência de uso melhor para todos os usuários, inclusive aqueles que utilizam tecnologias assistivas.
-
-### As principais práticas aplicadas incluem:
-
-- **HTML semântico**: uso de header, nav, footer e address  para estrutura clara e interpretação correta por leitores de tela.
-- **Hierarquia de títulos**: estrutura adequada de h1 e h2 para facilitar navegação e compreensão do conteúdo.
-- **Associação de seções aos títulos**: implementação de aria-labelledby.
-- **Links de contato acessíveis**: tel e mailto para fácil utilização em dispositivos móveis e leitores de tela.
-- **Textos alternativos em imagens**: uso de alt descritivo para melhor experiência de leitura.
-- **Conteúdo textual claro**: evita depender exclusivamente de estilos visuais para transmitir informações.
-
- O foco da aplicação é garantir uma **estrutura compreensível, navegável e semântica**, alinhada às melhores práticas de desenvolvimento Front-End.
-
-## Estrutura do Projeto
-
-O projeto segue uma organização baseada em componentes, com separação clara entre páginas, componentes reutilizáveis e estilos globais.
-
-- **components**: Componentes reutilizáveis da aplicação (Header, Footer, Container), cada um com seus próprios estilos e testes.
-- **pages**: Páginas da aplicação (Home, Sobre, Contato, NotFound), organizadas por rota.
-- **styles**: Estilos globais, variáveis de cores e mixins Sass utilizados em toda a aplicação.
-- **App.tsx**: Configuração principal da aplicação e rotas.
-- **main.tsx**: Ponto de entrada do React.
+> Projeto de demonstração: a agência, os preços e os contatos são fictícios, e o formulário de orçamento não envia os dados para nenhum servidor.
 
 ## Funcionalidades
 
-- Navegação entre páginas institucionais (Home, Sobre, Contato e NotFound)
-- Layout responsivo para diferentes tamanhos de tela
-- Estrutura baseada em componentes reutilizáveis
-- Organização de estilos com Sass
-- Componentes cobertos por testes unitários.
+- **Home**: apresentação da agência
+- **Sobre**: informações sobre a agência
+- **Destinos**: cards em ordem alfabética, com foto ou ilustração e preço
+- **Detalhes do destino**: o que está e o que não está incluso no pacote
+- **Orçamento**: formulário com nome, telefone e destino, seguido de uma mensagem de confirmação em modal. Pelo botão "Pedir orçamento" do card, o destino já vem selecionado
+- **Contatos**: telefone e e-mail fictícios
+- **Privacidade**: política de privacidade
+- **Página 404** para endereços inexistentes
+- Menu fixo no topo, com destaque da página atual e versão recolhível no celular
+- Ano do rodapé atualizado automaticamente
 
-##  Tecnologias Utilizadas
+## Tecnologias
 
-- **React**
-- **TypeScript**
-- **Vite**
-- **Sass**
-- **React Router DOM**
-- **Vitest**
-- **React Testing Library**
+- React 19
+- TypeScript
+- Vite 7
+- React Router DOM 7
+- Sass (CSS Modules)
+- Vitest e React Testing Library
 
-## Testes Unitários
+## Como executar
 
-Os testes foram desenvolvidos com Vitest e React Testing Library, com foco no comportamento dos componentes.
+É preciso ter o [Node.js](https://nodejs.org/) 20.19+ ou 22.12+.
 
-Componentes testados:
+```bash
+git clone https://github.com/denneraladim/agencia-turismo-frontend.git
+cd agencia-turismo-frontend
+npm install
+npm run dev
+```
 
-- **Container**: renderização correta dos children
+## Scripts
 
-- **Header**: exibição do logo e links de navegação
+| Comando | O que faz |
+| --- | --- |
+| `npm run dev` | Inicia o servidor de desenvolvimento |
+| `npm run build` | Verifica os tipos e gera a versão de produção |
+| `npm run preview` | Serve a versão de produção localmente |
+| `npm run lint` | Analisa o código com ESLint |
+| `npm run test` | Roda os testes em modo de observação |
+| `npx vitest run` | Roda os testes uma única vez |
 
-- **Footer**: renderização do conteúdo do rodapé
+## Estrutura do projeto
 
-O objetivo é garantir o funcionamento esperado da interface e facilitar a manutenção do código.
+```text
+src/
+├── Components/   componentes reutilizáveis (Header, Footer, Container, Banner, CardPacote, FeedbackModal)
+├── Pages/        uma pasta por página, mais o PageBase (layout comum)
+├── data/         destinos, fotos e dados da agência
+├── styles/       estilos globais, cores, breakpoints e mixins Sass
+├── routes.tsx    rotas da aplicação
+└── main.tsx      ponto de entrada
+```
 
-## Como Executar o Projeto
-    https://github.com/denneraladim/agencia-turismo-react.git
-    npm install
-    npm run dev
+## Testes
 
-## Rodar os Testes Unitários
-    npm run test
-    npm run test:watch (roda os testes em modo observação)
+Os testes cobrem o comportamento de:
+
+- **Container**, **Header** e **Footer**
+- **Destinos**, **Detalhes do destino** e **Orçamento**
+
+## Acessibilidade básica
+
+- HTML semântico (`header`, `nav`, `main`, `footer`, `address`)
+- Hierarquia de títulos
+- Seções associadas aos títulos com `aria-labelledby`
+- Links de contato com `tel:` e `mailto:`
+- Texto alternativo nas imagens
 
 ## Responsividade
 
-O layout foi desenvolvido utilizando media queries para garantir uma boa experiência em dispositivos móveis e adaptação para telas maiores.
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+O layout usa media queries, por meio de mixins Sass, para se adaptar a celulares e telas maiores.
