@@ -1,0 +1,52 @@
+import { Link } from "react-router-dom";
+import Banner from "../../Components/Banner";
+import styles from "./Privacidade.module.scss";
+
+const Privacidade = () => {
+    return (
+        <section className={styles.privacidade}>
+            <Banner titulo="Privacidade" subtitulo="Política de privacidade" />
+
+            <article>
+                <p className={styles.aviso}>
+                    Este é um site fictício, criado para demonstração. A agência não existe,
+                    nenhuma viagem é vendida e os preços e contatos são apenas exemplos.
+                </p>
+
+                <h2>Dados do formulário</h2>
+                <p>
+                    A página de orçamento pede Nome, Telefone e Destino. Essas informações não são
+                    enviadas nem armazenadas: o nome é usado só para montar a mensagem de
+                    confirmação na tela. Ninguém entrará em contato.
+                </p>
+                <p>Recomendamos preencher o formulário com dados inventados.</p>
+
+                <h2>Cookies</h2>
+                <p>Este site não cria cookies e não usa ferramentas de análise ou publicidade.</p>
+
+                <h2>Serviços de terceiros</h2>
+                <p>
+                    As fontes do texto são carregadas do Google Fonts. Ao abrir o site, seu
+                    navegador se conecta aos servidores do Google, que recebem dados técnicos como
+                    o endereço IP.
+                </p>
+
+                <h2>Seus direitos</h2>
+                <p>
+                    A Lei Geral de Proteção de Dados (Lei nº 13.709/2018) garante, entre outros, o
+                    direito de acessar, corrigir e excluir dados pessoais. Como este site não guarda
+                    dados do formulário, não há registros a consultar ou apagar.
+                </p>
+
+                <h2>Contato</h2>
+                <p>
+                    Os canais de demonstração estão na página de <Link to="/contatos">Contatos</Link>.
+                </p>
+
+                <p className={styles.data}>Última atualização: 23 de dezembro de 2026.</p>
+            </article>
+        </section>
+    )
+}
+
+export default Privacidade;

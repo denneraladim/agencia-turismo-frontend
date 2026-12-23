@@ -9,6 +9,7 @@ const links = [
     ["Destinos", "/destinos"],
     ["Orçamento", "/reserva"],
     ["Contatos", "/contatos"],
+    ["Privacidade", "/privacidade"],
 ];
 
 const Header = () => {

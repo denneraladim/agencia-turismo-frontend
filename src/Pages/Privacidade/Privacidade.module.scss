@@ -1,0 +1,38 @@
+@use "../../styles/colors" as c;
+
+.privacidade {
+  width: 100%;
+
+  article {
+    max-width: 70ch;
+    margin: 0 auto;
+    padding: 32px 16px;
+    line-height: 1.6;
+  }
+
+  h2 {
+    margin: 24px 0 8px;
+    font-size: 22px;
+    color: c.$color-primary;
+  }
+
+  p + p {
+    margin-top: 8px;
+  }
+
+  a {
+    color: c.$color-primary;
+    font-weight: bold;
+  }
+
+  .aviso {
+    padding: 16px;
+    border-left: 6px solid c.$color-primary;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+  }
+
+  .data {
+    margin-top: 24px;
+    font-size: 14px;
+  }
+}

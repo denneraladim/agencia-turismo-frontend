@@ -37,6 +37,7 @@ describe('Header', () => {
     expect(screen.getByText('Destinos')).toBeInTheDocument();
     expect(screen.getByText('Orçamento')).toBeInTheDocument();
     expect(screen.getByText('Contatos')).toBeInTheDocument();
+    expect(screen.getByText('Privacidade')).toBeInTheDocument();
   });
 });
 
