@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, NavLink } from "react-router-dom";
 import Logo from "../img/logo.svg";
 import styles from "./Header.module.scss";
 
@@ -33,7 +33,7 @@ const Header = () => {
 
             <nav className={menuAberto ? styles.aberto : undefined}>
                 {links.map(([nome, para]) => (
-                    <Link key={para} to={para} onClick={() => setMenuAberto(false)}>{nome}</Link>
+                    <NavLink key={para} to={para} onClick={() => setMenuAberto(false)}>{nome}</NavLink>
                 ))}
             </nav>
         </header>

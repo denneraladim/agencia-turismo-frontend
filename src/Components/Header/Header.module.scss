@@ -59,6 +59,14 @@
         }
     }
 
+    // Página atual (o NavLink adiciona a classe "active")
+    nav a:global(.active) {
+        color: c.$color-blue-light;
+        text-decoration: underline;
+        text-decoration-thickness: 2px;
+        text-underline-offset: 6px;
+    }
+
     @include m.from(bp.$breakpoint-md) {
         padding-inline: 24px;
 
