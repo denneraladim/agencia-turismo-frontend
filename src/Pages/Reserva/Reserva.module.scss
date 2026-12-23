@@ -61,8 +61,17 @@
 
   // telas largas: duas colunas para o botão caber sem rolar
   @include m.from(bp.$breakpoint-md) {
+    gap: 12px;
+    padding-block: 12px;
+
+    h1 {
+      font-size: 28px;
+    }
+
     form {
       max-width: 660px;
+      gap: 12px;
+      padding-block: 16px;
       display: grid;
       grid-template-columns: 1fr 1fr;
     }

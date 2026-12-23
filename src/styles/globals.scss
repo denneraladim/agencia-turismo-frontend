@@ -11,3 +11,18 @@ body {
 h1, h2, h3 {
     font-family: "Oswald", sans-serif;
 }
+
+
+// Menu + conteúdo + rodapé ocupam no mínimo a tela inteira, sem sobrar rolagem
+#root {
+    min-height: 100vh;
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+}
+
+main {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
