@@ -17,6 +17,13 @@ import fotoGramado from "../img/Gramado.jpg";
 import fotoPantanal from "../img/Pantanal.jpg";
 import fotoLencois from "../img/Lençóis Maranhenses.jpg";
 import fotoJeri from "../img/Jericoacoara.jpg";
+import fotoOuroPreto from "../img/Ouro Preto.jpg";
+import fotoTiradentes from "../img/Tiradentes.jpg";
+import fotoCapitolio from "../img/Capitólio.jpg";
+import fotoInhotim from "../img/Inhotim.jpg";
+import fotoZoologico from "../img/Zoológico de BH.jpg";
+import fotoParque from "../img/Parque Municipal.jpg";
+import fotoNoronha from "../img/Fernando de Noronha.jpg";
 import styles from "./CardPacote.module.scss";
 
 const imagens: Record<string, string> = { praia, natureza, cidade: cidadeImg, historica, serra, canion, inhotim, zoologico, parque };
@@ -31,6 +38,13 @@ const fotos: Record<string, string> = {
     Pantanal: fotoPantanal,
     "Lençóis Maranhenses": fotoLencois,
     Jericoacoara: fotoJeri,
+    "Ouro Preto": fotoOuroPreto,
+    Tiradentes: fotoTiradentes,
+    Capitólio: fotoCapitolio,
+    Inhotim: fotoInhotim,
+    "Zoológico de BH": fotoZoologico,
+    "Parque Municipal": fotoParque,
+    "Fernando de Noronha": fotoNoronha,
 };
 
 const CardPacote = ({ local, cidade, uf, preco, dias, tipo, descricao }: Destino) => (
