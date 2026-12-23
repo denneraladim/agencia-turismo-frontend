@@ -12,8 +12,7 @@
     align-items: center;
     justify-content: space-between;
     padding: 8px 16px;
-    background-color: #fff;
-    border-top: 6px solid c.$color-primary;
+    background-color: c.$color-primary;
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
 
     .logo {
@@ -28,7 +27,7 @@
         background: none;
         border: 0;
         font-size: 28px;
-        color: c.$color-dark;
+        color: c.$color-white;
         cursor: pointer;
     }
 
@@ -52,11 +51,11 @@
         text-transform: uppercase;
         text-align: left;
         text-decoration: none;
-        color: c.$color-dark;
+        color: c.$color-white;
         cursor: pointer;
 
         &:hover {
-            color: c.$color-primary;
+            color: c.$color-blue-light;
         }
     }
 

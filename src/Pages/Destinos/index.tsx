@@ -1,12 +1,11 @@
 import styles from "./Destinos.module.scss";
 import { destinos } from "../../data/destinos";
-import Banner from "../../Components/Banner";
 import CardPacote from "../../Components/CardPacote";
 
 const Destinos = () => {
     return (
         <section className={styles.destinos}>
-            <Banner titulo="Destinos" subtitulo="Pacotes nacionais" />
+            <h1>Destinos</h1>
             <p className={styles.intro}>Preços ilustrativos, consulte a agência.</p>
 
             <ul className={styles.lista}>

@@ -8,6 +8,14 @@
   gap: 24px;
   padding-bottom: 40px;
 
+  h1 {
+    margin-top: 24px;
+    margin-bottom: -16px;
+    font-size: 32px;
+    color: c.$color-primary;
+    @include m.text-align(center);
+  }
+
   .intro {
     font-size: 14px;
     color: c.$color-secondary;
