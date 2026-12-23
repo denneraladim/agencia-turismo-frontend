@@ -52,6 +52,8 @@ const CardPacote = ({ local, cidade, uf, preco, dias, tipo, descricao }: Destino
         <img
             src={fotos[local] ?? imagens[tipo]}
             alt=""
+            loading="lazy"
+            decoding="async"
         />
         <div className={styles.corpo}>
             <h2>{local}</h2>
