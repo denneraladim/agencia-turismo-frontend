@@ -1,3 +1,4 @@
+
 import { Link } from "react-router-dom";
 import Banner from "../../Components/Banner";
 import styles from "./Privacidade.module.scss";

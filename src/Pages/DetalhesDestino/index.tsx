@@ -1,3 +1,4 @@
+
 import { useEffect } from "react";
 import { Link, useParams } from "react-router-dom";
 import { destinos, formatarDuracao, formatarPreco, itensInclusos, itensNaoInclusos, slugDestino } from "../../data/destinos";
