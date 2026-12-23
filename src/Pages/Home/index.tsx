@@ -1,14 +1,24 @@
-import { Link } from "react-router-dom";
+
 import styles from "./Home.module.scss";
-import praia from "../img/praia.svg";
+
+import HomeImage from "../img/airplane-blue.svg";
+import { Link } from "react-router-dom";
 
 const Home = () => {
     return (
-        <section className={styles.hero} style={{ backgroundImage: `url("${praia}")` }}>
-            <h1>Sua próxima viagem começa aqui.</h1>
-            <p>Seja bem-vindo à Agência Travel!</p>
-            <Link to="/destinos">Ver destinos</Link>
+        <section className={styles.home}>
+            <div className={styles.content}>
+                <h1>Bem Vindo <br />
+                    <span>à Nossa Agência</span><br />
+                    Travel</h1>
+                <Link to="/destinos" className={`${styles.btn} ${styles.btn_blue}`}
+                aria-label="Ver destinos"
+                >Ver destinos</Link>
+            </div>
+            <img src={HomeImage} alt="Ilustração de avião azul representando viagens" />
         </section>
+
+
     )
 }
 
