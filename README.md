@@ -6,6 +6,18 @@ Aplicação front-end de uma agência de turismo fictícia, desenvolvida com Rea
 
 > Projeto de demonstração: a agência, os preços e os contatos são fictícios, e o formulário de orçamento não envia os dados para nenhum servidor.
 
+## Tecnologias
+
+Cada item leva à documentação oficial.
+
+- [React 19](https://react.dev/)
+- [TypeScript](https://www.typescriptlang.org/docs/)
+- [Vite 7](https://vite.dev/)
+- [React Router DOM 7](https://reactrouter.com/)
+- [Sass](https://sass-lang.com/documentation/) (CSS Modules)
+- [Vitest](https://vitest.dev/) e [React Testing Library](https://testing-library.com/docs/)
+- [ESLint](https://eslint.org/docs/latest/)
+
 ## Funcionalidades
 
 - **Home**: apresentação da agência, com botão para a página Sobre
@@ -40,16 +52,6 @@ Regras aplicadas na página de detalhes (valores de exemplo):
 - Pacotes com mais de 1 dia incluem hotel e café da manhã
 - Pacotes a partir de 4 dias incluem também almoço e jantar
 - Ingressos e taxas não citados e despesas pessoais não estão inclusos
-
-## Tecnologias
-
-- React 19
-- TypeScript
-- Vite 7
-- React Router DOM 7
-- Sass (CSS Modules)
-- Vitest e React Testing Library
-- ESLint
 
 ## Como executar
 
