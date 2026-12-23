@@ -9,13 +9,27 @@ import canion from "../../Pages/img/canion.svg";
 import inhotim from "../../Pages/img/inhotim.svg";
 import zoologico from "../../Pages/img/zoologico.svg";
 import parque from "../../Pages/img/parque.svg";
+import fotoIbirapuera from "../img/Parque Ibirapuera.jpg";
+import fotoIguacu from "../img/Cataratas do Iguaçu.jpg";
+import fotoPaoDeAcucar from "../img/Pão de Açúcar.jpg";
 import styles from "./CardPacote.module.scss";
 
 const imagens: Record<string, string> = { praia, natureza, cidade: cidadeImg, historica, serra, canion, inhotim, zoologico, parque };
 
+// Destinos com foto própria; os demais usam a ilustração do tipo
+const fotos: Record<string, string> = {
+    "Parque Ibirapuera": fotoIbirapuera,
+    "Cataratas do Iguaçu": fotoIguacu,
+    "Pão de Açúcar": fotoPaoDeAcucar,
+};
+
 const CardPacote = ({ local, cidade, uf, preco, dias, tipo, descricao }: Destino) => (
     <li className={styles.card}>
-        <img src={imagens[tipo]} alt="" />
+        <img
+            src={fotos[local] ?? imagens[tipo]}
+            alt=""
+            style={local === "Cataratas do Iguaçu" ? { objectPosition: "center 40%" } : undefined}
+        />
         <div className={styles.corpo}>
             <h2>{local}</h2>
             <p>{cidade} - {uf}</p>
