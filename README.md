@@ -8,16 +8,38 @@ Aplicação front-end de uma agência de turismo fictícia, desenvolvida com Rea
 
 ## Funcionalidades
 
-- **Home**: apresentação da agência
+- **Home**: apresentação da agência, com botão para a página Sobre
 - **Sobre**: informações sobre a agência
-- **Destinos**: cards em ordem alfabética, com foto e preço
-- **Detalhes do destino**: o que está e o que não está incluso no pacote
+- **Destinos**: 16 cards em ordem alfabética, com foto, cidade, duração, preço e os botões "Saiba mais" e "Pedir orçamento"
+- **Detalhes do destino**: descrição, o que está e o que não está incluso no pacote e botão para voltar aos destinos
 - **Orçamento**: formulário com nome, telefone e destino, seguido de uma mensagem de confirmação em modal. Pelo botão "Pedir orçamento" do card, o destino já vem selecionado
-- **Contatos**: telefone e e-mail fictícios
-- **Privacidade**: política de privacidade
+- **Contatos**: horário de atendimento, telefone e e-mail fictícios
+- **Privacidade**: explica o que é feito com os dados do formulário
 - **Página 404** para endereços inexistentes
 - Menu fixo no topo, com destaque da página atual e versão recolhível no celular
 - Ano do rodapé atualizado automaticamente
+
+## Rotas
+
+| Endereço | Página |
+| --- | --- |
+| `/` | Home |
+| `/sobre` | Sobre |
+| `/destinos` | Destinos |
+| `/destinos/:slug` | Detalhes do destino (ex.: `/destinos/ouro-preto`) |
+| `/reserva` | Orçamento |
+| `/contatos` | Contatos |
+| `/privacidade` | Privacidade |
+| endereço inexistente | Página 404 |
+
+## Pacotes
+
+Regras aplicadas na página de detalhes (valores de exemplo):
+
+- Todos incluem transporte de ida e volta, passeios, guia de turismo e seguro viagem
+- Pacotes com mais de 1 dia incluem hotel e café da manhã
+- Pacotes a partir de 4 dias incluem também almoço e jantar
+- Ingressos e taxas não citados e despesas pessoais não estão inclusos
 
 ## Tecnologias
 
@@ -27,6 +49,7 @@ Aplicação front-end de uma agência de turismo fictícia, desenvolvida com Rea
 - React Router DOM 7
 - Sass (CSS Modules)
 - Vitest e React Testing Library
+- ESLint
 
 ## Como executar
 
@@ -48,6 +71,7 @@ npm run dev
 | `npm run preview` | Serve a versão de produção localmente |
 | `npm run lint` | Analisa o código com ESLint |
 | `npm run test` | Roda os testes em modo de observação |
+| `npm run test:watch` | Mesmo que o anterior, com o modo de observação explícito |
 | `npx vitest run` | Roda os testes uma única vez |
 
 ## Estrutura do projeto
@@ -58,9 +82,18 @@ src/
 ├── Pages/        uma pasta por página, mais o PageBase (layout comum)
 ├── data/         destinos, fotos e dados da agência
 ├── styles/       estilos globais, cores, breakpoints e mixins Sass
+├── App.tsx       componente raiz
 ├── routes.tsx    rotas da aplicação
 └── main.tsx      ponto de entrada
 ```
+
+## Como adicionar um destino
+
+1. Inclua o destino na lista de [src/data/destinos.ts](src/data/destinos.ts)
+2. Coloque a foto em `src/Components/img/`
+3. Importe a foto em [src/data/fotos.ts](src/data/fotos.ts), usando como chave o mesmo nome do campo `local`
+
+O card, a página de detalhes e a opção no formulário de orçamento são criados automaticamente.
 
 ## Testes
 
@@ -75,7 +108,10 @@ Os testes cobrem o comportamento de:
 - Hierarquia de títulos
 - Seções associadas aos títulos com `aria-labelledby`
 - Links de contato com `tel:` e `mailto:`
-- Texto alternativo nas imagens
+- Texto alternativo nas imagens informativas (as fotos dos destinos são decorativas)
+- Texto oculto que identifica o destino em cada botão "Saiba mais"
+- Botão do menu com `aria-label` e `aria-expanded`
+- Modal de confirmação com `role="dialog"`, que fecha com a tecla Esc
 
 ## Responsividade
 
