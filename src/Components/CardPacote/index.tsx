@@ -52,7 +52,6 @@ const CardPacote = ({ local, cidade, uf, preco, dias, tipo, descricao }: Destino
         <img
             src={fotos[local] ?? imagens[tipo]}
             alt=""
-            style={local === "Cataratas do Iguaçu" ? { objectPosition: "center 40%" } : undefined}
         />
         <div className={styles.corpo}>
             <h2>{local}</h2>
