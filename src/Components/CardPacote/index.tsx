@@ -12,6 +12,11 @@ import parque from "../../Pages/img/parque.svg";
 import fotoIbirapuera from "../img/Parque Ibirapuera.jpg";
 import fotoIguacu from "../img/Cataratas do Iguaçu.jpg";
 import fotoPaoDeAcucar from "../img/Pão de Açúcar.jpg";
+import fotoCopacabana from "../img/Copacabana.jpg";
+import fotoGramado from "../img/Gramado.jpg";
+import fotoPantanal from "../img/Pantanal.jpg";
+import fotoLencois from "../img/Lençóis Maranhenses.jpg";
+import fotoJeri from "../img/Jericoacoara.jpg";
 import styles from "./CardPacote.module.scss";
 
 const imagens: Record<string, string> = { praia, natureza, cidade: cidadeImg, historica, serra, canion, inhotim, zoologico, parque };
@@ -21,6 +26,11 @@ const fotos: Record<string, string> = {
     "Parque Ibirapuera": fotoIbirapuera,
     "Cataratas do Iguaçu": fotoIguacu,
     "Pão de Açúcar": fotoPaoDeAcucar,
+    "Praia de Copacabana": fotoCopacabana,
+    Gramado: fotoGramado,
+    Pantanal: fotoPantanal,
+    "Lençóis Maranhenses": fotoLencois,
+    Jericoacoara: fotoJeri,
 };
 
 const CardPacote = ({ local, cidade, uf, preco, dias, tipo, descricao }: Destino) => (
