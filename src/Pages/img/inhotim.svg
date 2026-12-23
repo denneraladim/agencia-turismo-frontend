@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400" preserveAspectRatio="xMidYMid slice">
+<rect width="600" height="400" fill="#a9dcf5"/><circle cx="520" cy="60" r="32" fill="#ffe27a"/>
+<path fill="#5f9a6b" d="M0 220q150-80 300-20t300-30v230H0z"/><path fill="#7cb46b" d="M0 290h600v110H0z"/>
+<ellipse cx="420" cy="345" rx="160" ry="32" fill="#4bb6d6"/>
+<path fill="#fbf6ea" d="M180 180h200v105H180z"/><path fill="#d9d2c3" d="M165 165h230v18H165z"/><path fill="#3d5a80" d="M200 205h160v80H200z"/>
+<path stroke="#fbf6ea" stroke-width="5" d="M240 205v80M280 205v80M320 205v80"/>
+<g fill="#e5533d"><path d="M430 215h50v80h-50z"/></g><path fill="#f2b134" d="M480 240h45v55h-45z"/><path fill="#3d5a80" d="M452 180h40v35h-40z"/>
+<g stroke="#7a5a3a" stroke-width="10" fill="none"><path d="M80 330V170M130 345V220M545 300V190"/></g>
+<g stroke="#27553f" stroke-width="12" fill="none" stroke-linecap="round"><path d="M80 170q-30-30-60-5M80 170q30-35 65-10M80 170q-5-40-35-50M80 170q10-40 40-48M130 220q-25-22-48-4M130 220q25-28 50-6M545 190q-28-25-52-2M545 190q25-28 50-8M545 190q0-35 25-45"/></g>
+</svg>

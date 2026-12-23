@@ -5,9 +5,13 @@ import natureza from "../../Pages/img/natureza.svg";
 import cidadeImg from "../../Pages/img/cidade.svg";
 import historica from "../../Pages/img/historica.svg";
 import serra from "../../Pages/img/serra.svg";
+import canion from "../../Pages/img/canion.svg";
+import inhotim from "../../Pages/img/inhotim.svg";
+import zoologico from "../../Pages/img/zoologico.svg";
+import parque from "../../Pages/img/parque.svg";
 import styles from "./CardPacote.module.scss";
 
-const imagens: Record<string, string> = { praia, natureza, cidade: cidadeImg, historica, serra };
+const imagens: Record<string, string> = { praia, natureza, cidade: cidadeImg, historica, serra, canion, inhotim, zoologico, parque };
 
 const CardPacote = ({ local, cidade, uf, preco, dias, tipo, descricao }: Destino) => (
     <li className={styles.card}>
@@ -16,7 +20,7 @@ const CardPacote = ({ local, cidade, uf, preco, dias, tipo, descricao }: Destino
             <h2>{local}</h2>
             <p>{cidade} - {uf}</p>
             <p>{descricao}</p>
-            <p>{dias === 1 ? "1 dia" : `${dias} dias e ${dias - 1} noites`}</p>
+            <p>{dias === 1 ? "1 dia" : `${dias} dias e ${dias - 1} ${dias === 2 ? "noite" : "noites"}`}</p>
             <p>A partir de: <strong>{formatarPreco(preco)}</strong></p>
             <Link to={`/reserva?destino=${encodeURIComponent(local)}`}>Pedir orçamento</Link>
         </div>

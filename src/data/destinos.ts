@@ -10,7 +10,10 @@ export const destinos = [
     { local: "Gramado", cidade: "Gramado", uf: "RS", preco: 110, dias: 4, tipo: "serra", descricao: "Arquitetura europeia, chocolate e clima de serra." },
     { local: "Ouro Preto", cidade: "Ouro Preto", uf: "MG", preco: 140, dias: 3, tipo: "historica", descricao: "Centro histórico barroco, Patrimônio Mundial da UNESCO." },
     { local: "Tiradentes", cidade: "Tiradentes", uf: "MG", preco: 130, dias: 3, tipo: "historica", descricao: "Cidade histórica charmosa, com boa gastronomia e a Serra de São José." },
-    { local: "Capitólio", cidade: "Capitólio", uf: "MG", preco: 170, dias: 3, tipo: "natureza", descricao: "Cânions, cachoeiras e passeios de lancha no Lago de Furnas." },
+    { local: "Capitólio", cidade: "Capitólio", uf: "MG", preco: 170, dias: 3, tipo: "canion", descricao: "Cânions, cachoeiras e passeios de lancha no Lago de Furnas." },
+    { local: "Inhotim", cidade: "Brumadinho", uf: "MG", preco: 150, dias: 2, tipo: "inhotim", descricao: "Museu de arte contemporânea a céu aberto, com jardim botânico." },
+    { local: "Zoológico de BH", cidade: "Belo Horizonte", uf: "MG", preco: 60, dias: 1, tipo: "zoologico", descricao: "Animais e jardins na região da Pampulha." },
+    { local: "Parque Municipal", cidade: "Belo Horizonte", uf: "MG", preco: 50, dias: 1, tipo: "parque", descricao: "Área verde com lago no centro da capital mineira." },
     { local: "Fernando de Noronha", cidade: "Fernando de Noronha", uf: "PE", preco: 400, dias: 5, tipo: "praia", descricao: "Arquipélago de águas claras e vida marinha." },
 ];
 
