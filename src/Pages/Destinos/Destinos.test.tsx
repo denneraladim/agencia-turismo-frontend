@@ -7,7 +7,7 @@ describe('Destinos', () => {
   it('mostra nome do local, cidade e preço em cada card', () => {
     render(<Destinos />, { wrapper: MemoryRouter });
 
-    expect(screen.getAllByRole('listitem')).toHaveLength(10);
+    expect(screen.getAllByRole('listitem')).toHaveLength(12);
 
     const card = screen.getByRole('heading', { name: 'Parque Ibirapuera' }).closest('li')!;
     expect(within(card).getByText('São Paulo - SP')).toBeInTheDocument();

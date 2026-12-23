@@ -6,13 +6,13 @@ import Reserva from './index';
 describe('Reserva', () => {
   it('pede nome, telefone e destino e confirma o pedido em um modal', () => {
     render(
-      <MemoryRouter initialEntries={['/reserva?destino=Pelourinho']}>
+      <MemoryRouter initialEntries={['/reserva?destino=Gramado']}>
         <Reserva />
       </MemoryRouter>
     );
 
     expect(screen.getAllByRole('textbox')).toHaveLength(2);
-    expect(screen.getByLabelText('Destino')).toHaveValue('Pelourinho');
+    expect(screen.getByLabelText('Destino')).toHaveValue('Gramado');
 
     fireEvent.change(screen.getByLabelText('Nome'), { target: { value: 'Cliente Teste' } });
     fireEvent.change(screen.getByLabelText('Telefone'), { target: { value: '(31) 90000-0000' } });
