@@ -17,13 +17,13 @@ const DetalhesDestino = () => {
 
     if (!destino) return <NotFound />;
 
-    const { local, cidade, uf, preco, dias, tipo, descricao } = destino;
+    const { local, cidade, uf, preco, dias, descricao } = destino;
 
     return (
         <section className={styles.detalhes}>
             <Link to="/destinos" className={styles.voltar}>← Voltar aos destinos</Link>
 
-            <img src={fotoDestino(local, tipo)} alt="" />
+            <img src={fotoDestino(local)} alt="" />
 
             <div>
                 <h1>{local}</h1>

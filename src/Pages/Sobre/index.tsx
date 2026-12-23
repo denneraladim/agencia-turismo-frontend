@@ -1,7 +1,7 @@
 
 import styles from "./Sobre.module.scss";
 
-import SobreEmpresa from "../img/undraw_team-work_i1f3.svg";
+import SobreEmpresa from "../img/equipe.svg";
 
 const Sobre = () => {
   return (

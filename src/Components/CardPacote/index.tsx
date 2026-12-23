@@ -4,10 +4,10 @@ import { formatarDuracao, formatarPreco, slugDestino, type Destino } from "../..
 import { fotoDestino } from "../../data/fotos";
 import styles from "./CardPacote.module.scss";
 
-const CardPacote = ({ local, cidade, uf, preco, dias, tipo, descricao }: Destino) => (
+const CardPacote = ({ local, cidade, uf, preco, dias, descricao }: Destino) => (
     <li className={styles.card}>
         <img
-            src={fotoDestino(local, tipo)}
+            src={fotoDestino(local)}
             alt=""
             loading="lazy"
             decoding="async"

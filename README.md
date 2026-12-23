@@ -10,7 +10,7 @@ Aplicação front-end de uma agência de turismo fictícia, desenvolvida com Rea
 
 - **Home**: apresentação da agência
 - **Sobre**: informações sobre a agência
-- **Destinos**: cards em ordem alfabética, com foto ou ilustração e preço
+- **Destinos**: cards em ordem alfabética, com foto e preço
 - **Detalhes do destino**: o que está e o que não está incluso no pacote
 - **Orçamento**: formulário com nome, telefone e destino, seguido de uma mensagem de confirmação em modal. Pelo botão "Pedir orçamento" do card, o destino já vem selecionado
 - **Contatos**: telefone e e-mail fictícios

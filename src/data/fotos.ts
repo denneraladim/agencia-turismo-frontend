@@ -1,12 +1,3 @@
-import praia from "../Pages/img/praia.svg";
-import natureza from "../Pages/img/natureza.svg";
-import cidadeImg from "../Pages/img/cidade.svg";
-import historica from "../Pages/img/historica.svg";
-import serra from "../Pages/img/serra.svg";
-import canion from "../Pages/img/canion.svg";
-import inhotim from "../Pages/img/inhotim.svg";
-import zoologico from "../Pages/img/zoologico.svg";
-import parque from "../Pages/img/parque.svg";
 import fotoIbirapuera from "../Components/img/Parque Ibirapuera.png";
 import fotoIguacu from "../Components/img/Cataratas do Iguaçu.png";
 import fotoPaoDeAcucar from "../Components/img/Pão Açúcar.png";
@@ -24,9 +15,7 @@ import fotoParque from "../Components/img/parque municipal bh.png";
 import fotoNoronha from "../Components/img/fernando noronha.png";
 import fotoCaboFrio from "../Components/img/cabo frio.png";
 
-const imagens: Record<string, string> = { praia, natureza, cidade: cidadeImg, historica, serra, canion, inhotim, zoologico, parque };
-
-// Destinos com foto própria; os demais usam a ilustração do tipo
+// Cada destino precisa de uma foto aqui
 const fotos: Record<string, string> = {
     "Parque Ibirapuera": fotoIbirapuera,
     "Cataratas do Iguaçu": fotoIguacu,
@@ -46,4 +35,4 @@ const fotos: Record<string, string> = {
     "Fernando de Noronha": fotoNoronha,
 };
 
-export const fotoDestino = (local: string, tipo: string) => fotos[local] ?? imagens[tipo];
+export const fotoDestino = (local: string) => fotos[local];
