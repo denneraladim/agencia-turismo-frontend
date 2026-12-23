@@ -1,20 +1,24 @@
-import { Outlet } from "react-router-dom"
+import { useEffect } from "react"
+import { Outlet, useLocation } from "react-router-dom"
 import Container from "../../Components/Container"
 import Header from "../../Components/Header"
 import Footer from "../../Components/Footer"
 
 const PageBase = () => {
-    return (
-       <>
-  <Header />
-  <main>
-    <Container>
-      <Outlet />
-    </Container>
-  </main>
-  <Footer />
-</>
+    const { pathname } = useLocation();
+    // cada página nova começa do topo
+    useEffect(() => { document.documentElement.scrollTop = 0; }, [pathname]);
 
+    return (
+        <>
+            <Header />
+            <main>
+                <Container>
+                    <Outlet />
+                </Container>
+            </main>
+            <Footer />
+        </>
     )
 }
 

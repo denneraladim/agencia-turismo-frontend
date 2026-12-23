@@ -1,19 +1,6 @@
-@use "../../styles/breakpoints" as bp;
-@use "../../styles/mixins" as m;
-
 .container {
     width: 100%;
-    min-height: 100vh;
-    @include m.flex-column-align-center;
-    // reserva o espaço do header e do footer fixos
-    padding-block: 89px 50px;
-    gap: 16px;
-
-    @include m.from(bp.$breakpoint-sm) {
-        padding-block: 105px 50px;
-    }
-
-    @include m.from(bp.$breakpoint-md) {
-        padding-block: 77px 50px;
-    }
+    min-height: 80vh;
+    display: flex;
+    flex-direction: column;
 }

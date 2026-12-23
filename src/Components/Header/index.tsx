@@ -1,23 +1,42 @@
-import Logo from "../img/logo.svg";
-
-import styles from "./Header.module.scss";
+import { useState } from "react";
 import { Link } from "react-router-dom";
+import Logo from "../img/logo-escuro.svg";
+import styles from "./Header.module.scss";
+
+const links = [
+    ["Home", "/"],
+    ["Sobre", "/sobre"],
+    ["Destinos", "/destinos"],
+    ["Orçamento", "/reserva"],
+    ["Contatos", "/contatos"],
+];
 
 const Header = () => {
+    const [menuAberto, setMenuAberto] = useState(false);
+
     return (
         <header className={styles.header}>
-            <Link to='/' className={styles.logo}>
-                <img src={Logo} alt="Logo da Agência Travel"/>
+            <Link to="/" className={styles.logo} onClick={() => setMenuAberto(false)}>
+                <img src={Logo} alt="Logo da Agência Travel" />
             </Link>
-            <nav>
-                <Link to='/'>Home</Link>
-                <Link to='/sobre'>Sobre</Link>
-                <Link to='/destinos'>Destinos</Link>
-                <Link to='/reserva'>Reserva</Link>
-                <Link to='/contatos'>Contatos</Link>
+
+            <button
+                type="button"
+                className={styles.hamburguer}
+                aria-label="Menu"
+                aria-expanded={menuAberto}
+                onClick={() => setMenuAberto(!menuAberto)}
+            >
+                ☰
+            </button>
+
+            <nav className={menuAberto ? styles.aberto : undefined}>
+                {links.map(([nome, para]) => (
+                    <Link key={para} to={para} onClick={() => setMenuAberto(false)}>{nome}</Link>
+                ))}
             </nav>
         </header>
-    )
-}
+    );
+};
 
 export default Header;

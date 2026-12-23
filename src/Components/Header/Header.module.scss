@@ -4,64 +4,78 @@
 
 .header {
     width: 100%;
-    min-height: 50px;
-    background-color: c.$color-primary;
-    color: c.$color-white;
-    padding: 10px 12px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 6px;
-    position: fixed;
+    position: sticky;
     top: 0;
+    z-index: 10;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    padding: 8px 16px;
+    background-color: #fff;
+    border-top: 6px solid c.$color-primary;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
 
     .logo {
         display: flex;
-        flex-shrink: 0;
     }
 
     img {
-        width: 64px;
+        width: 80px;
+    }
+
+    .hamburguer {
+        background: none;
+        border: 0;
+        font-size: 28px;
+        color: c.$color-dark;
+        cursor: pointer;
     }
 
     nav {
-        display: flex;
-        gap: 12px;
+        display: none;
+        width: 100%;
+        flex-direction: column;
 
-        a {
-            text-decoration: none;
-            color: c.$color-white;
-            font-weight: bold;
-            font-size: 14px;
-
-            &:hover {
-                color: c.$color-blue-light;
-            }
+        &.aberto {
+            display: flex;
         }
     }
 
-    @include m.from(bp.$breakpoint-sm) {
-        padding-inline: 20px;
+    nav a {
+        display: block;
+        padding: 10px 8px;
+        border: 0;
+        background: none;
+        font-family: "Oswald", sans-serif;
+        font-size: 17px;
+        text-transform: uppercase;
+        text-align: left;
+        text-decoration: none;
+        color: c.$color-dark;
+        cursor: pointer;
+
+        &:hover {
+            color: c.$color-primary;
+        }
+    }
+
+    @include m.from(bp.$breakpoint-md) {
+        padding-inline: 24px;
 
         img {
             width: 80px;
         }
 
-        nav {
-            gap: 20px;
-
-            a {
-                font-size: 18px;
-            }
+        .hamburguer {
+            display: none;
         }
-    }
 
-    @include m.from(bp.$breakpoint-md) {
-        flex-direction: row;
-        justify-content: space-around;
-
-        nav a {
-            font-size: 22px;
+        nav {
+            display: flex;
+            width: auto;
+            flex-direction: row;
+            align-items: center;
         }
     }
 }

@@ -1,0 +1,21 @@
+@use "../../styles/colors" as c;
+@use "../../styles/mixins" as m;
+
+.banner {
+    width: 100%;
+    min-height: 220px;
+    @include m.flex-center-column;
+    @include m.text-align(center);
+    padding: 24px 16px;
+    background-color: c.$color-dark;
+    color: #fff;
+
+    h1 {
+        font-size: 40px;
+        text-transform: uppercase;
+    }
+
+    p {
+        font-size: 20px;
+    }
+}

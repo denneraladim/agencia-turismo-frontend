@@ -1,33 +1,32 @@
+import { Link } from "react-router-dom";
+import Banner from "../../Components/Banner";
+import { agencia } from "../../data/agencia";
 import styles from "./Contatos.module.scss";
-
-import ContatosImg from "../img/contact.svg";
 
 const Contatos = () => {
     return (
-        <section className={styles.contatos} aria-labelledby="titulo-contatos">
-        <h1 id="titulo-contatos">Contatos</h1>
+        <section className={styles.contatos}>
+            <Banner titulo="Contato" subtitulo="Fale conosco" />
 
-        <p>
-          <strong>Horário de Funcionamento:</strong><br />
-          <span>Segunda à Sexta Feira, das 09h às 18h</span>
-       </p>
-        
+            <address>
+                <div className={styles.bloco}>
+                    <h2>Horário</h2>
+                    <p>Segunda a sexta, das 09h às 18h</p>
+                </div>
+                <div className={styles.bloco}>
+                    <h2>Telefone</h2>
+                    <a href="tel:+5531999990000">{agencia.telefone}</a>
+                </div>
+                <div className={styles.bloco}>
+                    <h2>E-mail</h2>
+                    <a href={`mailto:${agencia.email}`}>{agencia.email}</a>
+                </div>
+            </address>
 
-        <address>
-           <p className={styles.telefone}>
-          Telefone: <a href="tel:+5531999990000">(31) 99999-0000</a>
-        </p>
-         <p className={styles.email}>
-          E-mail: <a href="mailto:agenciatravel@gmail.com">
-            agenciatravel@gmail.com
-          </a>
-        </p>
-        </address>
-
-       <img 
-       src={ContatosImg}
-       alt="Ilustração representando os canais de contato da agência de turismo"/>
-      </section>
+            <p className={styles.chamada}>
+                Quer saber o preço de uma viagem? <Link to="/reserva">Peça um orçamento</Link>.
+            </p>
+        </section>
     )
 }
 

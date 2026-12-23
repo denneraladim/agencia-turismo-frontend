@@ -1,0 +1,24 @@
+import { Link } from "react-router-dom";
+import { formatarPreco, type Destino } from "../../data/destinos";
+import praia from "../../Pages/img/praia.svg";
+import natureza from "../../Pages/img/natureza.svg";
+import cidadeImg from "../../Pages/img/cidade.svg";
+import styles from "./CardPacote.module.scss";
+
+const imagens: Record<string, string> = { praia, natureza, cidade: cidadeImg };
+
+const CardPacote = ({ local, cidade, uf, preco, dias, tipo, descricao }: Destino) => (
+    <li className={styles.card}>
+        <img src={imagens[tipo]} alt="" />
+        <div className={styles.corpo}>
+            <h2>{local}</h2>
+            <p>{cidade} - {uf}</p>
+            <p>{descricao}</p>
+            <p>{dias === 1 ? "1 dia" : `${dias} dias e ${dias - 1} noites`}</p>
+            <p>A partir de: <strong>{formatarPreco(preco)}</strong></p>
+            <Link to={`/reserva?destino=${encodeURIComponent(local)}`}>Pedir orçamento</Link>
+        </div>
+    </li>
+);
+
+export default CardPacote;

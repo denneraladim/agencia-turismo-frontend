@@ -1,0 +1,94 @@
+@use "../../styles/colors" as c;
+@use "../../styles/mixins" as m;
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  @include m.flex-center;
+  padding: 16px;
+  background-color: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(3px);
+  animation: aparecer 0.2s ease-in-out;
+}
+
+.janela {
+  width: 100%;
+  max-width: 500px;
+  border-radius: 8px;
+  background-color: #fff;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+  animation: subir 0.3s ease-out;
+}
+
+.topo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px 20px;
+  border-bottom: 1px solid c.$color-gray;
+  overflow-wrap: anywhere;
+
+  h2 {
+    font-size: 20px;
+  }
+
+  button {
+    border: 0;
+    background: none;
+    font-size: 24px;
+    line-height: 1;
+    color: c.$color-secondary;
+    cursor: pointer;
+  }
+}
+
+.corpo {
+  @include m.flex-column-align-center;
+  @include m.text-align(center);
+  gap: 20px;
+  padding: 28px 20px 20px;
+  font-size: 18px;
+}
+
+.icone {
+  width: 88px;
+  height: 88px;
+  @include m.flex-center;
+  border-radius: 50%;
+  background-color: #198754;
+  box-shadow: 0 0 0 11px rgba(25, 135, 84, 0.12);
+  color: #fff;
+  font-size: 48px;
+  font-weight: bold;
+}
+
+.ok {
+  width: min(218px, 100%);
+  padding: 14px 20px;
+  border: 0;
+  border-radius: 8px;
+  background-color: #198754;
+  color: #fff;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+
+  &:hover {
+    background-color: #146c43;
+  }
+}
+
+@keyframes aparecer {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes subir {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+}

@@ -1,10 +1,11 @@
 import { render, screen, within } from '@testing-library/react';
+import { MemoryRouter } from 'react-router-dom';
 import { describe, it, expect } from 'vitest';
 import Destinos from './index';
 
 describe('Destinos', () => {
   it('mostra nome do local, cidade e preço em cada card', () => {
-    render(<Destinos />);
+    render(<Destinos />, { wrapper: MemoryRouter });
 
     expect(screen.getAllByRole('listitem')).toHaveLength(10);
 
