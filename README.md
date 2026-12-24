@@ -30,24 +30,27 @@ Cada item leva à documentação oficial.
 - **Privacidade**: explica o que é feito com os dados do formulário
 - **Login**: senha de demonstração (mostrada na própria tela), válida para todos os usuários cadastrados, com opção de mostrar a senha
 - **Usuários**: área restrita para cadastrar, editar e excluir usuários. É uma simulação sem servidor: os dados ficam só na aba do navegador
+- **Rotas protegidas**: Destinos, detalhes, Orçamento e Contatos exigem login; Usuários é só para o perfil Admin, e quem não tem permissão vê a tela "Acesso Negado"
 - **Página 404** para endereços inexistentes
-- Menu lateral com ícones: no computador fica recolhido e se expande pelo botão ☰ ou ao clicar em um ícone (o primeiro clique abre o menu, o seguinte vai para a página); no celular abre pelo botão flutuante. A página atual fica destacada
+- Menu lateral com ícones: no computador fica recolhido e se expande pelo botão ☰ ou ao clicar em um ícone (o primeiro clique abre o menu, o seguinte vai para a página); no celular abre pelo botão flutuante. Mostra "Entrar" ou "Sair" conforme o login, e "Usuários" apenas para o Admin
 - Ano do rodapé atualizado automaticamente
 
 ## Rotas
 
-| Endereço | Página |
-| --- | --- |
-| `/` | Home |
-| `/sobre` | Sobre |
-| `/destinos` | Destinos |
-| `/destinos/:slug` | Detalhes do destino (ex.: `/destinos/ouro-preto`) |
-| `/reserva` | Orçamento |
-| `/contatos` | Contatos |
-| `/privacidade` | Privacidade |
-| `/login` | Login |
-| `/usuarios` | Usuários (só Admin) |
-| endereço inexistente | Página 404 |
+| Endereço | Página | Acesso |
+| --- | --- | --- |
+| `/` | Home | Público |
+| `/sobre` | Sobre | Público |
+| `/privacidade` | Privacidade | Público |
+| `/login` | Login | Público |
+| `/destinos` | Destinos | Admin e Atendente |
+| `/destinos/:slug` | Detalhes do destino (ex.: `/destinos/ouro-preto`) | Admin e Atendente |
+| `/reserva` | Orçamento | Admin e Atendente |
+| `/contatos` | Contatos | Admin e Atendente |
+| `/usuarios` | Usuários | Admin |
+| endereço inexistente | Página 404 | Público |
+
+Sem login, as páginas restritas levam para `/login`. A regra fica em [src/Routes/PrivateRoutes..tsx](src/Routes/PrivateRoutes..tsx), os perfis em [src/types/roles.ts](src/types/roles.ts) e a lista de rotas em [src/routes.tsx](src/routes.tsx). A autenticação é só uma demonstração no navegador e não protege dados de verdade.
 
 ## Pacotes
 
@@ -85,14 +88,19 @@ npm run dev
 
 ```text
 src/
-├── Components/   componentes reutilizáveis (Header, Footer, Container, Banner, CardPacote, FeedbackModal, RotaPrivada)
+├── Components/   componentes reutilizáveis (Header, Footer, Container, Banner, CardPacote, FeedbackModal)
+│   └── img/      logo e fotos dos destinos
 ├── Pages/        uma pasta por página, mais o PageBase (layout comum)
+│   └── img/      ilustrações das páginas Home e Sobre
+├── Routes/       PrivateRoutes, que protege as páginas restritas
+├── types/        perfis de acesso (roles.ts)
 ├── data/         destinos, fotos, usuários e dados da agência
 ├── contexts/     autenticação de demonstração
 ├── styles/       estilos globais, cores, breakpoints e mixins Sass
 ├── App.tsx       componente raiz
-├── routes.tsx    rotas da aplicação
-└── main.tsx      ponto de entrada
+├── routes.tsx    rotas públicas e privadas
+├── main.tsx      ponto de entrada
+└── setupTests.ts configuração dos testes
 ```
 
 ## Como adicionar um destino
@@ -109,7 +117,7 @@ Os testes cobrem o comportamento de:
 
 - **Container**, **Header** e **Footer**
 - **Destinos**, **Detalhes do destino** e **Orçamento**
-- **Login** e proteção da página de usuários
+- **Login** e bloqueio da página de usuários para quem não é Admin
 
 ## Acessibilidade básica
 
