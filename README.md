@@ -3,7 +3,7 @@
 
 Aplicação front-end de uma agência de turismo fictícia, desenvolvida com React e TypeScript, com foco em componentização, responsividade, testes e acessibilidade básica.
 
-🔗 Projeto online: https://agencia-turismo-react.vercel.app/
+🔗 Projeto online: https://agencia-turismo-frontend.vercel.app/
 
 > Projeto de demonstração: a agência, os preços e os contatos são fictícios, e o formulário de orçamento não envia os dados para nenhum servidor.
 
