@@ -11,7 +11,7 @@ import Privacidade from "./Pages/Privacidade";
 import NotFound from "./Pages/NotFound";
 import Login from "./Pages/Login";
 import Usuarios from "./Pages/Usuarios";
-import RotaPrivada from "./Routes/PrivateRoutes.";
+import PrivateRoutes from "./Routes/PrivateRoutes.";
 
 const AppRoutes = () => {
     return (
@@ -19,7 +19,7 @@ const AppRoutes = () => {
             <Routes>
                 <Route path="/login" element={ <Login/>}/>
                 <Route path="/" element={<PageBase/>}>
-                    <Route path="/usuarios" element={ <RotaPrivada><Usuarios/></RotaPrivada>}/>
+                    <Route path="/usuarios" element={ <PrivateRoutes><Usuarios/></PrivateRoutes>}/>
                     <Route index element={ <Home/>}/>
                     <Route path="/sobre" element={ <Sobre/>}/>
                     <Route path="/destinos" element={ <Destinos/>}/>
