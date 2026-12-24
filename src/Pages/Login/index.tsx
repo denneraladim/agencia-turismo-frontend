@@ -26,7 +26,7 @@ const Login = () => {
                 <p className={styles.demo}>
                     <strong>Acesso de demonstração</strong><br />
                     Administrador: {acessoDemo.email}<br />
-                    Usuários que você cadastrar: o e-mail de cada um<br />
+                    Outros usuários: use o e-mail cadastrado<br />
                     Senha para todos: <strong>{acessoDemo.senha}</strong>
                 </p>
 
