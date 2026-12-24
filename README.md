@@ -27,6 +27,8 @@ Cada item leva à documentação oficial.
 - **Orçamento**: formulário com nome, telefone e destino, seguido de uma mensagem de confirmação em modal. Pelo botão "Pedir orçamento" do card, o destino já vem selecionado
 - **Contatos**: horário de atendimento, telefone e e-mail fictícios
 - **Privacidade**: explica o que é feito com os dados do formulário
+- **Login**: senha de demonstração (mostrada na própria tela), válida para todos os usuários cadastrados, com opção de mostrar a senha
+- **Usuários**: área restrita para cadastrar, editar e excluir usuários. É uma simulação sem servidor: os dados ficam só na aba do navegador
 - **Página 404** para endereços inexistentes
 - Menu fixo no topo, com destaque da página atual e versão recolhível no celular
 - Ano do rodapé atualizado automaticamente
@@ -42,6 +44,8 @@ Cada item leva à documentação oficial.
 | `/reserva` | Orçamento |
 | `/contatos` | Contatos |
 | `/privacidade` | Privacidade |
+| `/login` | Login |
+| `/usuarios` | Usuários (só Admin) |
 | endereço inexistente | Página 404 |
 
 ## Pacotes
@@ -80,9 +84,10 @@ npm run dev
 
 ```text
 src/
-├── Components/   componentes reutilizáveis (Header, Footer, Container, Banner, CardPacote, FeedbackModal)
+├── Components/   componentes reutilizáveis (Header, Footer, Container, Banner, CardPacote, FeedbackModal, RotaPrivada)
 ├── Pages/        uma pasta por página, mais o PageBase (layout comum)
-├── data/         destinos, fotos e dados da agência
+├── data/         destinos, fotos, usuários e dados da agência
+├── contexts/     autenticação de demonstração
 ├── styles/       estilos globais, cores, breakpoints e mixins Sass
 ├── App.tsx       componente raiz
 ├── routes.tsx    rotas da aplicação
@@ -103,6 +108,7 @@ Os testes cobrem o comportamento de:
 
 - **Container**, **Header** e **Footer**
 - **Destinos**, **Detalhes do destino** e **Orçamento**
+- **Login** e proteção da página de usuários
 
 ## Acessibilidade básica
 

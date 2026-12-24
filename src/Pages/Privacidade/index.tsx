@@ -22,6 +22,13 @@ const Privacidade = () => {
                 </p>
                 <p>Recomendamos preencher o formulário com dados inventados.</p>
 
+                <h2>Área de login</h2>
+                <p>
+                    O login e o cadastro de usuários são uma demonstração. O que for cadastrado fica
+                    apenas nesta aba do seu navegador, não é enviado a ninguém e some quando a aba é
+                    fechada. Não use dados reais.
+                </p>
+
                 <h2>Cookies</h2>
                 <p>Este site não cria cookies e não usa ferramentas de análise ou publicidade.</p>
 

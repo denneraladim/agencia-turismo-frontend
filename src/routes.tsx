@@ -9,12 +9,17 @@ import DetalhesDestino from "./Pages/DetalhesDestino";
 import Reserva from "./Pages/Reserva";
 import Privacidade from "./Pages/Privacidade";
 import NotFound from "./Pages/NotFound";
+import Login from "./Pages/Login";
+import Usuarios from "./Pages/Usuarios";
+import RotaPrivada from "./Components/RotaPrivada";
 
 const AppRoutes = () => {
     return (
         <BrowserRouter>
             <Routes>
+                <Route path="/login" element={ <Login/>}/>
                 <Route path="/" element={<PageBase/>}>
+                    <Route path="/usuarios" element={ <RotaPrivada><Usuarios/></RotaPrivada>}/>
                     <Route index element={ <Home/>}/>
                     <Route path="/sobre" element={ <Sobre/>}/>
                     <Route path="/destinos" element={ <Destinos/>}/>

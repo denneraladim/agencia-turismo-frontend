@@ -1,0 +1,176 @@
+@use "../../styles/breakpoints" as bp;
+@use "../../styles/colors" as c;
+@use "../../styles/mixins" as m;
+
+.usuarios {
+  flex: 1;
+  width: 100%;
+  padding: 24px 16px;
+  background-color: c.$color-gray;
+
+  button {
+    min-height: 40px;
+    padding: 8px 14px;
+    border: 1px solid c.$color-blue-light;
+    border-radius: 6px;
+    background-color: #fff;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .principal {
+    border-color: c.$color-primary;
+    background-color: c.$color-primary;
+    color: #fff;
+  }
+
+  .perigo {
+    border-color: #f1aeb5;
+    background-color: #f8d7da;
+    color: #842029;
+  }
+}
+
+.card {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 16px;
+  border-radius: 12px;
+  background-color: #fff;
+}
+
+.topo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 20px;
+
+  h1 {
+    font-size: 26px;
+  }
+}
+
+// celular: cada usuário vira um cartão
+.card table {
+  width: 100%;
+  border-collapse: collapse;
+
+  thead {
+    display: none;
+  }
+
+  tr {
+    display: block;
+    margin-bottom: 12px;
+    padding: 12px;
+    border: 1px solid c.$color-gray;
+    border-radius: 8px;
+  }
+
+  td {
+    display: block;
+    padding: 2px 0;
+    overflow-wrap: anywhere;
+  }
+
+  td[data-titulo]::before {
+    content: attr(data-titulo) ": ";
+    font-weight: 600;
+  }
+}
+
+.acoes {
+  button {
+    margin: 8px 8px 0 0;
+  }
+}
+
+.fundo {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  @include m.flex-center;
+  padding: 16px;
+  background-color: rgba(0, 0, 0, 0.6);
+}
+
+.janela {
+  width: 100%;
+  max-width: 450px;
+  max-height: 90dvh;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 20px;
+  border-radius: 8px;
+  background-color: #fff;
+
+  h2 {
+    font-size: 22px;
+  }
+
+  label {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-weight: 600;
+  }
+
+  input,
+  select {
+    height: 44px;
+    padding: 0 10px;
+    border: 1px solid c.$color-blue-light;
+    border-radius: 6px;
+    font: inherit;
+    font-weight: 400;
+  }
+}
+
+.erro {
+  color: #842029;
+}
+
+.botoes {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+@include m.from(bp.$breakpoint-md) {
+  .card {
+    padding: 28px;
+
+    table {
+      text-align: left;
+
+      thead {
+        display: table-header-group;
+      }
+
+      tr {
+        display: table-row;
+        border: 0;
+      }
+
+      th,
+      td {
+        display: table-cell;
+        padding: 10px 8px;
+        border-bottom: 1px solid c.$color-gray;
+      }
+
+      td[data-titulo]::before {
+        content: none;
+      }
+    }
+  }
+
+  .acoes button {
+    margin: 0 8px 0 0;
+  }
+}
