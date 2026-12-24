@@ -3,7 +3,7 @@ import { Link, Navigate } from "react-router-dom";
 import { useAuth } from "../../contexts/auth";
 import styles from "./PrivateRoutes.module.scss";
 
-const RotaPrivada = ({ children }: { children: ReactNode }) => {
+const PrivateRoutes = ({ children }: { children: ReactNode }) => {
     const { usuario } = useAuth();
 
     if (!usuario) return <Navigate to="/login" replace />;
@@ -22,4 +22,4 @@ const RotaPrivada = ({ children }: { children: ReactNode }) => {
     return <>{children}</>;
 };
 
-export default RotaPrivada;
+export default PrivateRoutes; 
