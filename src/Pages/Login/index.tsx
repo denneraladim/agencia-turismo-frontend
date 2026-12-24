@@ -24,9 +24,10 @@ const Login = () => {
                 <h1>Agência Travel</h1>
                 <p>Entre com suas credenciais para acessar o sistema.</p>
                 <p className={styles.demo}>
-                    Acesso de demonstração:<br />
-                    E-mail: <strong>{acessoDemo.email}</strong><br />
-                    Senha: <strong>{acessoDemo.senha}</strong> (vale para todos os usuários)
+                    <strong>Acesso de demonstração</strong><br />
+                    Administrador: {acessoDemo.email}<br />
+                    Usuários que você cadastrar: o e-mail de cada um<br />
+                    Senha para todos: <strong>{acessoDemo.senha}</strong>
                 </p>
 
                 {erro && <div className={styles.erro} role="alert">{erro}</div>}
