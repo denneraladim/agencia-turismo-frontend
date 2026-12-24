@@ -4,6 +4,7 @@ import { Outlet, useLocation } from "react-router-dom"
 import Container from "../../Components/Container"
 import Header from "../../Components/Header"
 import Footer from "../../Components/Footer"
+import styles from "./PageBase.module.scss"
 
 const PageBase = () => {
     const { pathname } = useLocation();
@@ -13,12 +14,14 @@ const PageBase = () => {
     return (
         <>
             <Header />
-            <main>
-                <Container>
-                    <Outlet />
-                </Container>
-            </main>
-            <Footer />
+            <div className={styles.conteudo}>
+                <main>
+                    <Container>
+                        <Outlet />
+                    </Container>
+                </main>
+                <Footer />
+            </div>
         </>
     )
 }

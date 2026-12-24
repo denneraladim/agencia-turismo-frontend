@@ -68,11 +68,21 @@
         text-underline-offset: 6px;
     }
 
+    // telas largas: menu lateral fixo à esquerda
     @include m.from(bp.$breakpoint-md) {
-        padding-inline: 24px;
+        position: fixed;
+        left: 0;
+        bottom: 0;
+        width: bp.$sidebar-width;
+        flex-direction: column;
+        flex-wrap: nowrap;
+        justify-content: flex-start;
+        gap: 20px;
+        padding: 20px 12px;
+        overflow-y: auto;
 
         img {
-            width: 80px;
+            width: 100px;
         }
 
         .hamburguer {
@@ -81,9 +91,28 @@
 
         nav {
             display: flex;
-            width: auto;
-            flex-direction: row;
-            align-items: center;
+            flex: 1 0 auto;
+        }
+
+        nav a,
+        nav button {
+            padding: 9px 12px;
+            border-radius: 6px;
+        }
+
+        nav a:hover,
+        nav button:hover,
+        nav a:global(.active) {
+            background-color: rgba(255, 255, 255, 0.08);
+        }
+
+        nav a:global(.active) {
+            text-decoration: none;
+        }
+
+        // Entrar / Sair ficam no fim do menu
+        .conta {
+            margin-top: auto;
         }
     }
 }

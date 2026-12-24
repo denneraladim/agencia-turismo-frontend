@@ -43,10 +43,10 @@ const Header = () => {
                         {usuario.funcao === "Admin" && (
                             <NavLink to="/usuarios" onClick={() => setMenuAberto(false)}>Usuários</NavLink>
                         )}
-                        <button type="button" onClick={() => { sair(); setMenuAberto(false); }}>Sair</button>
+                        <button type="button" className={styles.conta} onClick={() => { sair(); setMenuAberto(false); }}>Sair</button>
                     </>
                 ) : (
-                    <NavLink to="/login" onClick={() => setMenuAberto(false)}>Entrar</NavLink>
+                    <NavLink to="/login" className={({ isActive }) => `${styles.conta}${isActive ? " active" : ""}`} onClick={() => setMenuAberto(false)}>Entrar</NavLink>
                 )}
             </nav>
         </header>

@@ -30,7 +30,7 @@ Cada item leva à documentação oficial.
 - **Login**: senha de demonstração (mostrada na própria tela), válida para todos os usuários cadastrados, com opção de mostrar a senha
 - **Usuários**: área restrita para cadastrar, editar e excluir usuários. É uma simulação sem servidor: os dados ficam só na aba do navegador
 - **Página 404** para endereços inexistentes
-- Menu fixo no topo, com destaque da página atual e versão recolhível no celular
+- Menu lateral no computador e recolhível no topo no celular, com destaque da página atual
 - Ano do rodapé atualizado automaticamente
 
 ## Rotas
