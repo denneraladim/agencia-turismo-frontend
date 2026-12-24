@@ -5,9 +5,12 @@
   flex: 1;
   display: flex;
   flex-direction: column;
+  // celular: espaço para o botão flutuante do menu
+  padding-top: 56px;
 
   // abre espaço para o menu lateral
   @include m.from(bp.$breakpoint-md) {
-    padding-left: bp.$sidebar-width;
+    padding-top: 0;
+    padding-left: bp.$sidebar-collapsed;
   }
 }

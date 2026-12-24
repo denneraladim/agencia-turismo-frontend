@@ -3,5 +3,6 @@
 $breakpoint-sm: 481px;
 $breakpoint-md: 769px;
 
-// largura do menu lateral nas telas largas
-$sidebar-width: 200px;
+// menu lateral: aberto e, nas telas largas, recolhido (só ícones)
+$sidebar-width: 220px;
+$sidebar-collapsed: 76px;

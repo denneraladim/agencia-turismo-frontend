@@ -2,117 +2,157 @@
 @use "../../styles/colors" as c;
 @use "../../styles/mixins" as m;
 
-.header {
-    width: 100%;
-    position: sticky;
-    top: 0;
+.flutuante {
+    position: fixed;
+    top: 12px;
+    left: 12px;
     z-index: 10;
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    padding: 8px 16px;
+    width: 44px;
+    height: 44px;
+    @include m.flex-center;
+    border: 0;
+    border-radius: 8px;
     background-color: c.$color-primary;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    color: c.$color-white;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+    cursor: pointer;
+}
 
-    .logo {
-        display: flex;
-    }
+.fundo {
+    position: fixed;
+    inset: 0;
+    z-index: 11;
+    border: 0;
+    background-color: rgba(0, 0, 0, 0.45);
+    cursor: pointer;
+}
 
-    img {
-        width: 80px;
-    }
+// celular: fica fora da tela até abrir
+.sidebar {
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 12;
+    width: bp.$sidebar-width;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding: 12px;
+    overflow-x: hidden;
+    overflow-y: auto;
+    background-color: c.$color-primary;
+    box-shadow: 2px 0 12px rgba(0, 0, 0, 0.2);
+    transform: translateX(-100%);
+    visibility: hidden;
+    transition: transform 0.25s ease, width 0.25s ease, visibility 0.25s;
 
-    .hamburguer {
-        background: none;
-        border: 0;
-        font-size: 28px;
-        color: c.$color-white;
-        cursor: pointer;
+    &.aberto {
+        transform: none;
+        visibility: visible;
     }
 
     nav {
-        display: none;
-        width: 100%;
+        display: flex;
         flex-direction: column;
-
-        &.aberto {
-            display: flex;
-        }
+        gap: 4px;
     }
 
     nav a,
     nav button {
-        display: block;
-        padding: 10px 8px;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        min-height: 44px;
+        padding: 8px 14px;
         border: 0;
+        border-radius: 8px;
         background: none;
         font-family: "Oswald", sans-serif;
         font-size: 17px;
         text-transform: uppercase;
         text-align: left;
         text-decoration: none;
+        white-space: nowrap;
         color: c.$color-white;
         cursor: pointer;
 
+        svg {
+            flex-shrink: 0;
+        }
+
         &:hover {
-            color: c.$color-blue-light;
+            background-color: rgba(255, 255, 255, 0.08);
         }
     }
 
     // Página atual (o NavLink adiciona a classe "active")
     nav a:global(.active) {
+        background-color: rgba(255, 255, 255, 0.14);
         color: c.$color-blue-light;
-        text-decoration: underline;
-        text-decoration-thickness: 2px;
-        text-underline-offset: 6px;
+    }
+}
+
+.topo {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 52px;
+}
+
+.alternar {
+    width: 44px;
+    height: 44px;
+    flex-shrink: 0;
+    @include m.flex-center;
+    margin-left: 4px;
+    border: 0;
+    border-radius: 8px;
+    background: none;
+    color: c.$color-white;
+    cursor: pointer;
+
+    &:hover {
+        background-color: rgba(255, 255, 255, 0.08);
+    }
+}
+
+.logo {
+    display: flex;
+
+    img {
+        width: 80px;
+    }
+}
+
+// telas largas: barra estreita só com ícones, que se expande pelo ☰
+@include m.from(bp.$breakpoint-md) {
+    .flutuante {
+        display: none;
     }
 
-    // telas largas: menu lateral fixo à esquerda
-    @include m.from(bp.$breakpoint-md) {
-        position: fixed;
-        left: 0;
-        bottom: 0;
-        width: bp.$sidebar-width;
-        flex-direction: column;
-        flex-wrap: nowrap;
-        justify-content: flex-start;
-        gap: 20px;
-        padding: 20px 12px;
-        overflow-y: auto;
+    .sidebar {
+        width: bp.$sidebar-collapsed;
+        transform: none;
+        visibility: visible;
 
-        img {
-            width: 100px;
+        &.aberto {
+            width: bp.$sidebar-width;
         }
 
-        .hamburguer {
-            display: none;
-        }
+        &:not(.aberto) {
+            .logo {
+                display: none;
+            }
 
-        nav {
-            display: flex;
-            flex: 1 0 auto;
-        }
-
-        nav a,
-        nav button {
-            padding: 9px 12px;
-            border-radius: 6px;
-        }
-
-        nav a:hover,
-        nav button:hover,
-        nav a:global(.active) {
-            background-color: rgba(255, 255, 255, 0.08);
-        }
-
-        nav a:global(.active) {
-            text-decoration: none;
-        }
-
-        // Entrar / Sair ficam no fim do menu
-        .conta {
-            margin-top: auto;
+            // o nome some da tela, mas continua para leitores de tela
+            .texto {
+                position: absolute;
+                width: 1px;
+                height: 1px;
+                overflow: hidden;
+                clip-path: inset(50%);
+            }
         }
     }
 }
