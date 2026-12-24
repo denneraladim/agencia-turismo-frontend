@@ -5,6 +5,7 @@ import Login from "./index";
 import Usuarios from "../Usuarios";
 import AuthProvider from "../../contexts/AuthProvider";
 import RotaPrivada from "../../Routes/PrivateRoutes.";
+import { Role } from "../../types/roles";
 import { acessoDemo } from "../../data/usuarios";
 
 const abrir = (endereco: string) =>
@@ -14,7 +15,7 @@ const abrir = (endereco: string) =>
                 <Routes>
                     <Route path="/" element={<p>Home</p>} />
                     <Route path="/login" element={<Login />} />
-                    <Route path="/usuarios" element={<RotaPrivada><Usuarios /></RotaPrivada>} />
+                    <Route path="/usuarios" element={<RotaPrivada allowedRoles={[Role.Admin]}><Usuarios /></RotaPrivada>} />
                 </Routes>
             </MemoryRouter>
         </AuthProvider>
@@ -45,7 +46,7 @@ describe("Login", () => {
         entrar(acessoDemo.senha, "ana.souza@agencia.exemplo");
         expect(screen.queryByRole("button", { name: "Entrar" })).not.toBeInTheDocument();
         abrir("/usuarios");
-        expect(screen.getByRole("heading", { name: "Acesso negado" })).toBeInTheDocument();
+        expect(screen.getByRole("heading", { name: "Acesso Negado" })).toBeInTheDocument();
     });
 
     it("com o acesso de demonstração abre a página de usuários", () => {

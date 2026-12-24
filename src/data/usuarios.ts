@@ -1,4 +1,6 @@
-export type Funcao = "Admin" | "Atendente";
+import type { Role } from "../types/roles";
+
+export type Funcao = keyof typeof Role;
 
 export interface Usuario {
     id: number;
