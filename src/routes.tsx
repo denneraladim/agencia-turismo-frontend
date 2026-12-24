@@ -11,7 +11,7 @@ import Privacidade from "./Pages/Privacidade";
 import NotFound from "./Pages/NotFound";
 import Login from "./Pages/Login";
 import Usuarios from "./Pages/Usuarios";
-import RotaPrivada from "./Components/RotaPrivada";
+import RotaPrivada from "./Components/Routes/PrivateRoutes.";
 
 const AppRoutes = () => {
     return (

@@ -4,7 +4,7 @@ import { MemoryRouter, Route, Routes } from "react-router-dom";
 import Login from "./index";
 import Usuarios from "../Usuarios";
 import AuthProvider from "../../contexts/AuthProvider";
-import RotaPrivada from "../../Components/RotaPrivada";
+import RotaPrivada from "../../Components/Routes/PrivateRoutes.";
 import { acessoDemo } from "../../data/usuarios";
 
 const abrir = (endereco: string) =>
