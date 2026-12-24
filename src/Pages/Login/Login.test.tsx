@@ -22,7 +22,7 @@ const abrir = (endereco: string) =>
 
 const entrar = (senha: string, email = acessoDemo.email) => {
     fireEvent.change(screen.getByLabelText("E-mail"), { target: { value: email } });
-    fireEvent.change(screen.getByLabelText("Senha"), { target: { value: senha } });
+    fireEvent.change(screen.getByLabelText("Senha."), { target: { value: senha } });
     fireEvent.click(screen.getByRole("button", { name: "Entrar" }));
 };
 

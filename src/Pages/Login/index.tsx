@@ -24,10 +24,10 @@ const Login = () => {
                 <h1>Agência Travel</h1>
                 <p>Entre com suas credenciais para acessar o sistema.</p>
                 <p className={styles.demo}>
-                    <strong>Acesso de demonstração</strong><br />
-                    Administrador: {acessoDemo.email}<br />
-                    Outros usuários: use o e-mail cadastrado<br />
-                    Senha para todos: <strong>{acessoDemo.senha}</strong>
+                    <strong>Acesso de demonstração.</strong><br />
+                    Administrador: {acessoDemo.email}.<br />
+                    Outros usuários: use o e-mail cadastrado.<br />
+                    Senha para todos: <strong>{acessoDemo.senha}</strong>.
                 </p>
 
                 {erro && <div className={styles.erro} role="alert">{erro}</div>}
@@ -43,7 +43,7 @@ const Login = () => {
                         required
                     />
 
-                    <label htmlFor="senha">Senha</label>
+                    <label htmlFor="senha">Senha.</label>
                     <div className={styles.senha}>
                         <input
                             id="senha"
