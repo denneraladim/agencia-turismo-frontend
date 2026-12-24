@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, type MouseEvent } from "react";
 import { Link, NavLink } from "react-router-dom";
 import Logo from "../img/logo.svg";
 import styles from "./Header.module.scss";
@@ -24,6 +24,14 @@ const Header = () => {
         window.addEventListener("keydown", aoTeclar);
         return () => window.removeEventListener("keydown", aoTeclar);
     }, []);
+
+    // barra recolhida (telas largas): o clique no ícone só abre o menu, como no Ananias
+    const abrirAntes = (e: MouseEvent<HTMLElement>) => {
+        if (menuAberto || !(e.target as Element).closest("a, button")) return;
+        e.preventDefault();
+        e.stopPropagation();
+        setMenuAberto(true);
+    };
 
     const item = (nome: string, para: string, icone: NomeIcone) => (
         <NavLink key={para} to={para} title={nome} onClick={fechar}>
@@ -59,7 +67,7 @@ const Header = () => {
                     </Link>
                 </div>
 
-                <nav aria-label="Menu principal">
+                <nav aria-label="Menu principal" onClickCapture={abrirAntes}>
                     {links.map(([nome, para, icone]) => item(nome, para, icone))}
                     {usuario?.funcao === "Admin" && item("Usuários", "/usuarios", "usuarios")}
                     {usuario ? (

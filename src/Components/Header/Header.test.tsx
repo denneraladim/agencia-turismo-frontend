@@ -1,5 +1,5 @@
 
-import { render, screen } from '@testing-library/react';
+import { fireEvent, render, screen } from '@testing-library/react';
 import { describe, it, expect } from 'vitest';
 import { BrowserRouter } from 'react-router-dom';
 import Header from './index';
@@ -39,5 +39,23 @@ describe('Header', () => {
     expect(screen.getByText('Contatos')).toBeInTheDocument();
     expect(screen.getByText('Privacidade')).toBeInTheDocument();
   });
-});
 
+  it('abre o menu no primeiro clique em um ícone e navega no segundo', () => {
+    window.history.pushState({}, '', '/');
+    render(
+      <BrowserRouter>
+        <Header />
+      </BrowserRouter>
+    );
+    const menu = screen.getByRole('button', { name: 'Menu' });
+    const sobre = screen.getByRole('link', { name: 'Sobre' });
+
+    fireEvent.click(sobre);
+    expect(menu).toHaveAttribute('aria-expanded', 'true');
+    expect(window.location.pathname).toBe('/');
+
+    fireEvent.click(sobre);
+    expect(menu).toHaveAttribute('aria-expanded', 'false');
+    expect(window.location.pathname).toBe('/sobre');
+  });
+});
