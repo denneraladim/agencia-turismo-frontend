@@ -70,6 +70,7 @@ const Header = () => {
                 <nav aria-label="Menu principal" onClickCapture={abrirAntes}>
                     {links.map(([nome, para, icone]) => item(nome, para, icone))}
                     {usuario?.funcao === "Admin" && item("Usuários", "/usuarios", "usuarios")}
+                    {usuario && item("Senha", "/senha", "senha")}
                     {usuario ? (
                         <button type="button" title="Sair" onClick={() => { sair(); fechar(); }}>
                             <Icone nome="sair" />

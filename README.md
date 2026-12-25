@@ -28,8 +28,10 @@ Cada item leva à documentação oficial.
 - **Orçamento**: formulário com nome, telefone e destino, seguido de uma mensagem de confirmação em modal. Pelo botão "Pedir orçamento" do card, o destino já vem selecionado
 - **Contatos**: horário de atendimento, telefone e e-mail fictícios
 - **Privacidade**: explica o que é feito com os dados do formulário
-- **Login**: senha de demonstração (mostrada na própria tela), válida para todos os usuários cadastrados, com opção de mostrar a senha
-- **Usuários**: área restrita para cadastrar, editar e excluir usuários. É uma simulação sem servidor: os dados ficam só na aba do navegador
+- **Login**: feito pela [agencia-turismo-api](https://github.com/denneraladim/agencia-turismo-api), com o acesso de demonstração mostrado na própria tela e opção de mostrar a senha
+- **Usuários**: área restrita para cadastrar (com senha inicial), editar e excluir usuários pela API
+- **Alterar senha**: o usuário logado troca a própria senha e entra novamente
+- Todos os campos de senha têm o botão de mostrar e ocultar
 - **Rotas protegidas**: Destinos, detalhes, Orçamento e Contatos exigem login; Usuários é só para o perfil Admin, e quem não tem permissão vê a tela "Acesso Negado"
 - **Página 404** para endereços inexistentes
 - Menu lateral com ícones: no computador fica recolhido e se expande pelo botão ☰ ou ao clicar em um ícone (o primeiro clique abre o menu, o seguinte vai para a página); no celular abre pelo botão flutuante. Mostra "Entrar" ou "Sair" conforme o login, e "Usuários" apenas para o Admin
@@ -48,9 +50,10 @@ Cada item leva à documentação oficial.
 | `/reserva` | Orçamento | Admin e Atendente |
 | `/contatos` | Contatos | Admin e Atendente |
 | `/usuarios` | Usuários | Admin |
+| `/senha` | Alterar senha | Admin e Atendente |
 | endereço inexistente | Página 404 | Público |
 
-Sem login, as páginas restritas levam para `/login`. A regra fica em [src/Routes/PrivateRoutes..tsx](src/Routes/PrivateRoutes..tsx), os perfis em [src/types/roles.ts](src/types/roles.ts) e a lista de rotas em [src/routes.tsx](src/routes.tsx). A autenticação é só uma demonstração no navegador e não protege dados de verdade.
+Sem login, as páginas restritas levam para `/login`. A regra fica em [src/Routes/PrivateRoutes..tsx](src/Routes/PrivateRoutes..tsx), os perfis em [src/types/roles.ts](src/types/roles.ts) e a lista de rotas em [src/routes.tsx](src/routes.tsx). O login e os usuários são conferidos pela API; o bloqueio das páginas no navegador é apenas visual.
 
 ## Pacotes
 
@@ -72,6 +75,8 @@ npm install
 npm run dev
 ```
 
+Para entrar no sistema, a [agencia-turismo-api](https://github.com/denneraladim/agencia-turismo-api) precisa estar rodando. O endereço padrão é `http://localhost:3000`; para usar outro, defina `VITE_API_URL` no arquivo `.env`.
+
 ## Scripts
 
 | Comando | O que faz |
@@ -88,14 +93,15 @@ npm run dev
 
 ```text
 src/
-├── Components/   componentes reutilizáveis (Header, Footer, Container, Banner, CardPacote, FeedbackModal)
+├── Components/   componentes reutilizáveis (Header, Footer, Container, Banner, CardPacote, FeedbackModal, CampoSenha)
 │   └── img/      logo e fotos dos destinos
 ├── Pages/        uma pasta por página, mais o PageBase (layout comum)
 │   └── img/      ilustrações das páginas Home e Sobre
 ├── Routes/       PrivateRoutes, que protege as páginas restritas
 ├── types/        perfis de acesso (roles.ts)
 ├── data/         destinos, fotos, usuários e dados da agência
-├── contexts/     autenticação de demonstração
+├── contexts/     sessão do usuário logado
+├── services/     comunicação com a API
 ├── styles/       estilos globais, cores, breakpoints e mixins Sass
 ├── App.tsx       componente raiz
 ├── routes.tsx    rotas públicas e privadas

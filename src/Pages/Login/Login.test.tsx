@@ -1,5 +1,5 @@
 import { fireEvent, render, screen } from "@testing-library/react";
-import { afterEach, describe, expect, it } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { MemoryRouter, Route, Routes } from "react-router-dom";
 import Login from "./index";
 import Usuarios from "../Usuarios";
@@ -27,31 +27,57 @@ const entrar = (senha: string, email = acessoDemo.email) => {
     fireEvent.click(screen.getByRole("button", { name: "Entrar" }));
 };
 
+// API de mentira: os testes não dependem do servidor ligado
+const usuarios = [
+    { id: 1, nome: "Administrador Demo", email: acessoDemo.email, role: Role.Admin },
+    { id: 2, nome: "Ana Souza", email: "ana.souza@agencia.exemplo", role: Role.Atendente },
+];
+
+const responder = (corpo: unknown, status = 200) =>
+    Promise.resolve(new Response(JSON.stringify(corpo), { status }));
+
+const apiFalsa = (url: string, opcoes: RequestInit = {}) => {
+    if (url.endsWith("/login")) {
+        const { email, senha } = JSON.parse(String(opcoes.body));
+        const user = usuarios.find((u) => u.email === email);
+        return user && senha === acessoDemo.senha
+            ? responder({ token: `token-${user.id}`, user })
+            : responder({ erro: "E-mail ou senha inválidos." }, 401);
+    }
+    return responder(usuarios);
+};
+
 describe("Login", () => {
-    afterEach(() => sessionStorage.clear());
+    beforeEach(() => {
+        vi.stubGlobal("fetch", vi.fn(apiFalsa));
+    });
+
+    afterEach(() => {
+        sessionStorage.clear();
+        vi.unstubAllGlobals();
+    });
 
     it("sem login, a página de usuários leva para o login", () => {
         abrir("/usuarios");
         expect(screen.getByRole("button", { name: "Entrar" })).toBeInTheDocument();
     });
 
-    it("mostra erro com a senha errada", () => {
+    it("mostra o erro da API com a senha errada", async () => {
         abrir("/login");
         entrar("errada");
-        expect(screen.getByRole("alert")).toHaveTextContent("E-mail ou senha incorretos.");
+        expect(await screen.findByRole("alert")).toHaveTextContent("E-mail ou senha inválidos.");
     });
 
-    it("atendente entra com a mesma senha, mas não acessa a página de usuários", () => {
+    it("atendente entra, mas não acessa a página de usuários", async () => {
         abrir("/login");
         entrar(acessoDemo.senha, "ana.souza@agencia.exemplo");
-        expect(screen.queryByRole("button", { name: "Entrar" })).not.toBeInTheDocument();
-        abrir("/usuarios");
-        expect(screen.getByRole("heading", { name: "Acesso Negado" })).toBeInTheDocument();
+        expect(await screen.findByText("Home")).toBeInTheDocument();
     });
 
-    it("com o acesso de demonstração abre a página de usuários", () => {
+    it("com o acesso de demonstração abre a página de usuários com a lista da API", async () => {
         abrir("/login");
         entrar(acessoDemo.senha);
-        expect(screen.getByRole("heading", { name: "Gerenciamento de Usuários" })).toBeInTheDocument();
+        expect(await screen.findByRole("heading", { name: "Gerenciamento de Usuários" })).toBeInTheDocument();
+        expect(await screen.findByText("Ana Souza")).toBeInTheDocument();
     });
 });

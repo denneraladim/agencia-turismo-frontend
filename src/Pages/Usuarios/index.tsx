@@ -1,52 +1,77 @@
 import { useEffect, useState, type FormEvent } from "react";
 import styles from "./Usuarios.module.scss";
-import { CHAVE_USUARIOS, carregarUsuarios, type Funcao, type Usuario } from "../../data/usuarios";
+import { paraUsuario, type Funcao, type Usuario, type UsuarioApi } from "../../data/usuarios";
+import { Role } from "../../types/roles";
+import { api, mensagemDe } from "../../services/api";
 import { useAuth } from "../../contexts/auth";
 import FeedbackModal from "../../Components/FeedbackModal";
+import CampoSenha from "../../Components/CampoSenha";
 
 const novo: Usuario = { id: 0, nome: "", email: "", funcao: "Atendente" };
 
 const Usuarios = () => {
     const { usuario: logado } = useAuth();
-    const [usuarios, setUsuarios] = useState(carregarUsuarios);
+    const [usuarios, setUsuarios] = useState<Usuario[]>([]);
+    const [senhaInicial, setSenhaInicial] = useState("");
+    const [enviando, setEnviando] = useState(false);
+    const [erroLista, setErroLista] = useState("");
     // usuário no formulário (id 0 = novo); null = formulário fechado
     const [editando, setEditando] = useState<Usuario | null>(null);
     const [excluindo, setExcluindo] = useState<Usuario | null>(null);
     const [aviso, setAviso] = useState<{ titulo: string; mensagem: string } | null>(null);
     const [erro, setErro] = useState("");
 
-    useEffect(() => sessionStorage.setItem(CHAVE_USUARIOS, JSON.stringify(usuarios)), [usuarios]);
+    useEffect(() => {
+        api<UsuarioApi[]>("/usuarios")
+            .then((dados) => setUsuarios(dados.map(paraUsuario)))
+            .catch((falha) => setErroLista(mensagemDe(falha)));
+    }, []);
 
     const abrir = (usuario: Usuario) => {
         setErro("");
+        setSenhaInicial("");
         setEditando(usuario);
     };
 
-    const salvar = (evento: FormEvent) => {
+    const salvar = async (evento: FormEvent) => {
         evento.preventDefault();
         if (!editando) return;
-        const dados = { ...editando, nome: editando.nome.trim(), email: editando.email.trim().toLowerCase() };
+        const nome = editando.nome.trim();
+        if (!nome) return setErro("Informe o nome completo.");
 
-        if (!dados.nome) return setErro("Informe o nome completo.");
-        if (usuarios.some((u) => u.email === dados.email && u.id !== dados.id)) {
-            return setErro("Já existe um usuário com esse e-mail.");
+        const corpo = { nome, email: editando.email.trim(), role: Role[editando.funcao] };
+        setErro("");
+        setEnviando(true);
+        try {
+            if (editando.id) {
+                const salvo = paraUsuario(await api<UsuarioApi>(`/usuarios/${editando.id}`, "PUT", corpo));
+                setUsuarios(usuarios.map((u) => (u.id === salvo.id ? salvo : u)));
+                setAviso({ titulo: "Atualização realizada!", mensagem: `Cadastro de ${salvo.nome} atualizado com sucesso!` });
+            } else {
+                const criado = paraUsuario(await api<UsuarioApi>("/usuarios", "POST", { ...corpo, senha: senhaInicial }));
+                setUsuarios([...usuarios, criado]);
+                setAviso({ titulo: "Cadastro realizado!", mensagem: `${criado.nome} já pode entrar com a senha inicial. Nenhum e-mail é enviado.` });
+            }
+            setEditando(null);
+        } catch (falha) {
+            setErro(mensagemDe(falha));
+        } finally {
+            setEnviando(false);
         }
-
-        if (dados.id) {
-            setUsuarios(usuarios.map((u) => (u.id === dados.id ? dados : u)));
-            setAviso({ titulo: "Atualização realizada!", mensagem: `Cadastro de ${dados.nome} atualizado com sucesso!` });
-        } else {
-            setUsuarios([...usuarios, { ...dados, id: Date.now() }]);
-            setAviso({ titulo: "Cadastro realizado!", mensagem: `${dados.nome} foi cadastrado (simulação, nenhum e-mail é enviado).` });
-        }
-        setEditando(null);
     };
 
-    const excluir = () => {
+    const excluir = async () => {
         if (!excluindo) return;
-        setUsuarios(usuarios.filter((u) => u.id !== excluindo.id));
-        setAviso({ titulo: "Exclusão realizada!", mensagem: `Usuário ${excluindo.nome} excluído com sucesso!` });
+        const { id, nome } = excluindo;
         setExcluindo(null);
+        setErroLista("");
+        try {
+            await api(`/usuarios/${id}`, "DELETE");
+            setUsuarios(usuarios.filter((u) => u.id !== id));
+            setAviso({ titulo: "Exclusão realizada!", mensagem: `Usuário ${nome} excluído com sucesso!` });
+        } catch (falha) {
+            setErroLista(mensagemDe(falha));
+        }
     };
 
     const proprio = editando?.id === logado?.id;
@@ -61,6 +86,8 @@ const Usuarios = () => {
                     </div>
                     <button type="button" className={styles.principal} onClick={() => abrir(novo)}>+ Novo Usuário</button>
                 </div>
+
+                {erroLista && <p className={styles.erro} role="alert">{erroLista}</p>}
 
                 <table>
                     <thead>
@@ -115,6 +142,16 @@ const Usuarios = () => {
                                 required
                             />
                         </label>
+                        {!editando.id && (
+                            <CampoSenha
+                                rotulo="Senha inicial (mínimo de 8 caracteres)"
+                                autoComplete="new-password"
+                                minLength={8}
+                                value={senhaInicial}
+                                onChange={(e) => setSenhaInicial(e.target.value)}
+                                required
+                            />
+                        )}
                         <label>
                             Função
                             <select
@@ -128,7 +165,7 @@ const Usuarios = () => {
                         </label>
                         <div className={styles.botoes}>
                             <button type="button" onClick={() => setEditando(null)}>Cancelar</button>
-                            <button type="submit" className={styles.principal}>Salvar</button>
+                            <button type="submit" className={styles.principal} disabled={enviando}>Salvar</button>
                         </div>
                     </form>
                 </div>

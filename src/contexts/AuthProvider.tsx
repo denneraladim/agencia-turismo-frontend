@@ -1,29 +1,40 @@
-import { useState, type ReactNode } from "react";
+import { useCallback, useEffect, useState, type ReactNode } from "react";
 import { AuthContext } from "./auth";
-import { acessoDemo, carregarUsuarios } from "../data/usuarios";
-
-// guarda só o id de quem entrou; some ao fechar a aba
-const CHAVE = "agencia:sessao";
+import { paraUsuario, type Usuario, type UsuarioApi } from "../data/usuarios";
+import { api, CHAVE_TOKEN, SESSAO_EXPIRADA } from "../services/api";
 
 const AuthProvider = ({ children }: { children: ReactNode }) => {
-    const [id, setId] = useState(() => Number(sessionStorage.getItem(CHAVE)));
-    const usuario = carregarUsuarios().find((u) => u.id === id) ?? null;
+    const [usuario, setUsuario] = useState<Usuario | null>(null);
+    // só o token fica guardado; ele some ao fechar a aba
+    const [carregando, setCarregando] = useState(() => sessionStorage.getItem(CHAVE_TOKEN) !== null);
 
-    const entrar = (email: string, senha: string) => {
-        const encontrado = carregarUsuarios().find((u) => u.email === email.trim().toLowerCase());
-        if (!encontrado || senha !== acessoDemo.senha) return false;
-        sessionStorage.setItem(CHAVE, String(encontrado.id));
-        setId(encontrado.id);
-        return true;
-    };
+    const sair = useCallback(() => {
+        sessionStorage.removeItem(CHAVE_TOKEN);
+        setUsuario(null);
+    }, []);
 
-    const sair = () => {
-        sessionStorage.removeItem(CHAVE);
-        setId(0);
+    useEffect(() => {
+        window.addEventListener(SESSAO_EXPIRADA, sair);
+        return () => window.removeEventListener(SESSAO_EXPIRADA, sair);
+    }, [sair]);
+
+    // ao recarregar a página, busca de novo quem está logado
+    useEffect(() => {
+        if (!sessionStorage.getItem(CHAVE_TOKEN)) return;
+        api<UsuarioApi>("/usuarios/me")
+            .then((dados) => setUsuario(paraUsuario(dados)))
+            .catch(() => sessionStorage.removeItem(CHAVE_TOKEN))
+            .finally(() => setCarregando(false));
+    }, []);
+
+    const entrar = async (email: string, senha: string) => {
+        const { token, user } = await api<{ token: string; user: UsuarioApi }>("/login", "POST", { email, senha });
+        sessionStorage.setItem(CHAVE_TOKEN, token);
+        setUsuario(paraUsuario(user));
     };
 
     return (
-        <AuthContext.Provider value={{ usuario, entrar, sair }}>
+        <AuthContext.Provider value={{ usuario, carregando, entrar, sair }}>
             {children}
         </AuthContext.Provider>
     );

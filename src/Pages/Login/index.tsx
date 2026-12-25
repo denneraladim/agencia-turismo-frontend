@@ -3,6 +3,7 @@ import { Link, Navigate } from "react-router-dom";
 import styles from "./Login.module.scss";
 import { useAuth } from "../../contexts/auth";
 import { acessoDemo } from "../../data/usuarios";
+import { mensagemDe } from "../../services/api";
 
 const Login = () => {
     const { usuario, entrar } = useAuth();
@@ -10,12 +11,20 @@ const Login = () => {
     const [senha, setSenha] = useState("");
     const [mostrarSenha, setMostrarSenha] = useState(false);
     const [erro, setErro] = useState("");
+    const [enviando, setEnviando] = useState(false);
 
     if (usuario) return <Navigate to={usuario.funcao === "Admin" ? "/usuarios" : "/"} replace />;
 
-    const enviar = (evento: FormEvent) => {
+    const enviar = async (evento: FormEvent) => {
         evento.preventDefault();
-        if (!entrar(email, senha)) setErro("E-mail ou senha incorretos.");
+        setErro("");
+        setEnviando(true);
+        try {
+            await entrar(email, senha);
+        } catch (falha) {
+            setErro(mensagemDe(falha));
+            setEnviando(false);
+        }
     };
 
     return (
@@ -27,7 +36,7 @@ const Login = () => {
                     <strong>Acesso de demonstração.</strong><br />
                     Administrador: {acessoDemo.email}.<br />
                     Outros usuários: use o e-mail cadastrado.<br />
-                    Senha para todos: <strong>{acessoDemo.senha}</strong>.
+                    Senha inicial de demonstração: <strong>{acessoDemo.senha}</strong>.
                 </p>
 
                 {erro && <div className={styles.erro} role="alert">{erro}</div>}
@@ -58,7 +67,7 @@ const Login = () => {
                         </button>
                     </div>
 
-                    <button type="submit" className={styles.entrar}>Entrar</button>
+                    <button type="submit" className={styles.entrar} disabled={enviando}>Entrar</button>
                 </form>
 
                 <Link to="/" className={styles.link}>Voltar para o início</Link>

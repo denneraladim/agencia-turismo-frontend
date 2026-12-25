@@ -13,7 +13,10 @@ interface PrivateRouteProps {
 }
 
 const PrivateRoutes = ({ children, allowedRoles }: PrivateRouteProps) => {
-    const { usuario } = useAuth();
+    const { usuario, carregando } = useAuth();
+
+    // evita mandar para o login antes de a API responder
+    if (carregando) return <p role="status">Carregando...</p>;
 
     if (!usuario) return <Navigate to="/login" replace />;
 
