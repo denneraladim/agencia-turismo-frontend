@@ -6,6 +6,7 @@ import Usuarios from "../Usuarios";
 import AuthProvider from "../../contexts/AuthProvider";
 import RotaPrivada from "../../Routes/PrivateRoutes.";
 import { Role } from "../../types/roles";
+import { CHAVE_TOKEN } from "../../services/api";
 
 // acesso usado só pela API de mentira
 const acessoDemo = { email: "admin@agencia.exemplo", senha: "demo123" };
@@ -46,7 +47,7 @@ const apiFalsa = (url: string, opcoes: RequestInit = {}) => {
             ? responder({ token: `token-${user.id}`, user })
             : responder({ erro: "E-mail ou senha inválidos." }, 401);
     }
-    return responder(usuarios);
+    return responder(url.endsWith("/usuarios/me") ? usuarios[0] : usuarios);
 };
 
 describe("Login", () => {
@@ -70,15 +71,15 @@ describe("Login", () => {
         expect(await screen.findByRole("alert")).toHaveTextContent("E-mail ou senha inválidos.");
     });
 
-    it("atendente entra, mas não acessa a página de usuários", async () => {
+    it.each([acessoDemo.email, "ana.souza@agencia.exemplo"])("depois de entrar, %s vai para a Home", async (email) => {
         abrir("/login");
-        entrar(acessoDemo.senha, "ana.souza@agencia.exemplo");
+        entrar(acessoDemo.senha, email);
         expect(await screen.findByText("Home")).toBeInTheDocument();
     });
 
-    it("com o acesso de demonstração abre a página de usuários com a lista da API", async () => {
-        abrir("/login");
-        entrar(acessoDemo.senha);
+    it("o Admin logado vê na página de usuários a lista da API", async () => {
+        sessionStorage.setItem(CHAVE_TOKEN, "token-1");
+        abrir("/usuarios");
         expect(await screen.findByRole("heading", { name: "Gerenciamento de Usuários" })).toBeInTheDocument();
         expect(await screen.findByText("Ana Souza")).toBeInTheDocument();
     });

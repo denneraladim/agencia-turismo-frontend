@@ -14,7 +14,7 @@ const Login = () => {
     const [erro, setErro] = useState("");
     const [enviando, setEnviando] = useState(false);
 
-    if (usuario) return <Navigate to={usuario.funcao === "Admin" ? "/usuarios" : "/"} replace />;
+    if (usuario) return <Navigate to="/" replace />;
 
     const enviar = async (evento: FormEvent) => {
         evento.preventDefault();
