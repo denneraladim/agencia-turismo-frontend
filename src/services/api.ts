@@ -1,5 +1,5 @@
 // Comunicação com a agencia-turismo-api
-const URL_API = import.meta.env.VITE_API_URL ?? "http://localhost:3000";
+const URL_API = import.meta.env.VITE_API_URL ?? "http://localhost:3001";
 
 export const CHAVE_TOKEN = "agencia:token";
 // avisa o AuthProvider quando a API deixa de aceitar o token

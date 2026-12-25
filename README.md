@@ -75,7 +75,7 @@ npm install
 npm run dev
 ```
 
-Para entrar no sistema, a [agencia-turismo-api](https://github.com/denneraladim/agencia-turismo-api) precisa estar rodando. O endereço padrão é `http://localhost:3000`; para usar outro, defina `VITE_API_URL` no arquivo `.env`.
+Para entrar no sistema, a [agencia-turismo-api](https://github.com/denneraladim/agencia-turismo-api) precisa estar rodando. O endereço padrão é `http://localhost:3001`; para usar outro, defina `VITE_API_URL` no arquivo `.env`.
 
 ## Scripts
 
