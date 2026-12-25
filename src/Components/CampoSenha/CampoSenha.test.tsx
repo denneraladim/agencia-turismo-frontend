@@ -8,10 +8,10 @@ describe("CampoSenha", () => {
         const campo = screen.getByLabelText("Nova senha");
         expect(campo).toHaveAttribute("type", "password");
 
-        fireEvent.click(screen.getByRole("button", { name: "Mostrar" }));
+        fireEvent.click(screen.getByRole("button", { name: "Mostrar senha" }));
         expect(campo).toHaveAttribute("type", "text");
 
-        fireEvent.click(screen.getByRole("button", { name: "Ocultar" }));
+        fireEvent.click(screen.getByRole("button", { name: "Ocultar senha" }));
         expect(campo).toHaveAttribute("type", "password");
     });
 });

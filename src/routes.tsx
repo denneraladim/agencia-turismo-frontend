@@ -11,6 +11,7 @@ import Reserva from "./Pages/Reserva";
 import Privacidade from "./Pages/Privacidade";
 import NotFound from "./Pages/NotFound";
 import Login from "./Pages/Login";
+import Cadastro from "./Pages/Cadastro";
 import Usuarios from "./Pages/Usuarios";
 import AlterarSenha from "./Pages/AlterarSenha";
 import PrivateRoutes from "./Routes/PrivateRoutes.";
@@ -22,6 +23,7 @@ const AppRoutes = () => {
             <Routes>
 
                 <Route path="/login" element={<Login />} />
+                <Route path="/cadastro" element={<Cadastro />} />
                 <Route path="/" element={<PageBase />}>
                     <Route index element={<Home />} />
                     <Route path="/sobre" element={<Sobre />} />

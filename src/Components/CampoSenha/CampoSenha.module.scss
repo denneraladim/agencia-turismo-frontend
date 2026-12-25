@@ -5,12 +5,36 @@
   font-weight: 600;
 }
 
-.linha {
+.campo .linha {
   display: flex;
+  align-items: center;
   gap: 8px;
 
   input {
     flex: 1;
+    width: 100%;
     min-width: 0;
+  }
+
+  // o olho fica ao lado do campo
+  button {
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    min-height: 0;
+    padding: 0;
+    border: 1px solid #9fadbf;
+    border-radius: 50%;
+    background: none;
+    color: inherit;
+    cursor: pointer;
+  }
+
+  svg {
+    width: 22px;
+    height: 22px;
   }
 }

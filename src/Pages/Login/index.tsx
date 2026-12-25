@@ -1,15 +1,16 @@
 import { useState, type FormEvent } from "react";
 import { Link, Navigate } from "react-router-dom";
-import styles from "./Login.module.scss";
+import CartaoAcesso from "../../Components/CartaoAcesso";
+import styles from "../../Components/CartaoAcesso/CartaoAcesso.module.scss";
+import CampoSenha from "../../Components/CampoSenha";
 import { useAuth } from "../../contexts/auth";
-import { acessoDemo } from "../../data/usuarios";
 import { mensagemDe } from "../../services/api";
 
 const Login = () => {
     const { usuario, entrar } = useAuth();
     const [email, setEmail] = useState("");
     const [senha, setSenha] = useState("");
-    const [mostrarSenha, setMostrarSenha] = useState(false);
+    const [ajudaSenha, setAjudaSenha] = useState(false);
     const [erro, setErro] = useState("");
     const [enviando, setEnviando] = useState(false);
 
@@ -28,20 +29,11 @@ const Login = () => {
     };
 
     return (
-        <main className={styles.login}>
-            <div className={styles.card}>
-                <h1>Agência Travel</h1>
-                <p>Entre com suas credenciais para acessar o sistema.</p>
-                <p className={styles.demo}>
-                    <strong>Acesso de demonstração.</strong><br />
-                    Administrador: {acessoDemo.email}.<br />
-                    Outros usuários: use o e-mail cadastrado.<br />
-                    Senha inicial de demonstração: <strong>{acessoDemo.senha}</strong>.
-                </p>
+        <CartaoAcesso titulo="Entrar">
+            {erro && <div className={styles.erro} role="alert">{erro}</div>}
 
-                {erro && <div className={styles.erro} role="alert">{erro}</div>}
-
-                <form onSubmit={enviar}>
+            <form onSubmit={enviar}>
+                <div className={styles.campo}>
                     <label htmlFor="email">E-mail</label>
                     <input
                         id="email"
@@ -51,28 +43,33 @@ const Login = () => {
                         onChange={(e) => setEmail(e.target.value)}
                         required
                     />
+                </div>
 
-                    <label htmlFor="senha">Senha.</label>
-                    <div className={styles.senha}>
-                        <input
-                            id="senha"
-                            type={mostrarSenha ? "text" : "password"}
-                            autoComplete="current-password"
-                            value={senha}
-                            onChange={(e) => setSenha(e.target.value)}
-                            required
-                        />
-                        <button type="button" aria-pressed={mostrarSenha} onClick={() => setMostrarSenha(!mostrarSenha)}>
-                            {mostrarSenha ? "Ocultar" : "Mostrar"}
-                        </button>
-                    </div>
+                <CampoSenha
+                    rotulo="Senha"
+                    autoComplete="current-password"
+                    value={senha}
+                    onChange={(e) => setSenha(e.target.value)}
+                    required
+                />
 
-                    <button type="submit" className={styles.entrar} disabled={enviando}>Entrar</button>
-                </form>
+                <button type="submit" className={styles.principal} disabled={enviando}>Entrar</button>
+            </form>
 
-                <Link to="/" className={styles.link}>Voltar para o início</Link>
+            <div className={styles.links}>
+                <Link to="/cadastro">Cadastrar</Link>
+                <span aria-hidden="true">|</span>
+                <button type="button" aria-expanded={ajudaSenha} onClick={() => setAjudaSenha(!ajudaSenha)}>
+                    Esqueceu a senha?
+                </button>
             </div>
-        </main>
+
+            {ajudaSenha && (
+                <p className={styles.aviso}>
+                    Ainda não há recuperação de senha. Peça ao administrador para recriar o seu acesso.
+                </p>
+            )}
+        </CartaoAcesso>
     );
 };
 

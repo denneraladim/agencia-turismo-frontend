@@ -23,7 +23,3 @@ export const paraUsuario = ({ id, nome, email, role }: UsuarioApi): Usuario => (
     email,
     funcao: ROLE_LABEL[role] as Funcao,
 });
-
-// Acesso de demonstração, mostrado na tela de login. Quem confere a senha é a API:
-// estes valores precisam ser os mesmos do ADMIN_EMAIL e do ADMIN_SENHA dela.
-export const acessoDemo = { email: "admin@agencia.exemplo", senha: "demo123" };

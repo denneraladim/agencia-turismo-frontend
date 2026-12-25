@@ -6,7 +6,9 @@ import Usuarios from "../Usuarios";
 import AuthProvider from "../../contexts/AuthProvider";
 import RotaPrivada from "../../Routes/PrivateRoutes.";
 import { Role } from "../../types/roles";
-import { acessoDemo } from "../../data/usuarios";
+
+// acesso usado só pela API de mentira
+const acessoDemo = { email: "admin@agencia.exemplo", senha: "demo123" };
 
 const abrir = (endereco: string) =>
     render(
@@ -23,7 +25,7 @@ const abrir = (endereco: string) =>
 
 const entrar = (senha: string, email = acessoDemo.email) => {
     fireEvent.change(screen.getByLabelText("E-mail"), { target: { value: email } });
-    fireEvent.change(screen.getByLabelText("Senha."), { target: { value: senha } });
+    fireEvent.change(screen.getByLabelText("Senha"), { target: { value: senha } });
     fireEvent.click(screen.getByRole("button", { name: "Entrar" }));
 };
 

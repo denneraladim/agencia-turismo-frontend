@@ -28,7 +28,8 @@ Cada item leva à documentação oficial.
 - **Orçamento**: formulário com nome, telefone e destino, seguido de uma mensagem de confirmação em modal. Pelo botão "Pedir orçamento" do card, o destino já vem selecionado
 - **Contatos**: horário de atendimento, telefone e e-mail fictícios
 - **Privacidade**: explica o que é feito com os dados do formulário
-- **Login**: feito pela [agencia-turismo-api](https://github.com/denneraladim/agencia-turismo-api), com o acesso de demonstração mostrado na própria tela e opção de mostrar a senha
+- **Login**: feito pela [agencia-turismo-api](https://github.com/denneraladim/agencia-turismo-api), com botão para mostrar a senha
+- **Cadastro**: aberto a qualquer visitante, que entra como Atendente
 - **Usuários**: área restrita para cadastrar (com senha inicial), editar e excluir usuários pela API
 - **Alterar senha**: o usuário logado troca a própria senha e entra novamente
 - Todos os campos de senha têm o botão de mostrar e ocultar
@@ -45,6 +46,7 @@ Cada item leva à documentação oficial.
 | `/sobre` | Sobre | Público |
 | `/privacidade` | Privacidade | Público |
 | `/login` | Login | Público |
+| `/cadastro` | Cadastro | Público |
 | `/destinos` | Destinos | Admin e Atendente |
 | `/destinos/:slug` | Detalhes do destino (ex.: `/destinos/ouro-preto`) | Admin e Atendente |
 | `/reserva` | Orçamento | Admin e Atendente |
@@ -93,7 +95,7 @@ Para entrar no sistema, a [agencia-turismo-api](https://github.com/denneraladim/
 
 ```text
 src/
-├── Components/   componentes reutilizáveis (Header, Footer, Container, Banner, CardPacote, FeedbackModal, CampoSenha)
+├── Components/   componentes reutilizáveis (Header, Footer, Container, Banner, CartaoAcesso, CardPacote, FeedbackModal, CampoSenha)
 │   └── img/      logo e fotos dos destinos
 ├── Pages/        uma pasta por página, mais o PageBase (layout comum)
 │   └── img/      ilustrações das páginas Home e Sobre

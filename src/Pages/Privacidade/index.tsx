@@ -22,11 +22,13 @@ const Privacidade = () => {
                 </p>
                 <p>Recomendamos preencher o formulário com dados inventados.</p>
 
-                <h2>Área de login</h2>
+                <h2>Cadastro e login</h2>
                 <p>
-                    O login e o cadastro de usuários são uma demonstração. O que for cadastrado fica
-                    apenas nesta aba do seu navegador, não é enviado a ninguém e some quando a aba é
-                    fechada. Não use dados reais.
+                    O cadastro pede nome, sobrenome, e-mail e senha. Eles são enviados para a API da
+                    demonstração, que guarda a senha apenas de forma cifrada (hash) e mantém os dados na
+                    memória até o servidor reiniciar. O administrador vê o nome e o e-mail cadastrados.
+                    No seu navegador fica só o código da sessão, apagado ao sair ou ao fechar a aba.
+                    Não use dados reais.
                 </p>
 
                 <h2>Cookies</h2>
@@ -51,7 +53,7 @@ const Privacidade = () => {
                     Os canais de demonstração estão na página de <Link to="/contatos">Contatos</Link>.
                 </p>
 
-                <p className={styles.data}>Última atualização: 23 de dezembro de 2026.</p>
+                <p className={styles.data}>Última atualização: 25 de dezembro de 2026.</p>
             </article>
         </section>
     )
