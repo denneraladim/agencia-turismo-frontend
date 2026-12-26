@@ -5,7 +5,7 @@ import Login from "./index";
 import RedefinirSenha from "../RedefinirSenha";
 import Usuarios from "../Usuarios";
 import AuthProvider from "../../contexts/AuthProvider";
-import RotaPrivada from "../../Routes/PrivateRoutes.";
+import RotaPrivada from "../../Routes/PrivateRoutes";
 import { Role } from "../../types/roles";
 import { CHAVE_TOKEN } from "../../services/api";
 

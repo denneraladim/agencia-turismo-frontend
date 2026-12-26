@@ -17,7 +17,7 @@ import RedefinirSenha from "./Pages/RedefinirSenha";
 import Usuarios from "./Pages/Usuarios";
 import AlterarSenha from "./Pages/AlterarSenha";
 import Pedidos from "./Pages/Pedidos";
-import PrivateRoutes from "./Routes/PrivateRoutes.";
+import PrivateRoutes from "./Routes/PrivateRoutes";
 import { Role } from "./types/roles";
 
 const AppRoutes = () => {

@@ -7,7 +7,7 @@ Aplicação front-end de uma agência de turismo fictícia, desenvolvida com Rea
 
 > Projeto de demonstração: a agência, os preços e os contatos são fictícios. Use dados inventados nos formulários.
 
-> ⏳ A API roda no plano gratuito do Render e dorme quando fica sem uso. Enquanto ele acorda, as páginas de Destinos, Detalhes do destino e Orçamento mostram "Acordando o servidor, aguarde..." e tentam de novo sozinhas. O login e o cadastro mostram o mesmo aviso e enviam os dados assim que o servidor responde. O envio do pedido de orçamento não repete sozinho: se aparecer um erro de conexão, aguarde um pouco e clique de novo.
+> ⏳ A API roda no plano gratuito do Render e dorme quando fica sem uso. Enquanto ela acorda, as páginas de Destinos, Detalhes do destino e Orçamento mostram "Acordando o servidor, aguarde..." e tentam de novo sozinhas. O login e o cadastro mostram o mesmo aviso e enviam os dados assim que o servidor responde. O envio do pedido de orçamento não repete sozinho: se aparecer um erro de conexão, aguarde um pouco e clique de novo.
 
 ## Tecnologias
 
@@ -64,7 +64,7 @@ Cada item leva à documentação oficial.
 | `/senha` | Alterar senha | Admin e Atendente |
 | endereço inexistente | Página 404 | Público |
 
-Sem login, as páginas restritas levam para `/login`. A regra fica em [src/Routes/PrivateRoutes..tsx](src/Routes/PrivateRoutes..tsx), os perfis em [src/types/roles.ts](src/types/roles.ts) e a lista de rotas em [src/routes.tsx](src/routes.tsx). O login, os usuários e os pedidos são conferidos pela API; o bloqueio das páginas no navegador é apenas visual.
+Sem login, as páginas restritas levam para `/login`. A regra fica em [src/Routes/PrivateRoutes.tsx](src/Routes/PrivateRoutes.tsx), os perfis em [src/types/roles.ts](src/types/roles.ts) e a lista de rotas em [src/routes.tsx](src/routes.tsx). O login, os usuários e os pedidos são conferidos pela API; o bloqueio das páginas no navegador é apenas visual.
 
 ## Pacotes
 
