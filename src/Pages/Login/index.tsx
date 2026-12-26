@@ -9,6 +9,8 @@ import styles from "../../Components/CartaoAcesso/CartaoAcesso.module.scss";
 import CampoSenha from "../../Components/CampoSenha";
 import { useAuth } from "../../contexts/auth";
 import { mensagemDe } from "../../services/api";
+import { AVISO_ACORDANDO } from "../../data/useDestinos";
+import { useEsperaServidor } from "../../data/useEsperaServidor";
 
 const Login = () => {
     const { usuario, entrar, entrarDemo } = useAuth();
@@ -17,6 +19,7 @@ const Login = () => {
         defaultValues: defaultValuesLogin,
     });
     const [erro, setErro] = useState("");
+    const { acordando, esperarServidor } = useEsperaServidor();
     const [entrandoDemo, setEntrandoDemo] = useState(false);
 
     if (usuario) return <Navigate to="/" replace />;
@@ -24,7 +27,7 @@ const Login = () => {
     const acessar = async (entrada: () => Promise<void>) => {
         setErro("");
         try {
-            await entrada();
+            if (await esperarServidor()) await entrada();
         } catch (falha) {
             setErro(mensagemDe(falha));
         }
@@ -35,6 +38,8 @@ const Login = () => {
     return (
         <CartaoAcesso titulo="Entrar">
             {erro && <div className={styles.erro} role="alert">{erro}</div>}
+
+            {acordando && <p className={styles.aviso} role="status">{AVISO_ACORDANDO}</p>}
 
             <form onSubmit={enviar} noValidate>
                 <div className={styles.campo}>

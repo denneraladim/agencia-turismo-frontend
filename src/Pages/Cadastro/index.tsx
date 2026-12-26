@@ -9,6 +9,8 @@ import styles from "../../Components/CartaoAcesso/CartaoAcesso.module.scss";
 import CampoSenha from "../../Components/CampoSenha";
 import { useAuth } from "../../contexts/auth";
 import { api, mensagemDe } from "../../services/api";
+import { AVISO_ACORDANDO } from "../../data/useDestinos";
+import { useEsperaServidor } from "../../data/useEsperaServidor";
 
 const textos: [keyof CadastroFormData, string, InputHTMLAttributes<HTMLInputElement>][] = [
     ["nome", "Nome completo", { autoComplete: "name", placeholder: "Digite o seu nome completo" }],
@@ -28,12 +30,14 @@ const Cadastro = () => {
         defaultValues: defaultValuesCadastro,
     });
     const [erro, setErro] = useState("");
+    const { acordando, esperarServidor } = useEsperaServidor();
 
     if (usuario) return <Navigate to="/" replace />;
 
     const enviar = handleSubmit(async ({ nome, email, senha }) => {
         setErro("");
         try {
+            if (!(await esperarServidor())) return;
             await api("/cadastro", "POST", { nome, email, senha });
             await entrar(email, senha);
         } catch (falha) {
@@ -73,6 +77,7 @@ const Cadastro = () => {
 
                 {/* junto do botão, para ser visto sem rolar a página */}
                 {erro && <div className={styles.erro} role="alert">{erro}</div>}
+                {acordando && <p className={styles.aviso} role="status">{AVISO_ACORDANDO}</p>}
 
                 <button type="submit" className={styles.principal} disabled={isSubmitting}>Registrar gratuitamente</button>
             </form>

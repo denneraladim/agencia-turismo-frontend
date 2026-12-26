@@ -1,4 +1,4 @@
-import { fireEvent, render, screen } from "@testing-library/react";
+import { act, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { MemoryRouter, Route, Routes } from "react-router-dom";
 import Login from "./index";
@@ -84,6 +84,23 @@ describe("Login", () => {
         abrir("/login");
         fireEvent.click(screen.getByRole("button", { name: "Entrar como Admin (demonstração)" }));
         expect(await screen.findByText("Home")).toBeInTheDocument();
+    });
+
+    it("espera o servidor acordar e envia o login uma vez só", async () => {
+        vi.useFakeTimers();
+        const busca = vi.fn(apiFalsa).mockRejectedValueOnce(new TypeError("sem conexão"));
+        vi.stubGlobal("fetch", busca);
+        abrir("/login");
+        entrar(acessoDemo.senha);
+
+        await act(() => vi.advanceTimersByTimeAsync(0));
+        expect(screen.getByRole("status")).toHaveTextContent("Acordando o servidor");
+        expect(screen.queryByRole("alert")).not.toBeInTheDocument();
+
+        await act(() => vi.advanceTimersByTimeAsync(5000));
+        expect(screen.getByText("Home")).toBeInTheDocument();
+        expect(busca.mock.calls.filter(([url]) => url.endsWith("/login"))).toHaveLength(1);
+        vi.useRealTimers();
     });
 
     it("o link de redefinição envia o código e a nova senha para a API", async () => {

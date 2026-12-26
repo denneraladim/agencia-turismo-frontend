@@ -3,9 +3,9 @@ import { api, ErroConexao, mensagemDe } from "../services/api";
 import { prepararDestinos, type Destino, type DestinoApi } from "./destinos";
 
 // O servidor leva cerca de um minuto para ligar; as tentativas cobrem um pouco mais.
-const TENTATIVAS = 18;
-const INTERVALO = 5000;
-const DEMORA = 4000;
+export const TENTATIVAS = 18;
+export const INTERVALO = 5000;
+export const DEMORA = 4000;
 export const AVISO_ACORDANDO = "Acordando o servidor, aguarde...";
 
 // destinos é null enquanto a API não respondeu
