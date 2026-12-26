@@ -140,6 +140,13 @@
         }
 
         &:not(.aberto) {
+            // sem a barra de rolagem na barra recolhida; a rolagem continua funcionando
+            scrollbar-width: none;
+
+            &::-webkit-scrollbar {
+                display: none;
+            }
+
             .logo {
                 display: none;
             }
