@@ -83,7 +83,7 @@ Regras aplicadas na página de detalhes (valores de exemplo):
 
 ## Acesso de demonstração
 
-O botão "Entrar como Admin (demonstração)" é proposital: permite avaliar a área administrativa (usuários e pedidos) sem pedir senha. A conta é o único Admin inicial, não tem senha no código do site, é protegida contra alteração e, no site publicado, vê os e-mails dos outros usuários escondidos. Os detalhes e limites estão no [README da API](https://github.com/denneraladim/agencia-turismo-api#acesso-de-demonstra%C3%A7%C3%A3o-proposital). Em um sistema real esse botão não existiria.
+O botão "Entrar como Admin (demonstração)" é proposital: permite avaliar a área administrativa (usuários e pedidos) sem pedir senha. A conta é o único Admin inicial, não tem senha no código do site, é protegida contra alteração e, no site publicado, só visualiza os usuários, com os e-mails escondidos. Os detalhes e limites estão no [README da API](https://github.com/denneraladim/agencia-turismo-api#acesso-de-demonstra%C3%A7%C3%A3o-proposital). Em um sistema real esse botão não existiria.
 
 ## Como executar
 

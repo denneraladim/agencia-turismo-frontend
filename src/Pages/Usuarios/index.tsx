@@ -75,6 +75,7 @@ const Usuarios = () => {
     };
 
     const proprio = editando?.id === logado?.id;
+    const podeAlterar = !logado?.somenteLeitura;
 
     return (
         <section className={styles.usuarios} aria-labelledby="titulo-usuarios">
@@ -82,9 +83,15 @@ const Usuarios = () => {
                 <div className={styles.topo}>
                     <div>
                         <h1 id="titulo-usuarios">Gerenciamento de Usuários</h1>
-                        <p>Visualize e gerencie os acessos do sistema (demonstração).</p>
+                        <p>
+                            {podeAlterar
+                                ? "Visualize e gerencie os acessos do sistema (demonstração)."
+                                : "Demonstração: esta conta apenas visualiza os usuários."}
+                        </p>
                     </div>
-                    <button type="button" className={styles.principal} onClick={() => abrir(novo)}>+ Novo Usuário</button>
+                    {podeAlterar && (
+                        <button type="button" className={styles.principal} onClick={() => abrir(novo)}>+ Novo Usuário</button>
+                    )}
                 </div>
 
                 {erroLista && <p className={styles.erro} role="alert">{erroLista}</p>}
@@ -95,7 +102,7 @@ const Usuarios = () => {
                             <th>Nome completo</th>
                             <th>E-mail</th>
                             <th>Função</th>
-                            <th>Ações</th>
+                            {podeAlterar && <th>Ações</th>}
                         </tr>
                     </thead>
                     <tbody>
@@ -104,14 +111,16 @@ const Usuarios = () => {
                                 <td data-titulo="Nome">{u.nome}</td>
                                 <td data-titulo="E-mail">{u.email}</td>
                                 <td data-titulo="Função">{u.funcao}</td>
-                                <td className={styles.acoes}>
-                                    <button type="button" onClick={() => abrir(u)}>Editar</button>
-                                    {u.id !== logado?.id && (
-                                        <button type="button" className={styles.perigo} onClick={() => setExcluindo(u)}>
-                                            Excluir
-                                        </button>
-                                    )}
-                                </td>
+                                {podeAlterar && (
+                                    <td className={styles.acoes}>
+                                        <button type="button" onClick={() => abrir(u)}>Editar</button>
+                                        {u.id !== logado?.id && (
+                                            <button type="button" className={styles.perigo} onClick={() => setExcluindo(u)}>
+                                                Excluir
+                                            </button>
+                                        )}
+                                    </td>
+                                )}
                             </tr>
                         ))}
                     </tbody>
