@@ -29,10 +29,10 @@ Cada item leva à documentação oficial.
 - **Detalhes do destino**: descrição, o que está e o que não está incluso no pacote e botão para voltar aos destinos
 - **Orçamento**: formulário com nome, telefone e destino, enviado para a API e seguido de uma mensagem de confirmação em modal. Pelo botão "Pedir orçamento" do card, o destino já vem selecionado
 - **Contatos**: horário de atendimento, telefone e e-mail fictícios
-- **Privacidade**: explica o que é feito com os dados do formulário
+- **Privacidade**: explica o que é feito com os dados do orçamento e do cadastro
 - **Login**: feito pela [agencia-turismo-api](https://github.com/denneraladim/agencia-turismo-api), com botão para mostrar a senha e botão "Entrar como Admin (demonstração)"
 - **Cadastro**: aberto a qualquer visitante, que entra como Atendente
-- **Pedidos**: lista dos pedidos de orçamento recebidos, para Admin e Atendente, com filtro por situação, botão "Marcar como atendido". No site publicado, o telefone aparece escondido em parte; no computador, completo
+- **Pedidos**: lista dos pedidos de orçamento recebidos, para Admin e Atendente, com filtro por situação e botão "Marcar como atendido"
 - **Usuários**: área restrita para cadastrar (com senha inicial), editar e excluir usuários pela API
 - **Esqueceu a senha?**: funciona só rodando no computador. O projeto não envia e-mail, então o link para criar a nova senha aparece no terminal da API (em um site real, iria por e-mail). No site publicado, essa opção fica escondida
 - **Alterar senha**: o usuário logado troca a própria senha e entra novamente
@@ -73,9 +73,17 @@ Regras aplicadas na página de detalhes (valores de exemplo):
 - Pacotes a partir de 4 dias incluem também almoço e jantar
 - Ingressos e taxas não citados e despesas pessoais não estão inclusos
 
+## Pedidos de orçamento
+
+- O formulário envia nome, telefone e destino para a API, sem exigir login, com limite de 5 envios a cada 15 minutos
+- No site publicado, a lista mostra só os 4 últimos dígitos do telefone; rodando no computador, mostra o número completo
+- Ficam guardados os 50 pedidos mais recentes, na memória: eles somem quando a API reinicia
+- Na demonstração, a lista começa com dois pedidos fictícios
+- Não há botão para excluir pedidos
+
 ## Acesso de demonstração
 
-O botão "Entrar como Admin (demonstração)" é proposital: permite avaliar a área administrativa sem pedir senha. A conta é o único Admin inicial, não tem senha no código do site, é protegida contra alteração e, no site publicado, vê os e-mails dos outros usuários escondidos. Os detalhes e limites estão no [README da API](https://github.com/denneraladim/agencia-turismo-api#acesso-de-demonstra%C3%A7%C3%A3o-proposital). Em um sistema real esse botão não existiria.
+O botão "Entrar como Admin (demonstração)" é proposital: permite avaliar a área administrativa (usuários e pedidos) sem pedir senha. A conta é o único Admin inicial, não tem senha no código do site, é protegida contra alteração e, no site publicado, vê os e-mails dos outros usuários escondidos. Os detalhes e limites estão no [README da API](https://github.com/denneraladim/agencia-turismo-api#acesso-de-demonstra%C3%A7%C3%A3o-proposital). Em um sistema real esse botão não existiria.
 
 ## Como executar
 
@@ -89,6 +97,13 @@ npm run dev
 ```
 
 Para entrar no sistema e enviar pedidos, a [agencia-turismo-api](https://github.com/denneraladim/agencia-turismo-api) precisa estar rodando. O endereço padrão é `http://localhost:3001`; para usar outro, defina `VITE_API_URL` no arquivo `.env`.
+
+## Hospedagem
+
+- **Site:** [Vercel](https://vercel.com/docs), que publica automaticamente a cada push no `main`. O [vercel.json](vercel.json) faz as páginas internas abrirem direto pelo endereço
+- **API:** [Render](https://render.com/docs), no plano gratuito
+- Na Vercel, a variável `VITE_API_URL` aponta para o endereço da API no Render
+- Quando uma mudança envolve os dois projetos, publique a API antes do site
 
 ## Scripts
 
