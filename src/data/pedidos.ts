@@ -6,4 +6,6 @@ export interface Pedido {
     destino: string;
     data: string;
     atendido: boolean;
+    // false no site publicado, onde a API não deixa excluir
+    excluivel: boolean;
 }

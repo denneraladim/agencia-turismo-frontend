@@ -7,7 +7,7 @@ Aplicação front-end de uma agência de turismo fictícia, desenvolvida com Rea
 
 > Projeto de demonstração: a agência, os preços e os contatos são fictícios. Use dados inventados nos formulários.
 
-> ⏳ A API roda no plano gratuito do Render e dorme quando fica sem uso. O primeiro login, cadastro ou pedido de orçamento pode demorar um pouco; é só aguardar.
+> ⏳ A API roda no plano gratuito do Render e dorme quando fica sem uso. A primeira lista de destinos, o primeiro login, cadastro ou pedido de orçamento pode demorar um pouco; é só aguardar.
 
 ## Tecnologias
 
@@ -25,14 +25,14 @@ Cada item leva à documentação oficial.
 
 - **Home**: apresentação da agência, com botão para a página Sobre
 - **Sobre**: informações sobre a agência
-- **Destinos**: 16 cards em ordem alfabética, com foto, cidade, duração, preço e os botões "Saiba mais" e "Pedir orçamento"
+- **Destinos**: cards vindos do banco de dados pela API (16 no início), em ordem alfabética, com foto, cidade, duração, preço e os botões "Saiba mais" e "Pedir orçamento"
 - **Detalhes do destino**: descrição, o que está e o que não está incluso no pacote e botão para voltar aos destinos
 - **Orçamento**: formulário com nome, telefone e destino, enviado para a API e seguido de uma mensagem de confirmação em modal. Pelo botão "Pedir orçamento" do card, o destino já vem selecionado
 - **Contatos**: horário de atendimento, telefone e e-mail fictícios
 - **Privacidade**: explica o que é feito com os dados do orçamento e do cadastro
 - **Login**: feito pela [agencia-turismo-api](https://github.com/denneraladim/agencia-turismo-api), com botão para mostrar a senha e botão "Entrar como Admin (demonstração)"
 - **Cadastro**: aberto a qualquer visitante, que entra como Atendente
-- **Pedidos**: lista dos pedidos de orçamento recebidos, para Admin e Atendente, com filtro por situação e botão "Marcar como atendido"
+- **Pedidos**: lista dos pedidos de orçamento recebidos, para Admin e Atendente, com filtro por situação e botão "Marcar como atendido". Rodando no computador, o Admin também pode excluir, com confirmação
 - **Usuários**: área restrita para cadastrar (com senha inicial), editar e excluir usuários pela API
 - **Esqueceu a senha?**: funciona só rodando no computador. O projeto não envia e-mail, então o link para criar a nova senha aparece no terminal da API (em um site real, iria por e-mail). No site publicado, essa opção fica escondida
 - **Alterar senha**: o usuário logado troca a própria senha e entra novamente
@@ -79,7 +79,7 @@ Regras aplicadas na página de detalhes (valores de exemplo):
 - No site publicado, a lista mostra só os 4 últimos dígitos do telefone; rodando no computador, mostra o número completo
 - Ficam guardados os 50 pedidos mais recentes, no banco de dados PostgreSQL ([Neon](https://neon.com/)) usado pela API
 - Na demonstração, a lista começa com dois pedidos fictícios
-- Não há botão para excluir pedidos
+- O Admin pode excluir pedidos, mas só rodando no computador; no site publicado o botão não aparece
 
 ## Acesso de demonstração
 
@@ -126,7 +126,7 @@ src/
 │   └── img/      ilustrações das páginas Home e Sobre
 ├── Routes/       PrivateRoutes, que protege as páginas restritas
 ├── types/        perfis de acesso (roles.ts)
-├── data/         destinos, fotos, usuários, pedidos e dados da agência
+├── data/         formato dos destinos e busca na API (useDestinos), fotos, usuários, pedidos e dados da agência
 ├── contexts/     sessão do usuário logado
 ├── services/     comunicação com a API
 ├── styles/       estilos globais, cores, breakpoints e mixins Sass
@@ -148,7 +148,7 @@ O card, a página de detalhes e a opção no formulário de orçamento são cria
 
 ## Testes
 
-Os testes cobrem o comportamento de:
+Os testes simulam a API, então não precisam dela ligada. Eles cobrem o comportamento de:
 
 - **Container**, **Header**, **Footer** e o **campo de senha** (mostrar e ocultar)
 - **Destinos**, **Detalhes do destino**, **Orçamento** e **Pedidos**

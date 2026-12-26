@@ -3,11 +3,14 @@ import { useEffect, useState } from "react";
 import styles from "../Usuarios/Usuarios.module.scss";
 import type { Pedido } from "../../data/pedidos";
 import { api, mensagemDe } from "../../services/api";
+import { useAuth } from "../../contexts/auth";
 
 const formatarData = (iso: string) =>
     new Date(iso).toLocaleString("pt-BR", { dateStyle: "short", timeStyle: "short" });
 
 const Pedidos = () => {
+    const admin = useAuth().usuario?.funcao === "Admin";
+    const [excluindo, setExcluindo] = useState<Pedido | null>(null);
     const [pedidos, setPedidos] = useState<Pedido[] | null>(null);
     const [filtro, setFiltro] = useState("todos");
     const [erro, setErro] = useState("");
@@ -23,6 +26,19 @@ const Pedidos = () => {
         try {
             const salvo = await api<Pedido>(`/pedidos/${id}/atendido`, "PUT");
             setPedidos((atuais) => atuais && atuais.map((p) => (p.id === id ? salvo : p)));
+        } catch (falha) {
+            setErro(mensagemDe(falha));
+        }
+    };
+
+    const excluir = async () => {
+        if (!excluindo) return;
+        const { id } = excluindo;
+        setExcluindo(null);
+        setErro("");
+        try {
+            await api(`/pedidos/${id}`, "DELETE");
+            setPedidos((atuais) => atuais && atuais.filter((p) => p.id !== id));
         } catch (falha) {
             setErro(mensagemDe(falha));
         }
@@ -75,6 +91,11 @@ const Pedidos = () => {
                                         {!p.atendido && (
                                             <button type="button" onClick={() => atender(p.id)}>Marcar como atendido</button>
                                         )}
+                                        {admin && p.excluivel && (
+                                            <button type="button" className={styles.perigo} onClick={() => setExcluindo(p)}>
+                                                Excluir
+                                            </button>
+                                        )}
                                     </td>
                                 </tr>
                             ))}
@@ -82,6 +103,19 @@ const Pedidos = () => {
                     </table>
                 )}
             </div>
+
+            {excluindo && (
+                <div className={styles.fundo}>
+                    <div className={styles.janela} role="alertdialog" aria-modal="true" aria-labelledby="titulo-exclusao">
+                        <h2 id="titulo-exclusao">Confirmar exclusão</h2>
+                        <p>Tem certeza que deseja excluir o pedido de <strong>{excluindo.nome}</strong>?</p>
+                        <div className={styles.botoes}>
+                            <button type="button" onClick={() => setExcluindo(null)} autoFocus>Cancelar</button>
+                            <button type="button" className={styles.perigo} onClick={excluir}>Excluir</button>
+                        </div>
+                    </div>
+                </div>
+            )}
         </section>
     );
 };
