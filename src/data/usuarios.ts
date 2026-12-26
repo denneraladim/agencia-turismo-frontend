@@ -7,8 +7,8 @@ export interface Usuario {
     nome: string;
     email: string;
     funcao: Funcao;
-    // conta de demonstração no site publicado: só visualiza os usuários
-    somenteLeitura?: boolean;
+    // a API não deixa editar nem excluir
+    protegido?: boolean;
 }
 
 // como o usuário chega da API
@@ -17,13 +17,13 @@ export interface UsuarioApi {
     nome: string;
     email: string;
     role: Role;
-    somenteLeitura?: boolean;
+    protegido?: boolean;
 }
 
-export const paraUsuario = ({ id, nome, email, role, somenteLeitura }: UsuarioApi): Usuario => ({
+export const paraUsuario = ({ id, nome, email, role, protegido }: UsuarioApi): Usuario => ({
     id,
     nome,
     email,
     funcao: ROLE_LABEL[role] as Funcao,
-    somenteLeitura,
+    protegido,
 });
