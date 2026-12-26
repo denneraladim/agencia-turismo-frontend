@@ -17,6 +17,7 @@ Cada item leva à documentação oficial.
 - [TypeScript](https://www.typescriptlang.org/docs/)
 - [Vite 7](https://vite.dev/)
 - [React Router DOM 7](https://reactrouter.com/)
+- [React Hook Form](https://react-hook-form.com/) com [Yup](https://github.com/jquense/yup) (formulários e validação)
 - [Sass](https://sass-lang.com/documentation/) (CSS Modules)
 - [Vitest](https://vitest.dev/) e [React Testing Library](https://testing-library.com/docs/)
 - [ESLint](https://eslint.org/docs/latest/)
@@ -37,6 +38,7 @@ Cada item leva à documentação oficial.
 - **Esqueceu a senha?**: funciona só rodando no computador. O projeto não envia e-mail, então o link para criar a nova senha aparece no terminal da API (em um site real, iria por e-mail). No site publicado, essa opção fica escondida
 - **Alterar senha**: o usuário logado troca a própria senha e entra novamente
 - Todos os campos de senha têm o botão de mostrar e ocultar
+- **Validação dos formulários**: a mensagem aparece embaixo de cada campo. O telefone do orçamento tem máscara e exige DDD; no cadastro e em Usuários, o nome precisa ter sobrenome
 - **Rotas protegidas**: Usuários é só para o perfil Admin, Pedidos e Alterar senha exigem login; quem não tem permissão vê a tela "Acesso Negado"
 - **Página 404** para endereços inexistentes
 - Menu lateral com ícones: no computador fica recolhido e se expande pelo botão ☰ ou ao clicar em um ícone (o primeiro clique abre o menu, o seguinte vai para a página); no celular abre pelo botão flutuante. Mostra "Entrar" ou "Sair" conforme o login, "Pedidos" para quem está logado e "Usuários" apenas para o Admin
@@ -120,12 +122,13 @@ Para ver os destinos, entrar no sistema e enviar pedidos, a [agencia-turismo-api
 
 ```text
 src/
-├── Components/   componentes reutilizáveis (Header, Footer, Container, Banner, CartaoAcesso, CardPacote, FeedbackModal, CampoSenha)
+├── Components/   componentes reutilizáveis (Header, Footer, Container, Banner, CartaoAcesso, CardPacote, FeedbackModal, CampoSenha, ErroCampo)
 │   └── img/      logo e fotos dos destinos
 ├── Pages/        uma pasta por página, mais o PageBase (layout comum)
 │   └── img/      ilustrações das páginas Home e Sobre
 ├── Routes/       PrivateRoutes, que protege as páginas restritas
-├── types/        perfis de acesso (roles.ts)
+├── types/        perfis de acesso (roles.ts) e regras de validação dos formulários (Yup)
+├── utils/        máscara de telefone
 ├── data/         formato dos destinos e busca na API (useDestinos), fotos, usuários, pedidos e dados da agência
 ├── contexts/     sessão do usuário logado
 ├── services/     comunicação com a API
@@ -152,6 +155,7 @@ Os testes simulam a API, então não precisam dela ligada. Eles cobrem o comport
 
 - **Container**, **Header**, **Footer** e o **campo de senha** (mostrar e ocultar)
 - **Destinos**, **Detalhes do destino**, **Orçamento** e **Pedidos**
+- **Validação** dos formulários de orçamento e de usuário
 - **Login**, incluindo o botão de demonstração, o link de redefinição de senha e o bloqueio da página de usuários para quem não é Admin
 
 ## Acessibilidade básica

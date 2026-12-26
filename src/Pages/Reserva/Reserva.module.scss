@@ -39,6 +39,12 @@
     color: #842029;
   }
 
+  .campo {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
   label {
     display: flex;
     flex-direction: column;
@@ -86,8 +92,13 @@
 
     h2,
     button,
-    label:last-of-type {
+    .campoInteiro {
       grid-column: 1 / -1;
     }
   }
+}
+
+// campo com erro de validação
+.inputError.inputError {
+  border-color: #842029;
 }

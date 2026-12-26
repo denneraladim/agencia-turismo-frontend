@@ -113,6 +113,12 @@
     font-size: 22px;
   }
 
+  .campo {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
   label {
     display: flex;
     flex-direction: column;
@@ -181,4 +187,9 @@
   .acoes button {
     margin: 0 8px 0 0;
   }
+}
+
+// campo com erro de validação
+.inputError.inputError {
+  border-color: #842029;
 }

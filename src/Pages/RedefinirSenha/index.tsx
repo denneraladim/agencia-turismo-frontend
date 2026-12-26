@@ -1,4 +1,7 @@
-import { useState, type FormEvent } from "react";
+import { useState } from "react";
+import { useForm } from "react-hook-form";
+import { yupResolver } from "@hookform/resolvers/yup";
+import { defaultValuesRedefinirSenha, schemaRedefinirSenha, type RedefinirSenhaFormData } from "../../types/acessoSchema";
 import { Link, useLocation } from "react-router-dom";
 import CartaoAcesso from "../../Components/CartaoAcesso";
 import styles from "../../Components/CartaoAcesso/CartaoAcesso.module.scss";
@@ -10,27 +13,23 @@ const RedefinirSenha = () => {
     // o código vem depois do "#", que o navegador não envia ao servidor do site
     const codigo = useLocation().hash.slice(1);
     const { sair } = useAuth();
-    const [senha, setSenha] = useState("");
-    const [confirmacao, setConfirmacao] = useState("");
+    const { register, handleSubmit, formState: { errors, isSubmitting } } = useForm<RedefinirSenhaFormData>({
+        resolver: yupResolver(schemaRedefinirSenha),
+        defaultValues: defaultValuesRedefinirSenha,
+    });
     const [erro, setErro] = useState("");
-    const [enviando, setEnviando] = useState(false);
     const [pronto, setPronto] = useState(false);
 
-    const enviar = async (evento: FormEvent) => {
-        evento.preventDefault();
-        if (senha !== confirmacao) return setErro("As senhas são diferentes.");
-
+    const enviar = handleSubmit(async ({ senha }) => {
         setErro("");
-        setEnviando(true);
         try {
             await api("/senha/redefinir", "POST", { codigo, novaSenha: senha });
             sair(); // a sessão aberta com a senha antiga deixa de valer
             setPronto(true);
         } catch (falha) {
             setErro(mensagemDe(falha));
-            setEnviando(false);
         }
-    };
+    });
 
     return (
         <CartaoAcesso titulo="Nova senha">
@@ -39,25 +38,21 @@ const RedefinirSenha = () => {
             {pronto && <p className={styles.aviso} role="status">Senha redefinida. Já pode entrar com a nova.</p>}
 
             {!pronto && codigo && (
-                <form onSubmit={enviar}>
+                <form onSubmit={enviar} noValidate>
                     <CampoSenha
                         rotulo="Nova senha"
                         placeholder="Mínimo de 8 caracteres"
                         autoComplete="new-password"
-                        minLength={8}
-                        value={senha}
-                        onChange={(e) => setSenha(e.target.value)}
-                        required
+                        erro={errors.senha?.message}
+                        {...register("senha")}
                     />
                     <CampoSenha
                         rotulo="Confirmar senha"
                         autoComplete="new-password"
-                        minLength={8}
-                        value={confirmacao}
-                        onChange={(e) => setConfirmacao(e.target.value)}
-                        required
+                        erro={errors.confirmacao?.message}
+                        {...register("confirmacao")}
                     />
-                    <button type="submit" className={styles.principal} disabled={enviando}>Salvar</button>
+                    <button type="submit" className={styles.principal} disabled={isSubmitting}>Salvar</button>
                 </form>
             )}
 

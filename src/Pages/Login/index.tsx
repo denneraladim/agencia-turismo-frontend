@@ -1,4 +1,8 @@
-import { useState, type FormEvent } from "react";
+import { useState } from "react";
+import { useForm } from "react-hook-form";
+import { yupResolver } from "@hookform/resolvers/yup";
+import { defaultValuesLogin, schemaLogin, type LoginFormData } from "../../types/acessoSchema";
+import ErroCampo from "../../Components/ErroCampo";
 import { Link, Navigate } from "react-router-dom";
 import CartaoAcesso from "../../Components/CartaoAcesso";
 import styles from "../../Components/CartaoAcesso/CartaoAcesso.module.scss";
@@ -8,58 +12,59 @@ import { mensagemDe } from "../../services/api";
 
 const Login = () => {
     const { usuario, entrar, entrarDemo } = useAuth();
-    const [email, setEmail] = useState("");
-    const [senha, setSenha] = useState("");
+    const { register, handleSubmit, formState: { errors, isSubmitting } } = useForm<LoginFormData>({
+        resolver: yupResolver(schemaLogin),
+        defaultValues: defaultValuesLogin,
+    });
     const [erro, setErro] = useState("");
-    const [enviando, setEnviando] = useState(false);
+    const [entrandoDemo, setEntrandoDemo] = useState(false);
 
     if (usuario) return <Navigate to="/" replace />;
 
     const acessar = async (entrada: () => Promise<void>) => {
         setErro("");
-        setEnviando(true);
         try {
             await entrada();
         } catch (falha) {
             setErro(mensagemDe(falha));
-            setEnviando(false);
         }
     };
 
-    const enviar = (evento: FormEvent) => {
-        evento.preventDefault();
-        acessar(() => entrar(email, senha));
-    };
+    const enviar = handleSubmit(({ email, senha }) => acessar(() => entrar(email, senha)));
 
     return (
         <CartaoAcesso titulo="Entrar">
             {erro && <div className={styles.erro} role="alert">{erro}</div>}
 
-            <form onSubmit={enviar}>
+            <form onSubmit={enviar} noValidate>
                 <div className={styles.campo}>
                     <label htmlFor="email">E-mail</label>
                     <input
                         id="email"
                         type="email"
                         autoComplete="username"
-                        value={email}
-                        onChange={(e) => setEmail(e.target.value)}
-                        required
+                        aria-invalid={Boolean(errors.email)}
+                        className={errors.email ? styles.inputError : ""}
+                        {...register("email")}
                     />
+                    <ErroCampo mensagem={errors.email?.message} />
                 </div>
 
                 <CampoSenha
                     rotulo="Senha"
                     autoComplete="current-password"
-                    value={senha}
-                    onChange={(e) => setSenha(e.target.value)}
-                    required
+                    erro={errors.senha?.message}
+                    {...register("senha")}
                 />
 
-                <button type="submit" className={styles.principal} disabled={enviando}>Entrar</button>
+                <button type="submit" className={styles.principal} disabled={isSubmitting || entrandoDemo}>Entrar</button>
             </form>
 
-            <button type="button" className={styles.secundario} disabled={enviando} onClick={() => acessar(entrarDemo)}>
+            <button type="button" className={styles.secundario} disabled={isSubmitting || entrandoDemo} onClick={async () => {
+                setEntrandoDemo(true);
+                await acessar(entrarDemo);
+                setEntrandoDemo(false);
+            }}>
                 Entrar como Admin (demonstração)
             </button>
 

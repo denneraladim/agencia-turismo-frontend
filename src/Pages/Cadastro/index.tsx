@@ -1,4 +1,8 @@
-import { useState, type FormEvent, type InputHTMLAttributes } from "react";
+import { useState, type InputHTMLAttributes } from "react";
+import { useForm } from "react-hook-form";
+import { yupResolver } from "@hookform/resolvers/yup";
+import { defaultValuesCadastro, schemaCadastro, type CadastroFormData } from "../../types/acessoSchema";
+import ErroCampo from "../../Components/ErroCampo";
 import { Link, Navigate } from "react-router-dom";
 import CartaoAcesso from "../../Components/CartaoAcesso";
 import styles from "../../Components/CartaoAcesso/CartaoAcesso.module.scss";
@@ -6,63 +10,53 @@ import CampoSenha from "../../Components/CampoSenha";
 import { useAuth } from "../../contexts/auth";
 import { api, mensagemDe } from "../../services/api";
 
-const vazio = { nome: "", email: "", confirmarEmail: "", senha: "", confirmarSenha: "" };
-
-const textos: [keyof typeof vazio, string, InputHTMLAttributes<HTMLInputElement>][] = [
+const textos: [keyof CadastroFormData, string, InputHTMLAttributes<HTMLInputElement>][] = [
     ["nome", "Nome completo", { autoComplete: "name", placeholder: "Digite o seu nome completo" }],
     ["email", "E-mail", { type: "email", autoComplete: "email", placeholder: "Digite o seu e-mail" }],
     ["confirmarEmail", "Confirme seu e-mail", { type: "email", autoComplete: "email", placeholder: "Confirme seu e-mail" }],
 ];
 
-const senhas: [keyof typeof vazio, string, string][] = [
+const senhas: [keyof CadastroFormData, string, string][] = [
     ["senha", "Senha", "Mínimo de 8 caracteres"],
     ["confirmarSenha", "Confirmar senha", "Confirme a senha"],
 ];
 
 const Cadastro = () => {
     const { usuario, entrar } = useAuth();
-    const [dados, setDados] = useState(vazio);
+    const { register, handleSubmit, formState: { errors, isSubmitting } } = useForm<CadastroFormData>({
+        resolver: yupResolver(schemaCadastro),
+        defaultValues: defaultValuesCadastro,
+    });
     const [erro, setErro] = useState("");
-    const [enviando, setEnviando] = useState(false);
 
     if (usuario) return <Navigate to="/" replace />;
 
-    const enviar = async (evento: FormEvent) => {
-        evento.preventDefault();
-        const nome = dados.nome.trim();
-        const email = dados.email.trim().toLowerCase();
-        if (!nome) return setErro("Informe o nome completo.");
-        if (email !== dados.confirmarEmail.trim().toLowerCase()) return setErro("Os e-mails são diferentes.");
-        if (dados.senha !== dados.confirmarSenha) return setErro("As senhas são diferentes.");
-
+    const enviar = handleSubmit(async ({ nome, email, senha }) => {
         setErro("");
-        setEnviando(true);
         try {
-            await api("/cadastro", "POST", { nome, email, senha: dados.senha });
-            await entrar(email, dados.senha);
+            await api("/cadastro", "POST", { nome, email, senha });
+            await entrar(email, senha);
         } catch (falha) {
             setErro(mensagemDe(falha));
-            setEnviando(false);
         }
-    };
-
-    const alterar = (campo: keyof typeof vazio, valor: string) => setDados({ ...dados, [campo]: valor });
+    });
 
     return (
         <CartaoAcesso titulo="Cadastrar">
             <p className={styles.aviso}>Este é um site de demonstração: não use dados nem senhas reais.</p>
 
-            <form onSubmit={enviar}>
+            <form onSubmit={enviar} noValidate>
                 {textos.map(([campo, rotulo, atributos]) => (
                     <div key={campo} className={styles.campo}>
                         <label htmlFor={campo}>{rotulo} *</label>
                         <input
                             {...atributos}
                             id={campo}
-                            value={dados[campo]}
-                            onChange={(e) => alterar(campo, e.target.value)}
-                            required
+                            aria-invalid={Boolean(errors[campo])}
+                            className={errors[campo] ? styles.inputError : ""}
+                            {...register(campo)}
                         />
+                        <ErroCampo mensagem={errors[campo]?.message} />
                     </div>
                 ))}
 
@@ -72,17 +66,15 @@ const Cadastro = () => {
                         rotulo={`${rotulo} *`}
                         placeholder={dica}
                         autoComplete="new-password"
-                        minLength={8}
-                        value={dados[campo]}
-                        onChange={(e) => alterar(campo, e.target.value)}
-                        required
+                        erro={errors[campo]?.message}
+                        {...register(campo)}
                     />
                 ))}
 
                 {/* junto do botão, para ser visto sem rolar a página */}
                 {erro && <div className={styles.erro} role="alert">{erro}</div>}
 
-                <button type="submit" className={styles.principal} disabled={enviando}>Registrar gratuitamente</button>
+                <button type="submit" className={styles.principal} disabled={isSubmitting}>Registrar gratuitamente</button>
             </form>
 
             <div className={styles.links}>

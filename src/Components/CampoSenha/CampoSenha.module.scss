@@ -38,3 +38,7 @@
     height: 22px;
   }
 }
+
+.campo .linha input[aria-invalid="true"] {
+  border-color: #842029;
+}
