@@ -33,40 +33,13 @@ const AppRoutes = () => {
                     <Route path="/sobre" element={<Sobre />} />
                     <Route path="/privacidade" element={<Privacidade />} />
 
+                    <Route path="/destinos" element={<Destinos />} />
+                    <Route path="/destinos/:slug" element={<DetalhesDestino />} />
+                    <Route path="/reserva" element={<Reserva />} />
+                    <Route path="/contatos" element={<Contatos />} />
+
                     {/* privadas */}
 
-                    <Route
-                        path="/destinos"
-                        element={
-                            <PrivateRoutes allowedRoles={[Role.Admin, Role.Atendente]}>
-                                <Destinos />
-                            </PrivateRoutes>
-                        }
-                    />
-                    <Route
-                        path="/destinos/:slug"
-                        element={
-                            <PrivateRoutes allowedRoles={[Role.Admin, Role.Atendente]}>
-                                <DetalhesDestino />
-                            </PrivateRoutes>
-                        }
-                    />
-                    <Route
-                        path="/reserva"
-                        element={
-                            <PrivateRoutes allowedRoles={[Role.Admin, Role.Atendente]}>
-                                <Reserva />
-                            </PrivateRoutes>
-                        }
-                    />
-                    <Route
-                        path="/contatos"
-                        element={
-                            <PrivateRoutes allowedRoles={[Role.Admin, Role.Atendente]}>
-                                <Contatos />
-                            </PrivateRoutes>
-                        }
-                    />
                     <Route
                         path="/usuarios"
                         element={

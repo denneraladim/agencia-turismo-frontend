@@ -36,7 +36,7 @@ Cada item leva à documentação oficial.
 - **Esqueceu a senha?**: funciona só rodando no computador. O projeto não envia e-mail, então o link para criar a nova senha aparece no terminal da API (em um site real, iria por e-mail). No site publicado, essa opção fica escondida
 - **Alterar senha**: o usuário logado troca a própria senha e entra novamente
 - Todos os campos de senha têm o botão de mostrar e ocultar
-- **Rotas protegidas**: Destinos, detalhes, Orçamento e Contatos exigem login; Usuários é só para o perfil Admin, e quem não tem permissão vê a tela "Acesso Negado"
+- **Rotas protegidas**: Usuários é só para o perfil Admin e Alterar senha exige login; quem não tem permissão vê a tela "Acesso Negado"
 - **Página 404** para endereços inexistentes
 - Menu lateral com ícones: no computador fica recolhido e se expande pelo botão ☰ ou ao clicar em um ícone (o primeiro clique abre o menu, o seguinte vai para a página); no celular abre pelo botão flutuante. Mostra "Entrar" ou "Sair" conforme o login, e "Usuários" apenas para o Admin
 - Ano do rodapé atualizado automaticamente
@@ -52,10 +52,10 @@ Cada item leva à documentação oficial.
 | `/cadastro` | Cadastro | Público |
 | `/recuperar-senha` | Pedir o link de nova senha | Público |
 | `/redefinir-senha` | Criar a nova senha | Público |
-| `/destinos` | Destinos | Admin e Atendente |
-| `/destinos/:slug` | Detalhes do destino (ex.: `/destinos/ouro-preto`) | Admin e Atendente |
-| `/reserva` | Orçamento | Admin e Atendente |
-| `/contatos` | Contatos | Admin e Atendente |
+| `/destinos` | Destinos | Público |
+| `/destinos/:slug` | Detalhes do destino (ex.: `/destinos/ouro-preto`) | Público |
+| `/reserva` | Orçamento | Público |
+| `/contatos` | Contatos | Público |
 | `/usuarios` | Usuários | Admin |
 | `/senha` | Alterar senha | Admin e Atendente |
 | endereço inexistente | Página 404 | Público |
