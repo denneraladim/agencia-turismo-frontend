@@ -8,6 +8,7 @@ const caminhos = {
     orcamento: "M6 3h9l4 4v14H6zM14 3v5h5M9 13h6M9 17h6",
     contatos: "M3 5h18v14H3zM3 7l9 6 9-6",
     privacidade: "M12 3l8 3v5c0 5-3.4 8.4-8 10-4.6-1.6-8-5-8-10V6z",
+    pedidos: "M9 3h6v4H9zM9 5H5v16h14V5h-4M9 12h6M9 16h6",
     usuarios: "M9 4a4 4 0 100 8 4 4 0 000-8zM2 21c0-4 3-6 7-6s7 2 7 6M16 4a4 4 0 010 8M18 15c2.5.8 4 2.8 4 6",
     senha: "M6 11h12v10H6zM8 11V8a4 4 0 018 0v3M12 15v2",
     entrar: "M14 4h6v16h-6M3 12h12M11 8l4 4-4 4",

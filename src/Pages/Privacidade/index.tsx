@@ -16,9 +16,11 @@ const Privacidade = () => {
 
                 <h2>Dados do formulário</h2>
                 <p>
-                    A página de orçamento pede Nome, Telefone e Destino. Essas informações não são
-                    enviadas nem armazenadas: o nome é usado só para montar a mensagem de
-                    confirmação na tela. Ninguém entrará em contato.
+                    A página de orçamento pede Nome, Telefone e Destino. Essas informações são
+                    enviadas para a API da demonstração e mantidas na memória até o servidor
+                    reiniciar. Qualquer visitante pode entrar como administrador de demonstração e
+                    ver o nome, o destino e os últimos 4 dígitos do telefone. Ninguém entrará em
+                    contato.
                 </p>
                 <p>Recomendamos preencher o formulário com dados inventados.</p>
 
@@ -45,8 +47,8 @@ const Privacidade = () => {
                 <h2>Seus direitos</h2>
                 <p>
                     A Lei Geral de Proteção de Dados (Lei nº 13.709/2018) garante, entre outros, o
-                    direito de acessar, corrigir e excluir dados pessoais. Como este site não guarda
-                    dados do formulário, não há registros a consultar ou apagar.
+                    direito de acessar, corrigir e excluir dados pessoais. Nesta demonstração, os dados
+                    do formulário e do cadastro são apagados quando o servidor reinicia.
                 </p>
 
                 <h2>Contato</h2>
@@ -54,7 +56,7 @@ const Privacidade = () => {
                     Os canais de demonstração estão na página de <Link to="/contatos">Contatos</Link>.
                 </p>
 
-                <p className={styles.data}>Última atualização: 25 de dezembro de 2026.</p>
+                <p className={styles.data}>Última atualização: 26 de dezembro de 2026.</p>
             </article>
         </section>
     )

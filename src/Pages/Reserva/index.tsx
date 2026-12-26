@@ -4,19 +4,32 @@ import { useSearchParams } from "react-router-dom";
 import styles from "./Reserva.module.scss";
 import { destinos } from "../../data/destinos";
 import FeedbackModal from "../../Components/FeedbackModal";
+import { api, mensagemDe } from "../../services/api";
 
 const Reserva = () => {
     // nome de quem pediu; null enquanto não houve pedido
     const [enviado, setEnviado] = useState<string | null>(null);
+    const [enviando, setEnviando] = useState(false);
+    const [erro, setErro] = useState("");
     const [parametros] = useSearchParams();
     // preenchido quando a pessoa chega pelo card de um destino
     const escolhido = destinos.find(({ local }) => local === parametros.get("destino"))?.local ?? "";
 
-    const enviar = (evento: FormEvent<HTMLFormElement>) => {
+    const enviar = async (evento: FormEvent<HTMLFormElement>) => {
         evento.preventDefault();
         const formulario = evento.currentTarget;
-        setEnviado(String(new FormData(formulario).get("nome")).trim());
-        formulario.reset();
+        const pedido = Object.fromEntries(new FormData(formulario));
+        setErro("");
+        setEnviando(true);
+        try {
+            await api("/pedidos", "POST", pedido);
+            setEnviado(String(pedido.nome).trim());
+            formulario.reset();
+        } catch (falha) {
+            setErro(mensagemDe(falha));
+        } finally {
+            setEnviando(false);
+        }
     };
 
     return (
@@ -25,6 +38,7 @@ const Reserva = () => {
 
             <form onSubmit={enviar}>
                 <h2>Informações e reservas</h2>
+                <p>Site de demonstração: use dados inventados.</p>
                 <label>
                     Nome
                     <input name="nome" type="text" autoComplete="name" required />
@@ -40,9 +54,8 @@ const Reserva = () => {
                         {destinos.map(({ local }) => <option key={local}>{local}</option>)}
                     </select>
                 </label>
-                <button type="submit">Pedir orçamento</button>
-
-                {/* ATENÇÃO: ainda não há servidor, o pedido não é transmitido; ligar o envio antes de publicar */}
+                {erro && <p role="alert">{erro}</p>}
+                <button type="submit" disabled={enviando}>{enviando ? "Enviando..." : "Pedir orçamento"}</button>
             </form>
 
             {enviado !== null && (

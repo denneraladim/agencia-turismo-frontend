@@ -31,6 +31,14 @@
     font-weight: 400;
   }
 
+  p {
+    grid-column: 1 / -1;
+  }
+
+  p[role="alert"] {
+    color: #842029;
+  }
+
   label {
     display: flex;
     flex-direction: column;

@@ -1,10 +1,14 @@
 import { render, screen, fireEvent } from '@testing-library/react';
-import { describe, it, expect } from 'vitest';
+import { describe, it, expect, afterEach, vi } from 'vitest';
 import { MemoryRouter } from 'react-router-dom';
 import Reserva from './index';
 
 describe('Reserva', () => {
-  it('pede nome, telefone e destino e confirma o pedido em um modal', () => {
+  afterEach(() => vi.unstubAllGlobals());
+
+  it('pede nome, telefone e destino e envia o pedido para a API e confirma em um modal', async () => {
+    vi.stubGlobal('fetch', vi.fn(() => Promise.resolve(new Response('{}', { status: 201 }))));
+
     render(
       <MemoryRouter initialEntries={['/reserva?destino=Gramado']}>
         <Reserva />
@@ -18,7 +22,11 @@ describe('Reserva', () => {
     fireEvent.change(screen.getByLabelText('Telefone'), { target: { value: '(31) 90000-0000' } });
     fireEvent.click(screen.getByRole('button', { name: 'Pedir orçamento' }));
 
-    const modal = screen.getByRole('dialog', { name: 'Obrigado, Cliente Teste!' });
+    const modal = await screen.findByRole('dialog', { name: 'Obrigado, Cliente Teste!' });
+    expect(fetch).toHaveBeenCalledWith(
+      expect.stringMatching(/\/pedidos$/),
+      expect.objectContaining({ body: JSON.stringify({ nome: 'Cliente Teste', telefone: '(31) 90000-0000', destino: 'Gramado' }) }),
+    );
     expect(modal).toHaveTextContent('A agência de turismo entrará em contato.');
 
     fireEvent.click(screen.getByRole('button', { name: 'OK' }));

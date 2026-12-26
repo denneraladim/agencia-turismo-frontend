@@ -5,9 +5,9 @@ Aplicação front-end de uma agência de turismo fictícia, desenvolvida com Rea
 
 🔗 Projeto online: https://agencia-turismo-frontend.vercel.app/
 
-> Projeto de demonstração: a agência, os preços e os contatos são fictícios, e o formulário de orçamento não envia os dados para nenhum servidor.
+> Projeto de demonstração: a agência, os preços e os contatos são fictícios. Use dados inventados nos formulários.
 
-> ⏳ A API roda no plano gratuito do Render e dorme quando fica sem uso. O primeiro login ou cadastro pode demorar um pouco; é só aguardar.
+> ⏳ A API roda no plano gratuito do Render e dorme quando fica sem uso. O primeiro login, cadastro ou pedido de orçamento pode demorar um pouco; é só aguardar.
 
 ## Tecnologias
 
@@ -27,18 +27,19 @@ Cada item leva à documentação oficial.
 - **Sobre**: informações sobre a agência
 - **Destinos**: 16 cards em ordem alfabética, com foto, cidade, duração, preço e os botões "Saiba mais" e "Pedir orçamento"
 - **Detalhes do destino**: descrição, o que está e o que não está incluso no pacote e botão para voltar aos destinos
-- **Orçamento**: formulário com nome, telefone e destino, seguido de uma mensagem de confirmação em modal. Pelo botão "Pedir orçamento" do card, o destino já vem selecionado
+- **Orçamento**: formulário com nome, telefone e destino, enviado para a API e seguido de uma mensagem de confirmação em modal. Pelo botão "Pedir orçamento" do card, o destino já vem selecionado
 - **Contatos**: horário de atendimento, telefone e e-mail fictícios
 - **Privacidade**: explica o que é feito com os dados do formulário
 - **Login**: feito pela [agencia-turismo-api](https://github.com/denneraladim/agencia-turismo-api), com botão para mostrar a senha e botão "Entrar como Admin (demonstração)"
 - **Cadastro**: aberto a qualquer visitante, que entra como Atendente
+- **Pedidos**: lista dos pedidos de orçamento recebidos, para Admin e Atendente, com filtro por situação, botão "Marcar como atendido". No site publicado, o telefone aparece escondido em parte; no computador, completo
 - **Usuários**: área restrita para cadastrar (com senha inicial), editar e excluir usuários pela API
 - **Esqueceu a senha?**: funciona só rodando no computador. O projeto não envia e-mail, então o link para criar a nova senha aparece no terminal da API (em um site real, iria por e-mail). No site publicado, essa opção fica escondida
 - **Alterar senha**: o usuário logado troca a própria senha e entra novamente
 - Todos os campos de senha têm o botão de mostrar e ocultar
-- **Rotas protegidas**: Usuários é só para o perfil Admin e Alterar senha exige login; quem não tem permissão vê a tela "Acesso Negado"
+- **Rotas protegidas**: Usuários é só para o perfil Admin, Pedidos e Alterar senha exigem login; quem não tem permissão vê a tela "Acesso Negado"
 - **Página 404** para endereços inexistentes
-- Menu lateral com ícones: no computador fica recolhido e se expande pelo botão ☰ ou ao clicar em um ícone (o primeiro clique abre o menu, o seguinte vai para a página); no celular abre pelo botão flutuante. Mostra "Entrar" ou "Sair" conforme o login, e "Usuários" apenas para o Admin
+- Menu lateral com ícones: no computador fica recolhido e se expande pelo botão ☰ ou ao clicar em um ícone (o primeiro clique abre o menu, o seguinte vai para a página); no celular abre pelo botão flutuante. Mostra "Entrar" ou "Sair" conforme o login, "Pedidos" para quem está logado e "Usuários" apenas para o Admin
 - Ano do rodapé atualizado automaticamente
 
 ## Rotas
@@ -56,11 +57,12 @@ Cada item leva à documentação oficial.
 | `/destinos/:slug` | Detalhes do destino (ex.: `/destinos/ouro-preto`) | Público |
 | `/reserva` | Orçamento | Público |
 | `/contatos` | Contatos | Público |
+| `/pedidos` | Pedidos recebidos | Admin e Atendente |
 | `/usuarios` | Usuários | Admin |
 | `/senha` | Alterar senha | Admin e Atendente |
 | endereço inexistente | Página 404 | Público |
 
-Sem login, as páginas restritas levam para `/login`. A regra fica em [src/Routes/PrivateRoutes..tsx](src/Routes/PrivateRoutes..tsx), os perfis em [src/types/roles.ts](src/types/roles.ts) e a lista de rotas em [src/routes.tsx](src/routes.tsx). O login e os usuários são conferidos pela API; o bloqueio das páginas no navegador é apenas visual.
+Sem login, as páginas restritas levam para `/login`. A regra fica em [src/Routes/PrivateRoutes..tsx](src/Routes/PrivateRoutes..tsx), os perfis em [src/types/roles.ts](src/types/roles.ts) e a lista de rotas em [src/routes.tsx](src/routes.tsx). O login, os usuários e os pedidos são conferidos pela API; o bloqueio das páginas no navegador é apenas visual.
 
 ## Pacotes
 
@@ -86,7 +88,7 @@ npm install
 npm run dev
 ```
 
-Para entrar no sistema, a [agencia-turismo-api](https://github.com/denneraladim/agencia-turismo-api) precisa estar rodando. O endereço padrão é `http://localhost:3001`; para usar outro, defina `VITE_API_URL` no arquivo `.env`.
+Para entrar no sistema e enviar pedidos, a [agencia-turismo-api](https://github.com/denneraladim/agencia-turismo-api) precisa estar rodando. O endereço padrão é `http://localhost:3001`; para usar outro, defina `VITE_API_URL` no arquivo `.env`.
 
 ## Scripts
 
@@ -109,7 +111,7 @@ src/
 │   └── img/      ilustrações das páginas Home e Sobre
 ├── Routes/       PrivateRoutes, que protege as páginas restritas
 ├── types/        perfis de acesso (roles.ts)
-├── data/         destinos, fotos, usuários e dados da agência
+├── data/         destinos, fotos, usuários, pedidos e dados da agência
 ├── contexts/     sessão do usuário logado
 ├── services/     comunicação com a API
 ├── styles/       estilos globais, cores, breakpoints e mixins Sass
@@ -132,7 +134,7 @@ O card, a página de detalhes e a opção no formulário de orçamento são cria
 Os testes cobrem o comportamento de:
 
 - **Container**, **Header**, **Footer** e o **campo de senha** (mostrar e ocultar)
-- **Destinos**, **Detalhes do destino** e **Orçamento**
+- **Destinos**, **Detalhes do destino**, **Orçamento** e **Pedidos**
 - **Login**, incluindo o botão de demonstração, o link de redefinição de senha e o bloqueio da página de usuários para quem não é Admin
 
 ## Acessibilidade básica

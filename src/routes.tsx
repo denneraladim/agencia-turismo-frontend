@@ -16,6 +16,7 @@ import RecuperarSenha from "./Pages/RecuperarSenha";
 import RedefinirSenha from "./Pages/RedefinirSenha";
 import Usuarios from "./Pages/Usuarios";
 import AlterarSenha from "./Pages/AlterarSenha";
+import Pedidos from "./Pages/Pedidos";
 import PrivateRoutes from "./Routes/PrivateRoutes.";
 import { Role } from "./types/roles";
 
@@ -40,6 +41,14 @@ const AppRoutes = () => {
 
                     {/* privadas */}
 
+                    <Route
+                        path="/pedidos"
+                        element={
+                            <PrivateRoutes allowedRoles={[Role.Admin, Role.Atendente]}>
+                                <Pedidos />
+                            </PrivateRoutes>
+                        }
+                    />
                     <Route
                         path="/usuarios"
                         element={
