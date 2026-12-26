@@ -7,6 +7,8 @@ Aplicação front-end de uma agência de turismo fictícia, desenvolvida com Rea
 
 > Projeto de demonstração: a agência, os preços e os contatos são fictícios, e o formulário de orçamento não envia os dados para nenhum servidor.
 
+> ⏳ A API roda no plano gratuito do Render e dorme quando fica sem uso. O primeiro login ou cadastro pode demorar um pouco; é só aguardar.
+
 ## Tecnologias
 
 Cada item leva à documentação oficial.
@@ -31,7 +33,7 @@ Cada item leva à documentação oficial.
 - **Login**: feito pela [agencia-turismo-api](https://github.com/denneraladim/agencia-turismo-api), com botão para mostrar a senha e botão "Entrar como Admin (demonstração)"
 - **Cadastro**: aberto a qualquer visitante, que entra como Atendente
 - **Usuários**: área restrita para cadastrar (com senha inicial), editar e excluir usuários pela API
-- **Esqueceu a senha?**: em desenvolvimento, a API escreve o link de redefinição no terminal (não há envio de e-mail; em um site real, o link iria por e-mail). No site publicado, o link "Esqueceu a senha?" não aparece
+- **Esqueceu a senha?**: funciona só rodando no computador. O projeto não envia e-mail, então o link para criar a nova senha aparece no terminal da API (em um site real, iria por e-mail). No site publicado, essa opção fica escondida
 - **Alterar senha**: o usuário logado troca a própria senha e entra novamente
 - Todos os campos de senha têm o botão de mostrar e ocultar
 - **Rotas protegidas**: Destinos, detalhes, Orçamento e Contatos exigem login; Usuários é só para o perfil Admin, e quem não tem permissão vê a tela "Acesso Negado"
@@ -94,8 +96,7 @@ Para entrar no sistema, a [agencia-turismo-api](https://github.com/denneraladim/
 | `npm run build` | Verifica os tipos e gera a versão de produção |
 | `npm run preview` | Serve a versão de produção localmente |
 | `npm run lint` | Analisa o código com ESLint |
-| `npm run test` | Roda os testes em modo de observação |
-| `npm run test:watch` | Mesmo que o anterior, com o modo de observação explícito |
+| `npm run test` | Roda os testes em modo de observação (o mesmo que `npm run test:watch`) |
 | `npx vitest run` | Roda os testes uma única vez |
 
 ## Estrutura do projeto
@@ -130,9 +131,9 @@ O card, a página de detalhes e a opção no formulário de orçamento são cria
 
 Os testes cobrem o comportamento de:
 
-- **Container**, **Header** e **Footer**
+- **Container**, **Header**, **Footer** e o **campo de senha** (mostrar e ocultar)
 - **Destinos**, **Detalhes do destino** e **Orçamento**
-- **Login** e bloqueio da página de usuários para quem não é Admin
+- **Login**, incluindo o botão de demonstração, o link de redefinição de senha e o bloqueio da página de usuários para quem não é Admin
 
 ## Acessibilidade básica
 
