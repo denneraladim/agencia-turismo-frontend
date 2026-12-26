@@ -3,48 +3,55 @@
 
 .fundo {
   @include m.flex-center;
-  padding: 24px 16px;
-  background-color: c.$color-destaque;
+  padding: 16px;
+  background-color: c.$color-primary;
 }
 
 .cartao {
   width: 100%;
-  max-width: 480px;
+  max-width: 360px;
   display: flex;
   flex-direction: column;
-  gap: 16px;
-  padding: 32px 24px;
-  border-radius: 28px;
+  gap: 10px;
+  padding: 20px;
+  border-radius: 12px;
   background-color: #fff;
   color: c.$color-titulo;
 
   h1 {
-    font-size: 40px;
+    font-size: 1.4rem;
   }
 
   form {
     display: flex;
     flex-direction: column;
-    gap: 14px;
+    gap: 8px;
   }
 
   label {
     font-weight: 400;
+    font-size: 0.85rem;
   }
 
   input {
     width: 100%;
-    height: 54px;
-    padding-left: 20px;
-    padding-right: 20px;
+    height: 36px;
+    padding-left: 14px;
+    padding-right: 14px;
     border: 1px solid transparent;
     border-radius: 999px;
     background-color: c.$color-campo;
     font: inherit;
+    font-size: 0.9rem;
 
     &:focus {
       border-color: c.$color-destaque;
     }
+  }
+
+  input + button[type="button"] {
+    width: 36px;
+    height: 36px;
   }
 }
 
@@ -56,8 +63,8 @@
 }
 
 .voltar {
-  min-height: 40px;
-  padding: 8px 18px;
+  min-height: 32px;
+  padding: 4px 14px;
   border: 1px solid c.$color-destaque;
   border-radius: 999px;
   background: none;
@@ -72,30 +79,30 @@
 
 // o logo é branco, então vai sobre um fundo colorido
 .logo {
-  padding: 10px 14px;
-  border-radius: 16px;
+  padding: 6px 10px;
+  border-radius: 10px;
   background-color: c.$color-destaque;
 
   img {
     display: block;
-    width: 90px;
+    width: 56px;
   }
 }
 
 .campo {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 2px;
 }
 
 .principal {
-  min-height: 58px;
+  min-height: 38px;
   border: 0;
   border-radius: 999px;
   background-color: c.$color-destaque;
   color: #fff;
   font: inherit;
-  font-size: 18px;
+  font-size: 0.95rem;
   cursor: pointer;
 
   &:disabled {
@@ -104,12 +111,13 @@
 }
 
 .secundario {
-  min-height: 54px;
+  min-height: 38px;
   border: 2px solid c.$color-destaque;
   border-radius: 999px;
   background: none;
   color: c.$color-destaque;
   font: inherit;
+  font-size: 0.85rem;
   cursor: pointer;
 
   &:disabled {
@@ -122,6 +130,7 @@
   flex-wrap: wrap;
   gap: 8px;
   color: c.$color-destaque;
+  font-size: 0.85rem;
 
   a,
   button {
@@ -140,9 +149,9 @@
 
 .aviso,
 .erro {
-  padding: 12px 16px;
-  border-radius: 16px;
-  font-size: 14px;
+  padding: 8px 12px;
+  border-radius: 10px;
+  font-size: 13px;
   overflow-wrap: anywhere;
 }
 
