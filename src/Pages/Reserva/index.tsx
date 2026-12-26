@@ -2,7 +2,7 @@
 import { useState, type FormEvent } from "react";
 import { useSearchParams } from "react-router-dom";
 import styles from "./Reserva.module.scss";
-import { destinos } from "../../data/destinos";
+import { useDestinos } from "../../data/useDestinos";
 import FeedbackModal from "../../Components/FeedbackModal";
 import { api, mensagemDe } from "../../services/api";
 
@@ -12,8 +12,9 @@ const Reserva = () => {
     const [enviando, setEnviando] = useState(false);
     const [erro, setErro] = useState("");
     const [parametros] = useSearchParams();
+    const { destinos, erro: erroDestinos } = useDestinos();
     // preenchido quando a pessoa chega pelo card de um destino
-    const escolhido = destinos.find(({ local }) => local === parametros.get("destino"))?.local ?? "";
+    const escolhido = destinos?.find(({ local }) => local === parametros.get("destino"))?.local ?? "";
 
     const enviar = async (evento: FormEvent<HTMLFormElement>) => {
         evento.preventDefault();
@@ -49,12 +50,13 @@ const Reserva = () => {
                 </label>
                 <label>
                     Destino
-                    <select name="destino" defaultValue={escolhido} required>
-                        <option value="" disabled>Para onde você quer ir?</option>
-                        {destinos.map(({ local }) => <option key={local}>{local}</option>)}
+                    {/* a key recria o campo quando os destinos chegam, para marcar o escolhido */}
+                    <select key={escolhido} name="destino" defaultValue={escolhido} required>
+                        <option value="" disabled>{destinos ? "Para onde você quer ir?" : "Carregando destinos..."}</option>
+                        {destinos?.map(({ local }) => <option key={local}>{local}</option>)}
                     </select>
                 </label>
-                {erro && <p role="alert">{erro}</p>}
+                {(erro || erroDestinos) && <p role="alert">{erro || erroDestinos}</p>}
                 <button type="submit" disabled={enviando}>{enviando ? "Enviando..." : "Pedir orçamento"}</button>
             </form>
 

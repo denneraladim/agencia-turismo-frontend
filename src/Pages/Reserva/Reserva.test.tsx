@@ -2,12 +2,13 @@ import { render, screen, fireEvent } from '@testing-library/react';
 import { describe, it, expect, afterEach, vi } from 'vitest';
 import { MemoryRouter } from 'react-router-dom';
 import Reserva from './index';
+import { simularApi } from '../../data/destinos.fixture';
 
 describe('Reserva', () => {
   afterEach(() => vi.unstubAllGlobals());
 
   it('pede nome, telefone e destino e envia o pedido para a API e confirma em um modal', async () => {
-    vi.stubGlobal('fetch', vi.fn(() => Promise.resolve(new Response('{}', { status: 201 }))));
+    simularApi();
 
     render(
       <MemoryRouter initialEntries={['/reserva?destino=Gramado']}>
@@ -16,6 +17,7 @@ describe('Reserva', () => {
     );
 
     expect(screen.getAllByRole('textbox')).toHaveLength(2);
+    await screen.findByRole('option', { name: 'Gramado' });
     expect(screen.getByLabelText('Destino')).toHaveValue('Gramado');
 
     fireEvent.change(screen.getByLabelText('Nome'), { target: { value: 'Cliente Teste' } });

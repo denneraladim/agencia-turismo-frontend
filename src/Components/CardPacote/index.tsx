@@ -6,12 +6,14 @@ import styles from "./CardPacote.module.scss";
 
 const CardPacote = ({ local, cidade, uf, preco, dias, descricao }: Destino) => (
     <li className={styles.card}>
-        <img
-            src={fotoDestino(local)}
-            alt=""
-            loading="lazy"
-            decoding="async"
-        />
+        {fotoDestino(local) && (
+            <img
+                src={fotoDestino(local)}
+                alt=""
+                loading="lazy"
+                decoding="async"
+            />
+        )}
         <div className={styles.corpo}>
             <h2>{local}</h2>
             <p>{cidade} - {uf}</p>

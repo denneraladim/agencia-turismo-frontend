@@ -96,7 +96,7 @@ npm install
 npm run dev
 ```
 
-Para entrar no sistema e enviar pedidos, a [agencia-turismo-api](https://github.com/denneraladim/agencia-turismo-api) precisa estar rodando. O endereço padrão é `http://localhost:3001`; para usar outro, defina `VITE_API_URL` no arquivo `.env`.
+Para ver os destinos, entrar no sistema e enviar pedidos, a [agencia-turismo-api](https://github.com/denneraladim/agencia-turismo-api) precisa estar rodando. O endereço padrão é `http://localhost:3001`; para usar outro, defina `VITE_API_URL` no arquivo `.env`.
 
 ## Hospedagem
 
@@ -138,11 +138,13 @@ src/
 
 ## Como adicionar um destino
 
-1. Inclua o destino na lista de [src/data/destinos.ts](src/data/destinos.ts)
-2. Coloque a foto em `src/Components/img/`
-3. Importe a foto em [src/data/fotos.ts](src/data/fotos.ts), usando como chave o mesmo nome do campo `local`
+Os destinos vêm da tabela `destinos` do banco, pela [agencia-turismo-api](https://github.com/denneraladim/agencia-turismo-api#destinos).
 
-O card, a página de detalhes e a opção no formulário de orçamento são criados automaticamente.
+1. Cadastre o destino com `POST /destinos` na API (só em modo de desenvolvimento)
+2. Coloque a foto em `src/Components/img/`
+3. Importe a foto em [src/data/fotos.ts](src/data/fotos.ts), usando como chave o mesmo nome do destino
+
+O card, a página de detalhes e a opção no formulário de orçamento são criados automaticamente. Sem foto, o destino aparece só com o texto.
 
 ## Testes
 

@@ -1,20 +1,24 @@
 
 import { useEffect } from "react";
 import { Link, useParams } from "react-router-dom";
-import { destinos, formatarDuracao, formatarPreco, itensInclusos, itensNaoInclusos, slugDestino } from "../../data/destinos";
+import { useDestinos } from "../../data/useDestinos";
+import { formatarDuracao, formatarPreco, itensInclusos, itensNaoInclusos, slugDestino } from "../../data/destinos";
 import { fotoDestino } from "../../data/fotos";
 import NotFound from "../NotFound";
 import styles from "./DetalhesDestino.module.scss";
 
 const DetalhesDestino = () => {
     const { slug } = useParams();
-    const destino = destinos.find(({ local }) => slugDestino(local) === slug);
+    const { destinos, erro } = useDestinos();
+    const destino = destinos?.find(({ local }) => slugDestino(local) === slug);
 
     // a página abre no topo, mesmo que o card clicado esteja no fim da lista
     useEffect(() => {
         document.documentElement.scrollTop = 0;
     }, [slug]);
 
+    if (erro) return <section className={styles.detalhes}><p role="alert">{erro}</p></section>;
+    if (!destinos) return <section className={styles.detalhes}><p role="status">Carregando destino...</p></section>;
     if (!destino) return <NotFound />;
 
     const { local, cidade, uf, preco, dias, descricao } = destino;
@@ -23,7 +27,7 @@ const DetalhesDestino = () => {
         <section className={styles.detalhes}>
             <Link to="/destinos" className={styles.voltar}>← Voltar aos destinos</Link>
 
-            <img src={fotoDestino(local)} alt="" />
+            {fotoDestino(local) && <img src={fotoDestino(local)} alt="" />}
 
             <div>
                 <h1>{local}</h1>
