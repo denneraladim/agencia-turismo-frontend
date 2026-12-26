@@ -16,7 +16,7 @@ const Contatos = () => {
                 </div>
                 <div className={styles.bloco}>
                     <h2>Telefone</h2>
-                    <a href="tel:+5531999990000">{agencia.telefone}</a>
+                    <a href={`tel:+55${agencia.telefone.replace(/\D/g, "")}`}>{agencia.telefone}</a>
                 </div>
                 <div className={styles.bloco}>
                     <h2>E-mail</h2>
