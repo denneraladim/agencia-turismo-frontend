@@ -7,7 +7,7 @@ import { formatarTelefone } from "../../utils/formatters";
 import ErroCampo from "../../Components/ErroCampo";
 import { useSearchParams } from "react-router-dom";
 import styles from "./Reserva.module.scss";
-import { useDestinos } from "../../data/useDestinos";
+import { AVISO_ACORDANDO, useDestinos } from "../../data/useDestinos";
 import FeedbackModal from "../../Components/FeedbackModal";
 import { api, mensagemDe } from "../../services/api";
 
@@ -16,7 +16,7 @@ const Reserva = () => {
     const [enviado, setEnviado] = useState<string | null>(null);
     const [erro, setErro] = useState("");
     const [parametros] = useSearchParams();
-    const { destinos, erro: erroDestinos } = useDestinos();
+    const { destinos, erro: erroDestinos, acordando } = useDestinos();
     // preenchido quando a pessoa chega pelo card de um destino
     const escolhido = destinos?.find(({ local }) => local === parametros.get("destino"))?.local ?? "";
 
@@ -86,7 +86,7 @@ const Reserva = () => {
                     <label>
                         Destino
                         <select aria-invalid={Boolean(errors.destino)} className={errors.destino ? styles.inputError : ""} {...register("destino")}>
-                            <option value="" disabled>{destinos ? "Para onde você quer ir?" : "Carregando destinos..."}</option>
+                            <option value="" disabled>{destinos ? "Para onde você quer ir?" : acordando ? AVISO_ACORDANDO : "Carregando destinos..."}</option>
                             {destinos?.map(({ local }) => <option key={local}>{local}</option>)}
                         </select>
                     </label>

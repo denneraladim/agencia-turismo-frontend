@@ -1,7 +1,7 @@
 
 import { useEffect } from "react";
 import { Link, useParams } from "react-router-dom";
-import { useDestinos } from "../../data/useDestinos";
+import { AVISO_ACORDANDO, useDestinos } from "../../data/useDestinos";
 import { formatarDuracao, formatarPreco, itensInclusos, itensNaoInclusos, slugDestino } from "../../data/destinos";
 import { fotoDestino } from "../../data/fotos";
 import NotFound from "../NotFound";
@@ -9,7 +9,7 @@ import styles from "./DetalhesDestino.module.scss";
 
 const DetalhesDestino = () => {
     const { slug } = useParams();
-    const { destinos, erro } = useDestinos();
+    const { destinos, erro, acordando } = useDestinos();
     const destino = destinos?.find(({ local }) => slugDestino(local) === slug);
 
     // a página abre no topo, mesmo que o card clicado esteja no fim da lista
@@ -18,7 +18,7 @@ const DetalhesDestino = () => {
     }, [slug]);
 
     if (erro) return <section className={styles.detalhes}><p role="alert">{erro}</p></section>;
-    if (!destinos) return <section className={styles.detalhes}><p role="status">Carregando destino...</p></section>;
+    if (!destinos) return <section className={styles.detalhes}><p role="status">{acordando ? AVISO_ACORDANDO : "Carregando destino..."}</p></section>;
     if (!destino) return <NotFound />;
 
     const { local, cidade, uf, preco, dias, descricao } = destino;

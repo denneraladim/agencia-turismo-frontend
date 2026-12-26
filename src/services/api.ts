@@ -5,6 +5,16 @@ export const CHAVE_TOKEN = "agencia:token";
 // avisa o AuthProvider quando a API deixa de aceitar o token
 export const SESSAO_EXPIRADA = "agencia:sessao-expirada";
 
+const SEM_CONEXAO = "Não foi possível conectar à API. Confira se ela está ligada.";
+// a API não respondeu: vale a pena tentar de novo
+export class ErroConexao extends Error {}
+
+// No plano gratuito o Render desliga a API quando ela fica sem uso. Este pedido
+// já começa a religar assim que o site abre.
+export const acordarServidor = () => {
+    fetch(URL_API + "/destinos").catch(() => {});
+};
+
 export const api = async <T>(caminho: string, metodo = "GET", corpo?: unknown): Promise<T> => {
     const token = sessionStorage.getItem(CHAVE_TOKEN);
     let resposta: Response;
@@ -19,8 +29,11 @@ export const api = async <T>(caminho: string, metodo = "GET", corpo?: unknown): 
             body: corpo === undefined ? undefined : JSON.stringify(corpo),
         });
     } catch {
-        throw new Error("Não foi possível conectar à API. Confira se ela está ligada.");
+        throw new ErroConexao(SEM_CONEXAO);
     }
+
+    // respostas de quando o servidor ainda está ligando
+    if ([502, 503, 504].includes(resposta.status)) throw new ErroConexao(SEM_CONEXAO);
 
     const dados = resposta.status === 204 ? null : await resposta.json().catch(() => null);
 
