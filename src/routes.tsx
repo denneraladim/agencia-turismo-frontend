@@ -12,6 +12,8 @@ import Privacidade from "./Pages/Privacidade";
 import NotFound from "./Pages/NotFound";
 import Login from "./Pages/Login";
 import Cadastro from "./Pages/Cadastro";
+import RecuperarSenha from "./Pages/RecuperarSenha";
+import RedefinirSenha from "./Pages/RedefinirSenha";
 import Usuarios from "./Pages/Usuarios";
 import AlterarSenha from "./Pages/AlterarSenha";
 import PrivateRoutes from "./Routes/PrivateRoutes.";
@@ -24,6 +26,8 @@ const AppRoutes = () => {
 
                 <Route path="/login" element={<Login />} />
                 <Route path="/cadastro" element={<Cadastro />} />
+                <Route path="/recuperar-senha" element={<RecuperarSenha />} />
+                <Route path="/redefinir-senha" element={<RedefinirSenha />} />
                 <Route path="/" element={<PageBase />}>
                     <Route index element={<Home />} />
                     <Route path="/sobre" element={<Sobre />} />

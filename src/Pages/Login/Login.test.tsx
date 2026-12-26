@@ -2,6 +2,7 @@ import { fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { MemoryRouter, Route, Routes } from "react-router-dom";
 import Login from "./index";
+import RedefinirSenha from "../RedefinirSenha";
 import Usuarios from "../Usuarios";
 import AuthProvider from "../../contexts/AuthProvider";
 import RotaPrivada from "../../Routes/PrivateRoutes.";
@@ -18,6 +19,7 @@ const abrir = (endereco: string) =>
                 <Routes>
                     <Route path="/" element={<p>Home</p>} />
                     <Route path="/login" element={<Login />} />
+                    <Route path="/redefinir-senha" element={<RedefinirSenha />} />
                     <Route path="/usuarios" element={<RotaPrivada allowedRoles={[Role.Admin]}><Usuarios /></RotaPrivada>} />
                 </Routes>
             </MemoryRouter>
@@ -82,6 +84,18 @@ describe("Login", () => {
         abrir("/login");
         fireEvent.click(screen.getByRole("button", { name: "Entrar como Admin (demonstração)" }));
         expect(await screen.findByText("Home")).toBeInTheDocument();
+    });
+
+    it("o link de redefinição envia o código e a nova senha para a API", async () => {
+        abrir("/redefinir-senha#abc123");
+        fireEvent.change(screen.getByLabelText("Nova senha"), { target: { value: "senha-nova-1" } });
+        fireEvent.change(screen.getByLabelText("Confirmar senha"), { target: { value: "senha-nova-1" } });
+        fireEvent.click(screen.getByRole("button", { name: "Salvar" }));
+        expect(await screen.findByRole("status")).toHaveTextContent("Senha redefinida.");
+        expect(fetch).toHaveBeenCalledWith(
+            expect.stringMatching(/\/senha\/redefinir$/),
+            expect.objectContaining({ body: JSON.stringify({ codigo: "abc123", novaSenha: "senha-nova-1" }) }),
+        );
     });
 
     it("o Admin logado vê na página de usuários a lista da API", async () => {

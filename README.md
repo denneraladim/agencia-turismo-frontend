@@ -31,6 +31,7 @@ Cada item leva à documentação oficial.
 - **Login**: feito pela [agencia-turismo-api](https://github.com/denneraladim/agencia-turismo-api), com botão para mostrar a senha e botão "Entrar como Admin (demonstração)"
 - **Cadastro**: aberto a qualquer visitante, que entra como Atendente
 - **Usuários**: área restrita para cadastrar (com senha inicial), editar e excluir usuários pela API
+- **Esqueceu a senha?**: em desenvolvimento, a API escreve o link de redefinição no terminal (não há envio de e-mail; em um site real, o link iria por e-mail). No site publicado, o link "Esqueceu a senha?" não aparece
 - **Alterar senha**: o usuário logado troca a própria senha e entra novamente
 - Todos os campos de senha têm o botão de mostrar e ocultar
 - **Rotas protegidas**: Destinos, detalhes, Orçamento e Contatos exigem login; Usuários é só para o perfil Admin, e quem não tem permissão vê a tela "Acesso Negado"
@@ -47,6 +48,8 @@ Cada item leva à documentação oficial.
 | `/privacidade` | Privacidade | Público |
 | `/login` | Login | Público |
 | `/cadastro` | Cadastro | Público |
+| `/recuperar-senha` | Pedir o link de nova senha | Público |
+| `/redefinir-senha` | Criar a nova senha | Público |
 | `/destinos` | Destinos | Admin e Atendente |
 | `/destinos/:slug` | Detalhes do destino (ex.: `/destinos/ouro-preto`) | Admin e Atendente |
 | `/reserva` | Orçamento | Admin e Atendente |
@@ -68,7 +71,7 @@ Regras aplicadas na página de detalhes (valores de exemplo):
 
 ## Acesso de demonstração
 
-O botão "Entrar como Admin (demonstração)" é proposital: permite avaliar a área administrativa sem pedir senha. A conta é o único Admin inicial, não tem senha no código do site, é protegida contra alteração e vê os e-mails dos outros usuários escondidos. Os detalhes e limites estão no [README da API](https://github.com/denneraladim/agencia-turismo-api#acesso-de-demonstra%C3%A7%C3%A3o-proposital). Em um sistema real esse botão não existiria.
+O botão "Entrar como Admin (demonstração)" é proposital: permite avaliar a área administrativa sem pedir senha. A conta é o único Admin inicial, não tem senha no código do site, é protegida contra alteração e, no site publicado, vê os e-mails dos outros usuários escondidos. Os detalhes e limites estão no [README da API](https://github.com/denneraladim/agencia-turismo-api#acesso-de-demonstra%C3%A7%C3%A3o-proposital). Em um sistema real esse botão não existiria.
 
 ## Como executar
 

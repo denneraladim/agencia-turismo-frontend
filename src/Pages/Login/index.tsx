@@ -10,7 +10,6 @@ const Login = () => {
     const { usuario, entrar, entrarDemo } = useAuth();
     const [email, setEmail] = useState("");
     const [senha, setSenha] = useState("");
-    const [ajudaSenha, setAjudaSenha] = useState(false);
     const [erro, setErro] = useState("");
     const [enviando, setEnviando] = useState(false);
 
@@ -66,17 +65,14 @@ const Login = () => {
 
             <div className={styles.links}>
                 <Link to="/cadastro">Cadastrar</Link>
-                <span aria-hidden="true">|</span>
-                <button type="button" aria-expanded={ajudaSenha} onClick={() => setAjudaSenha(!ajudaSenha)}>
-                    Esqueceu a senha?
-                </button>
+                {/* sem envio de e-mail, a recuperação só funciona em desenvolvimento */}
+                {import.meta.env.DEV && (
+                    <>
+                        <span aria-hidden="true">|</span>
+                        <Link to="/recuperar-senha">Esqueceu a senha?</Link>
+                    </>
+                )}
             </div>
-
-            {ajudaSenha && (
-                <p className={styles.aviso}>
-                    Ainda não há recuperação de senha. Peça ao administrador para recriar o seu acesso.
-                </p>
-            )}
         </CartaoAcesso>
     );
 };
