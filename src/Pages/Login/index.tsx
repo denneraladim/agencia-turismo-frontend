@@ -7,7 +7,7 @@ import { useAuth } from "../../contexts/auth";
 import { mensagemDe } from "../../services/api";
 
 const Login = () => {
-    const { usuario, entrar } = useAuth();
+    const { usuario, entrar, entrarDemo } = useAuth();
     const [email, setEmail] = useState("");
     const [senha, setSenha] = useState("");
     const [ajudaSenha, setAjudaSenha] = useState(false);
@@ -16,16 +16,20 @@ const Login = () => {
 
     if (usuario) return <Navigate to="/" replace />;
 
-    const enviar = async (evento: FormEvent) => {
-        evento.preventDefault();
+    const acessar = async (entrada: () => Promise<void>) => {
         setErro("");
         setEnviando(true);
         try {
-            await entrar(email, senha);
+            await entrada();
         } catch (falha) {
             setErro(mensagemDe(falha));
             setEnviando(false);
         }
+    };
+
+    const enviar = (evento: FormEvent) => {
+        evento.preventDefault();
+        acessar(() => entrar(email, senha));
     };
 
     return (
@@ -55,6 +59,10 @@ const Login = () => {
 
                 <button type="submit" className={styles.principal} disabled={enviando}>Entrar</button>
             </form>
+
+            <button type="button" className={styles.secundario} disabled={enviando} onClick={() => acessar(entrarDemo)}>
+                Entrar como Admin (demonstração)
+            </button>
 
             <div className={styles.links}>
                 <Link to="/cadastro">Cadastrar</Link>

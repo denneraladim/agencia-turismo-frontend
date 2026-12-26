@@ -40,6 +40,7 @@ const responder = (corpo: unknown, status = 200) =>
     Promise.resolve(new Response(JSON.stringify(corpo), { status }));
 
 const apiFalsa = (url: string, opcoes: RequestInit = {}) => {
+    if (url.endsWith("/login/demo")) return responder({ token: "token-1", user: usuarios[0] });
     if (url.endsWith("/login")) {
         const { email, senha } = JSON.parse(String(opcoes.body));
         const user = usuarios.find((u) => u.email === email);
@@ -74,6 +75,12 @@ describe("Login", () => {
     it.each([acessoDemo.email, "ana.souza@agencia.exemplo"])("depois de entrar, %s vai para a Home", async (email) => {
         abrir("/login");
         entrar(acessoDemo.senha, email);
+        expect(await screen.findByText("Home")).toBeInTheDocument();
+    });
+
+    it("o botão de demonstração entra sem digitar e-mail e senha", async () => {
+        abrir("/login");
+        fireEvent.click(screen.getByRole("button", { name: "Entrar como Admin (demonstração)" }));
         expect(await screen.findByText("Home")).toBeInTheDocument();
     });
 

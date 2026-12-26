@@ -28,7 +28,7 @@ Cada item leva à documentação oficial.
 - **Orçamento**: formulário com nome, telefone e destino, seguido de uma mensagem de confirmação em modal. Pelo botão "Pedir orçamento" do card, o destino já vem selecionado
 - **Contatos**: horário de atendimento, telefone e e-mail fictícios
 - **Privacidade**: explica o que é feito com os dados do formulário
-- **Login**: feito pela [agencia-turismo-api](https://github.com/denneraladim/agencia-turismo-api), com botão para mostrar a senha
+- **Login**: feito pela [agencia-turismo-api](https://github.com/denneraladim/agencia-turismo-api), com botão para mostrar a senha e botão "Entrar como Admin (demonstração)"
 - **Cadastro**: aberto a qualquer visitante, que entra como Atendente
 - **Usuários**: área restrita para cadastrar (com senha inicial), editar e excluir usuários pela API
 - **Alterar senha**: o usuário logado troca a própria senha e entra novamente
@@ -65,6 +65,10 @@ Regras aplicadas na página de detalhes (valores de exemplo):
 - Pacotes com mais de 1 dia incluem hotel e café da manhã
 - Pacotes a partir de 4 dias incluem também almoço e jantar
 - Ingressos e taxas não citados e despesas pessoais não estão inclusos
+
+## Acesso de demonstração
+
+O botão "Entrar como Admin (demonstração)" é proposital: permite avaliar a área administrativa sem pedir senha. A conta é o único Admin inicial, não tem senha no código do site, é protegida contra alteração e vê os e-mails dos outros usuários escondidos. Os detalhes e limites estão no [README da API](https://github.com/denneraladim/agencia-turismo-api#acesso-de-demonstra%C3%A7%C3%A3o-proposital). Em um sistema real esse botão não existiria.
 
 ## Como executar
 

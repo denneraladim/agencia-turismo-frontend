@@ -103,6 +103,20 @@
   }
 }
 
+.secundario {
+  min-height: 54px;
+  border: 2px solid c.$color-destaque;
+  border-radius: 999px;
+  background: none;
+  color: c.$color-destaque;
+  font: inherit;
+  cursor: pointer;
+
+  &:disabled {
+    opacity: 0.6;
+  }
+}
+
 .links {
   display: flex;
   flex-wrap: wrap;

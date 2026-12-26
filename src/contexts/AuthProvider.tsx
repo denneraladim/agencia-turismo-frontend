@@ -27,14 +27,17 @@ const AuthProvider = ({ children }: { children: ReactNode }) => {
             .finally(() => setCarregando(false));
     }, []);
 
-    const entrar = async (email: string, senha: string) => {
-        const { token, user } = await api<{ token: string; user: UsuarioApi }>("/login", "POST", { email, senha });
+    const abrirSessao = async (caminho: string, corpo?: unknown) => {
+        const { token, user } = await api<{ token: string; user: UsuarioApi }>(caminho, "POST", corpo);
         sessionStorage.setItem(CHAVE_TOKEN, token);
         setUsuario(paraUsuario(user));
     };
 
+    const entrar = (email: string, senha: string) => abrirSessao("/login", { email, senha });
+    const entrarDemo = () => abrirSessao("/login/demo");
+
     return (
-        <AuthContext.Provider value={{ usuario, carregando, entrar, sair }}>
+        <AuthContext.Provider value={{ usuario, carregando, entrar, entrarDemo, sair }}>
             {children}
         </AuthContext.Provider>
     );

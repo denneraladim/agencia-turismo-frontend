@@ -6,11 +6,10 @@ import CampoSenha from "../../Components/CampoSenha";
 import { useAuth } from "../../contexts/auth";
 import { api, mensagemDe } from "../../services/api";
 
-const vazio = { nome: "", sobrenome: "", email: "", confirmarEmail: "", senha: "", confirmarSenha: "" };
+const vazio = { nome: "", email: "", confirmarEmail: "", senha: "", confirmarSenha: "" };
 
 const textos: [keyof typeof vazio, string, InputHTMLAttributes<HTMLInputElement>][] = [
-    ["nome", "Nome", { autoComplete: "given-name", placeholder: "Digite o seu nome" }],
-    ["sobrenome", "Sobrenome", { autoComplete: "family-name", placeholder: "Digite o seu sobrenome" }],
+    ["nome", "Nome completo", { autoComplete: "name", placeholder: "Digite o seu nome completo" }],
     ["email", "E-mail", { type: "email", autoComplete: "email", placeholder: "Digite o seu e-mail" }],
     ["confirmarEmail", "Confirme seu e-mail", { type: "email", autoComplete: "email", placeholder: "Confirme seu e-mail" }],
 ];
@@ -31,16 +30,15 @@ const Cadastro = () => {
     const enviar = async (evento: FormEvent) => {
         evento.preventDefault();
         const nome = dados.nome.trim();
-        const sobrenome = dados.sobrenome.trim();
         const email = dados.email.trim().toLowerCase();
-        if (!nome || !sobrenome) return setErro("Informe o nome e o sobrenome.");
+        if (!nome) return setErro("Informe o nome completo.");
         if (email !== dados.confirmarEmail.trim().toLowerCase()) return setErro("Os e-mails são diferentes.");
         if (dados.senha !== dados.confirmarSenha) return setErro("As senhas são diferentes.");
 
         setErro("");
         setEnviando(true);
         try {
-            await api("/cadastro", "POST", { nome: `${nome} ${sobrenome}`, email, senha: dados.senha });
+            await api("/cadastro", "POST", { nome, email, senha: dados.senha });
             await entrar(email, dados.senha);
         } catch (falha) {
             setErro(mensagemDe(falha));

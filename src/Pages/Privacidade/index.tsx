@@ -24,9 +24,10 @@ const Privacidade = () => {
 
                 <h2>Cadastro e login</h2>
                 <p>
-                    O cadastro pede nome, sobrenome, e-mail e senha. Eles são enviados para a API da
+                    O cadastro pede nome completo, e-mail e senha. Eles são enviados para a API da
                     demonstração, que guarda a senha apenas de forma cifrada (hash) e mantém os dados na
-                    memória até o servidor reiniciar. O administrador vê o nome e o e-mail cadastrados.
+                    memória até o servidor reiniciar. Qualquer visitante pode entrar como administrador de
+                    demonstração e ver o nome cadastrado e parte do e-mail.
                     No seu navegador fica só o código da sessão, apagado ao sair ou ao fechar a aba.
                     Não use dados reais.
                 </p>
