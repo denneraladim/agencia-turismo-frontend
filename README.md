@@ -78,7 +78,7 @@ Regras aplicadas na página de detalhes (valores de exemplo):
 - O formulário envia nome, telefone e destino para a API, sem exigir login, com limite de 5 envios a cada 15 minutos
 - No site publicado, a lista mostra só os 4 últimos dígitos do telefone; rodando no computador, mostra o número completo
 - Ficam guardados os 50 pedidos mais recentes, no banco de dados PostgreSQL ([Neon](https://neon.com/)) usado pela API
-- Na demonstração, a lista começa com dois pedidos fictícios
+- A lista começa vazia e mostra só os pedidos enviados pelo site
 - O Admin pode excluir pedidos, mas só rodando no computador; no site publicado o botão não aparece
 
 ## Acesso de demonstração
