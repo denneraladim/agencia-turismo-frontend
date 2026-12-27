@@ -7,7 +7,6 @@ import Usuarios from "../Usuarios";
 import AuthProvider from "../../contexts/AuthProvider";
 import RotaPrivada from "../../Routes/PrivateRoutes";
 import { Role } from "../../types/roles";
-import { CHAVE_TOKEN } from "../../services/api";
 
 // acesso usado só pela API de mentira
 const acessoDemo = { email: "admin@agencia.exemplo", senha: "demo123" };
@@ -41,16 +40,24 @@ const usuarios = [
 const responder = (corpo: unknown, status = 200) =>
     Promise.resolve(new Response(JSON.stringify(corpo), { status }));
 
+// faz o papel do cookie, que o site não enxerga
+let logado = false;
+const entrou = (user: (typeof usuarios)[number]) => {
+    logado = true;
+    return responder({ user });
+};
+
 const apiFalsa = (url: string, opcoes: RequestInit = {}) => {
-    if (url.endsWith("/login/demo")) return responder({ token: "token-1", user: usuarios[0] });
+    if (url.endsWith("/login/demo")) return entrou(usuarios[0]);
+    if (url.endsWith("/usuarios/me")) return logado ? responder(usuarios[0]) : responder({ message: "Token ausente" }, 401);
     if (url.endsWith("/login")) {
         const { email, senha } = JSON.parse(String(opcoes.body));
         const user = usuarios.find((u) => u.email === email);
         return user && senha === acessoDemo.senha
-            ? responder({ token: `token-${user.id}`, user })
+            ? entrou(user)
             : responder({ erro: "E-mail ou senha inválidos." }, 401);
     }
-    return responder(url.endsWith("/usuarios/me") ? usuarios[0] : usuarios);
+    return responder(usuarios);
 };
 
 describe("Login", () => {
@@ -59,13 +66,13 @@ describe("Login", () => {
     });
 
     afterEach(() => {
-        sessionStorage.clear();
+        logado = false;
         vi.unstubAllGlobals();
     });
 
-    it("sem login, a página de usuários leva para o login", () => {
+    it("sem login, a página de usuários leva para o login", async () => {
         abrir("/usuarios");
-        expect(screen.getByRole("button", { name: "Entrar" })).toBeInTheDocument();
+        expect(await screen.findByRole("button", { name: "Entrar" })).toBeInTheDocument();
     });
 
     it("mostra o erro da API com a senha errada", async () => {
@@ -86,9 +93,22 @@ describe("Login", () => {
         expect(await screen.findByText("Home")).toBeInTheDocument();
     });
 
+    it("depois de entrar, o site não guarda o token no navegador", async () => {
+        abrir("/login");
+        entrar(acessoDemo.senha);
+        expect(await screen.findByText("Home")).toBeInTheDocument();
+        expect(sessionStorage.length + localStorage.length).toBe(0);
+    });
+
     it("espera o servidor acordar e envia o login uma vez só", async () => {
         vi.useFakeTimers();
-        const busca = vi.fn(apiFalsa).mockRejectedValueOnce(new TypeError("sem conexão"));
+        // só a primeira conferência do servidor o encontra desligado
+        let dormindo = true;
+        const busca = vi.fn((url: string, opcoes?: RequestInit) => {
+            if (!url.endsWith("/health") || !dormindo) return apiFalsa(url, opcoes);
+            dormindo = false;
+            return Promise.reject(new TypeError("sem conexão"));
+        });
         vi.stubGlobal("fetch", busca);
         abrir("/login");
         entrar(acessoDemo.senha);
@@ -116,7 +136,7 @@ describe("Login", () => {
     });
 
     it("o Admin logado vê na página de usuários a lista da API", async () => {
-        sessionStorage.setItem(CHAVE_TOKEN, "token-1");
+        logado = true;
         abrir("/usuarios");
         expect(await screen.findByRole("heading", { name: "Gerenciamento de Usuários" })).toBeInTheDocument();
         expect(await screen.findByText("Ana Souza")).toBeInTheDocument();

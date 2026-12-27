@@ -31,12 +31,17 @@ const Privacidade = () => {
                     cifrada (hash). O sistema mantém apenas as 20 contas de visitantes mais recentes e
                     apaga as mais antigas. Qualquer visitante pode entrar como administrador de
                     demonstração e ver o nome cadastrado e parte do e-mail.
-                    No seu navegador fica só o código da sessão, apagado ao sair ou ao fechar a aba.
+                    No seu navegador fica só o cookie da sessão.
                     Não use dados reais.
                 </p>
 
                 <h2>Cookies</h2>
-                <p>Este site não cria cookies e não usa ferramentas de análise ou publicidade.</p>
+                <p>
+                    Ao entrar, o site cria um único cookie, necessário para manter o login. Ele
+                    guarda o código da sessão, não pode ser lido por scripts da página e é apagado
+                    ao sair ou ao fechar o navegador. O site não usa ferramentas de análise ou
+                    publicidade.
+                </p>
 
                 <h2>Serviços de terceiros</h2>
                 <p>

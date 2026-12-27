@@ -1,8 +1,9 @@
 // Comunicação com a agencia-turismo-api
-const URL_API = import.meta.env.VITE_API_URL ?? "http://localhost:3001";
+// Mesmo endereço do site: o Vite (no computador) e a Vercel (publicado) repassam
+// para a API. Assim o cookie da sessão não é de terceiros.
+const URL_API = "/api";
 
-export const CHAVE_TOKEN = "agencia:token";
-// avisa o AuthProvider quando a API deixa de aceitar o token
+// avisa o AuthProvider quando a API deixa de aceitar a sessão
 export const SESSAO_EXPIRADA = "agencia:sessao-expirada";
 
 const SEM_CONEXAO = "Não foi possível conectar à API. Confira se ela está ligada.";
@@ -16,16 +17,12 @@ export const acordarServidor = () => {
 };
 
 export const api = async <T>(caminho: string, metodo = "GET", corpo?: unknown): Promise<T> => {
-    const token = sessionStorage.getItem(CHAVE_TOKEN);
     let resposta: Response;
 
     try {
         resposta = await fetch(URL_API + caminho, {
             method: metodo,
-            headers: {
-                ...(corpo !== undefined && { "Content-Type": "application/json" }),
-                ...(token && { Authorization: `Bearer ${token}` }),
-            },
+            headers: corpo === undefined ? undefined : { "Content-Type": "application/json" },
             body: corpo === undefined ? undefined : JSON.stringify(corpo),
         });
     } catch {
@@ -38,7 +35,8 @@ export const api = async <T>(caminho: string, metodo = "GET", corpo?: unknown): 
     const dados = resposta.status === 204 ? null : await resposta.json().catch(() => null);
 
     if (!resposta.ok) {
-        if (resposta.status === 401 && token) window.dispatchEvent(new Event(SESSAO_EXPIRADA));
+        // em /usuarios/me o 401 só quer dizer que ninguém entrou ainda
+        if (resposta.status === 401 && caminho !== "/usuarios/me") window.dispatchEvent(new Event(SESSAO_EXPIRADA));
         throw new Error(dados?.error ?? dados?.erro ?? dados?.message ?? "Não foi possível concluir a operação.");
     }
 

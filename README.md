@@ -98,13 +98,15 @@ npm install
 npm run dev
 ```
 
-Para ver os destinos, entrar no sistema e enviar pedidos, a [agencia-turismo-api](https://github.com/denneraladim/agencia-turismo-api) precisa estar rodando. O endereço padrão é `http://localhost:3001`; para usar outro, defina `VITE_API_URL` no arquivo `.env`.
+Para ver os destinos, entrar no sistema e enviar pedidos, a [agencia-turismo-api](https://github.com/denneraladim/agencia-turismo-api) precisa estar rodando. O site chama a API em `/api`, e o Vite repassa para `http://localhost:3001`; para usar outro endereço, defina `VITE_API_URL` no arquivo `.env`.
+
+O login fica em um cookie `httpOnly` criado pela API: o JavaScript do site não lê o token.
 
 ## Hospedagem
 
 - **Site:** [Vercel](https://vercel.com/docs), que publica automaticamente a cada push no `main`. O [vercel.json](vercel.json) faz as páginas internas abrirem direto pelo endereço
 - **API:** [Render](https://render.com/docs), no plano gratuito
-- Na Vercel, a variável `VITE_API_URL` aponta para o endereço da API no Render
+- O [vercel.json](vercel.json) também repassa `/api` para a API no Render, para o cookie do login valer no próprio endereço do site
 - Quando uma mudança envolve os dois projetos, publique a API antes do site
 
 ## Scripts
