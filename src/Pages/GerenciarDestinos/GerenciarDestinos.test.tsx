@@ -22,11 +22,16 @@ const preencher = (rotulo: string, valor: string) =>
 describe("GerenciarDestinos", () => {
     afterEach(() => vi.unstubAllGlobals());
 
-    it("no site publicado mostra a lista sem botões de alteração", async () => {
+    it("no site publicado o formulário é só uma simulação e não há exclusão", async () => {
         await abrir(false);
+        expect(screen.queryByRole("button", { name: "Excluir" })).not.toBeInTheDocument();
 
-        expect(screen.getByText(/somente para consulta/)).toBeInTheDocument();
-        expect(screen.queryByRole("button")).not.toBeInTheDocument();
+        fireEvent.click(screen.getByRole("button", { name: "Editar" }));
+        fireEvent.click(screen.getByRole("button", { name: "Salvar" }));
+
+        expect(await screen.findByText("Simulação concluída!")).toBeInTheDocument();
+        // só as duas buscas da abertura
+        expect(fetch).toHaveBeenCalledTimes(2);
     });
 
     it("cadastra um destino e envia um passeio por linha", async () => {

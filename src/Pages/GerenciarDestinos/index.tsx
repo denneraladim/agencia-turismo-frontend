@@ -9,7 +9,7 @@ const porNome = (a: DestinoApi, b: DestinoApi) => a.nome.localeCompare(b.nome, "
 
 const GerenciarDestinos = () => {
     const [destinos, setDestinos] = useState<DestinoApi[]>([]);
-    // no site publicado a API não aceita alterações
+    // no site publicado a API não aceita alterações: o formulário vira simulação
     const [editavel, setEditavel] = useState<boolean | null>(null);
     const [erroLista, setErroLista] = useState("");
     // "novo" = formulário vazio; null = formulário fechado
@@ -31,6 +31,11 @@ const GerenciarDestinos = () => {
         setAviso(editando === "novo"
             ? { titulo: "Cadastro realizado!", mensagem: `Destino ${destino.nome} cadastrado com sucesso!` }
             : { titulo: "Atualização realizada!", mensagem: `Destino ${destino.nome} atualizado com sucesso!` });
+        setEditando(null);
+    };
+
+    const simulado = () => {
+        setAviso({ titulo: "Simulação concluída!", mensagem: "Os dados são válidos, mas nada foi gravado neste site de demonstração." });
         setEditando(null);
     };
 
@@ -56,11 +61,11 @@ const GerenciarDestinos = () => {
                         <h1 id="titulo-destinos">Gerenciamento de Destinos</h1>
                         <p>
                             {editavel === false
-                                ? "Neste site de demonstração, os destinos são somente para consulta."
+                                ? "Neste site de demonstração, você pode testar o formulário, mas nada é gravado."
                                 : "Cadastre e altere os destinos mostrados no site. A foto é incluída pelo código; sem ela, o card aparece só com o texto."}
                         </p>
                     </div>
-                    {editavel && (
+                    {editavel !== null && (
                         <button type="button" className={styles.principal} onClick={() => setEditando("novo")}>+ Novo Destino</button>
                     )}
                 </div>
@@ -75,7 +80,7 @@ const GerenciarDestinos = () => {
                             <th>Preço</th>
                             <th>Duração</th>
                             <th>No site</th>
-                            {editavel && <th>Ações</th>}
+                            <th>Ações</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -86,12 +91,12 @@ const GerenciarDestinos = () => {
                                 <td data-titulo="Preço" className={styles.semQuebra}>{formatarPreco(d.preco)}</td>
                                 <td data-titulo="Duração">{formatarDuracao(d.dias)}</td>
                                 <td data-titulo="No site">{d.ativo ? "Sim" : "Não"}</td>
-                                {editavel && (
-                                    <td className={`${styles.acoes} ${styles.semQuebra}`}>
-                                        <button type="button" onClick={() => setEditando(d)}>Editar</button>
+                                <td className={`${styles.acoes} ${styles.semQuebra}`}>
+                                    <button type="button" onClick={() => setEditando(d)}>Editar</button>
+                                    {editavel && (
                                         <button type="button" className={styles.perigo} onClick={() => setExcluindo(d)}>Excluir</button>
-                                    </td>
-                                )}
+                                    )}
+                                </td>
                             </tr>
                         ))}
                     </tbody>
@@ -101,6 +106,8 @@ const GerenciarDestinos = () => {
             {editando && (
                 <FormularioDestino
                     destino={editando === "novo" ? null : editando}
+                    simulacao={!editavel}
+                    onSimulado={simulado}
                     onSalvo={salvo}
                     onCancelar={() => setEditando(null)}
                 />

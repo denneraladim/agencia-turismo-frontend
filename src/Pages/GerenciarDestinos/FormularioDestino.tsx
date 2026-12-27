@@ -10,6 +10,9 @@ import ErroCampo from "../../Components/ErroCampo";
 type FormularioDestinoProps = {
     // null = destino novo
     destino: DestinoApi | null;
+    // site publicado: valida o formulário, mas não envia nada
+    simulacao: boolean;
+    onSimulado: () => void;
     onSalvo: (salvo: DestinoApi) => void;
     onCancelar: () => void;
 };
@@ -22,7 +25,7 @@ const campos = [
     { nome: "dias", rotulo: "Duração em dias", tipo: "number" },
 ] as const;
 
-const FormularioDestino = ({ destino, onSalvo, onCancelar }: FormularioDestinoProps) => {
+const FormularioDestino = ({ destino, simulacao, onSimulado, onSalvo, onCancelar }: FormularioDestinoProps) => {
     const [erro, setErro] = useState("");
     const {
         register,
@@ -44,6 +47,7 @@ const FormularioDestino = ({ destino, onSalvo, onCancelar }: FormularioDestinoPr
 
     const salvar = handleSubmit(async ({ passeios, ...dados }: DestinoFormulario) => {
         const corpo = { ...dados, passeios: separarPasseios(passeios) };
+        if (simulacao) return onSimulado();
         setErro("");
         try {
             onSalvo(destino
@@ -58,6 +62,7 @@ const FormularioDestino = ({ destino, onSalvo, onCancelar }: FormularioDestinoPr
         <div className={styles.fundo}>
             <form className={styles.janela} onSubmit={salvar} noValidate role="dialog" aria-modal="true" aria-labelledby="titulo-destino">
                 <h2 id="titulo-destino">{destino ? "Editar Destino" : "Cadastrar Novo Destino"}</h2>
+                {simulacao && <p>Simulação: você pode preencher e salvar, mas nada é gravado.</p>}
                 {erro && <p className={styles.erro} role="alert">{erro}</p>}
                 {campos.map(({ nome, rotulo, tipo }, indice) => (
                     <div key={nome} className={styles.campo}>

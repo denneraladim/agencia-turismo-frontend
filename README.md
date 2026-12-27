@@ -34,7 +34,7 @@ Cada item leva à documentação oficial.
 - **Login**: feito pela [agencia-turismo-api](https://github.com/denneraladim/agencia-turismo-api), com botão para mostrar a senha e, abaixo do "Entrar", o link "Entrar como Admin (demonstração)". Depois de 5 senhas erradas em 15 minutos, o login com senha fica bloqueado até o prazo acabar; o acesso de demonstração continua funcionando
 - **Cadastro**: aberto a qualquer visitante, que entra como Atendente. Esse perfil não vê Pedidos nem Usuários; além das páginas públicas, só troca a própria senha
 - **Pedidos**: lista dos pedidos de orçamento recebidos, só para o Admin, com filtro por situação e botão "Marcar como atendido". Rodando no computador, o Admin também pode excluir, com confirmação
-- **Gerenciar destinos**: área do Admin para ver os destinos e, rodando no computador, cadastrar, editar, ocultar e excluir. No site publicado é somente para consulta, porque qualquer visitante entra como Admin
+- **Gerenciar destinos**: área do Admin para ver os destinos e, rodando no computador, cadastrar, editar, ocultar e excluir. No site publicado, o formulário de cadastro e edição é uma simulação (valida os dados, mas não grava) e não há exclusão, porque qualquer visitante entra como Admin
 - **Usuários**: área restrita para cadastrar (com senha inicial), editar e excluir usuários pela API
 - **Esqueceu a senha?**: funciona só rodando no computador. O projeto não envia e-mail, então o link para criar a nova senha aparece no terminal da API (em um site real, iria por e-mail). No site publicado, essa opção fica escondida
 - **Alterar senha**: o usuário logado troca a própria senha e entra novamente
@@ -169,7 +169,7 @@ Eles cobrem o comportamento de:
 - **Validação** dos formulários de orçamento e de usuário
 - **Login**, incluindo o botão de demonstração, o link de redefinição de senha e o redirecionamento para o login quando se abre a página de usuários sem estar logado
 - **Usuários**: contas protegidas não mostram os botões de editar e excluir
-- **Gerenciar destinos**: cadastro, validação e a versão somente para consulta
+- **Gerenciar destinos**: cadastro, validação e a simulação do site publicado
 
 Os testes são só do site; a API ainda não tem testes.
 
