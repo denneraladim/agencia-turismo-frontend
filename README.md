@@ -31,8 +31,8 @@ Cada item leva à documentação oficial.
 - **Orçamento**: formulário com nome, telefone e destino, enviado para a API e seguido de uma mensagem de confirmação em modal. Pelo botão "Pedir orçamento" do card, o destino já vem selecionado
 - **Contatos**: horário de atendimento, telefone e e-mail fictícios
 - **Privacidade**: explica o que é feito com os dados do orçamento e do cadastro
-- **Login**: feito pela [agencia-turismo-api](https://github.com/denneraladim/agencia-turismo-api), com botão para mostrar a senha e botão "Entrar como Admin (demonstração)"
-- **Cadastro**: aberto a qualquer visitante, que entra como Atendente
+- **Login**: feito pela [agencia-turismo-api](https://github.com/denneraladim/agencia-turismo-api), com botão para mostrar a senha e, abaixo do "Entrar", o link "Entrar como Admin (demonstração)". Depois de 5 senhas erradas em 15 minutos, o login com senha fica bloqueado até o prazo acabar; o acesso de demonstração continua funcionando
+- **Cadastro**: aberto a qualquer visitante, que entra como Atendente. Esse perfil não vê Pedidos nem Usuários; além das páginas públicas, só troca a própria senha
 - **Pedidos**: lista dos pedidos de orçamento recebidos, só para o Admin, com filtro por situação e botão "Marcar como atendido". Rodando no computador, o Admin também pode excluir, com confirmação
 - **Usuários**: área restrita para cadastrar (com senha inicial), editar e excluir usuários pela API
 - **Esqueceu a senha?**: funciona só rodando no computador. O projeto não envia e-mail, então o link para criar a nova senha aparece no terminal da API (em um site real, iria por e-mail). No site publicado, essa opção fica escondida
@@ -78,6 +78,7 @@ Regras aplicadas na página de detalhes (valores de exemplo):
 ## Pedidos de orçamento
 
 - O formulário envia nome, telefone e destino para a API, sem exigir login, com limite de 5 envios a cada 15 minutos
+- Só o Admin vê a lista e marca os pedidos como atendidos
 - No site publicado, a lista mostra só os 4 últimos dígitos do telefone; rodando no computador, mostra o número completo
 - Ficam guardados os 50 pedidos mais recentes, no banco de dados PostgreSQL ([Neon](https://neon.com/)) usado pela API
 - A lista começa vazia e mostra só os pedidos enviados pelo site
@@ -85,7 +86,7 @@ Regras aplicadas na página de detalhes (valores de exemplo):
 
 ## Acesso de demonstração
 
-O botão "Entrar como Admin (demonstração)" é proposital: permite avaliar a área administrativa (usuários e pedidos) sem pedir senha. A conta é o único Admin inicial, não tem senha no código do site, é protegida contra alteração e, no site publicado, vê os e-mails dos outros usuários escondidos e não altera as contas criadas por visitantes em "Cadastrar". Os detalhes e limites estão no [README da API](https://github.com/denneraladim/agencia-turismo-api#acesso-de-demonstra%C3%A7%C3%A3o-proposital). Em um sistema real esse botão não existiria.
+O acesso "Entrar como Admin (demonstração)" é proposital: permite avaliar a área administrativa (usuários e pedidos) sem pedir senha. A conta é o único Admin inicial, não tem senha no código do site, é protegida contra alteração e, no site publicado, vê os e-mails dos outros usuários escondidos e não edita nem exclui as contas criadas por visitantes em "Cadastrar". Os detalhes e limites estão no [README da API](https://github.com/denneraladim/agencia-turismo-api#acesso-de-demonstra%C3%A7%C3%A3o-proposital). Em um sistema real esse acesso não existiria.
 
 ## Como executar
 
@@ -159,6 +160,7 @@ Os testes simulam a API, então não precisam dela ligada. Eles cobrem o comport
 - **Destinos**, **Detalhes do destino**, **Orçamento** e **Pedidos**
 - **Validação** dos formulários de orçamento e de usuário
 - **Login**, incluindo o botão de demonstração, o link de redefinição de senha e o bloqueio da página de usuários para quem não é Admin
+- **Usuários**: contas protegidas não mostram os botões de editar e excluir
 
 ## Acessibilidade básica
 
