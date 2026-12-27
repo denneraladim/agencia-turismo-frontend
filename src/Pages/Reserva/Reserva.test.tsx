@@ -29,7 +29,7 @@ describe('Reserva', () => {
       expect.stringMatching(/\/pedidos$/),
       expect.objectContaining({ body: JSON.stringify({ nome: 'Cliente Teste', telefone: '(31) 90000-0000', destino: 'Gramado' }) }),
     );
-    expect(modal).toHaveTextContent('A agência de turismo entrará em contato.');
+    expect(modal).toHaveTextContent('Pedido recebido! Este é um site de demonstração, então ninguém entrará em contato.');
 
     fireEvent.click(screen.getByRole('button', { name: 'OK' }));
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument();

@@ -8,7 +8,7 @@ Funcionalidade: Pedido de orçamento
     E preencho "Telefone" com "31900000000"
     E preencho "Destino" com "Gramado"
     E clico em "Pedir orçamento"
-    Então vejo o texto "A agência de turismo entrará em contato."
+    Então vejo o texto "Pedido recebido! Este é um site de demonstração, então ninguém entrará em contato."
     E a API recebe "POST /pedidos" com "telefone" igual a "(31) 90000-0000"
 
   Cenário: Formulário vazio não é enviado

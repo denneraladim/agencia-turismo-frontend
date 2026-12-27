@@ -99,7 +99,7 @@ const Reserva = () => {
             {enviado !== null && (
                 <FeedbackModal
                     titulo={`Obrigado, ${enviado}!`}
-                    mensagem="A agência de turismo entrará em contato."
+                    mensagem="Pedido recebido! Este é um site de demonstração, então ninguém entrará em contato."
                     onClose={() => setEnviado(null)}
                 />
             )}
