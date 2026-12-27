@@ -106,7 +106,7 @@ O login fica em um cookie `httpOnly` criado pela API: o JavaScript do site não 
 
 - **Site:** [Vercel](https://vercel.com/docs), que publica automaticamente a cada push no `main`. O [vercel.json](vercel.json) faz as páginas internas abrirem direto pelo endereço
 - **API:** [Render](https://render.com/docs), no plano gratuito
-- O [vercel.json](vercel.json) também repassa `/api` para a API no Render, para o cookie do login valer no próprio endereço do site
+- O [vercel.json](vercel.json) também repassa `/api` para a API no Render, para o cookie do login valer no próprio endereço do site. Nesse repasse ele envia a variável `ORIGIN_SECRET` da Vercel, com o mesmo valor configurado no Render
 - Quando uma mudança envolve os dois projetos, publique a API antes do site
 
 ## Scripts
