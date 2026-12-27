@@ -226,3 +226,8 @@
     white-space: nowrap;
   }
 }
+
+// texto que só quebra nos espaços, sem cortar palavras ao meio
+.card td.palavraInteira {
+  overflow-wrap: break-word;
+}

@@ -86,11 +86,11 @@ const Pedidos = () => {
                             {visiveis.map((p) => (
                                 <tr key={p.id}>
                                     <td data-titulo="Data">{formatarData(p.data)}</td>
-                                    <td data-titulo="Nome">{p.nome}</td>
-                                    <td data-titulo="Telefone">{p.telefone}</td>
-                                    <td data-titulo="Destino">{p.destino}</td>
+                                    <td data-titulo="Nome" className={styles.palavraInteira}>{p.nome}</td>
+                                    <td data-titulo="Telefone" className={styles.semQuebra}>{p.telefone}</td>
+                                    <td data-titulo="Destino" className={styles.palavraInteira}>{p.destino}</td>
                                     <td data-titulo="Situação">{p.atendido ? "Atendido" : "Novo"}</td>
-                                    <td className={styles.acoes}>
+                                    <td className={`${styles.acoes} ${styles.semQuebra}`}>
                                         {!p.atendido && (
                                             <button type="button" onClick={() => atender(p.id)}>Marcar como atendido</button>
                                         )}
