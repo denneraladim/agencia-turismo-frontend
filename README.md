@@ -152,15 +152,23 @@ Os destinos vêm da tabela `destinos` do banco, pela [agencia-turismo-api](https
 
 O card, a página de detalhes e a opção no formulário de orçamento são criados automaticamente. Sem foto, o destino aparece só com o texto.
 
-## Testes
+## Testes unitários
 
-Os testes simulam a API, então não precisam dela ligada. Eles cobrem o comportamento de:
+Feitos com [Vitest](https://vitest.dev/) e [React Testing Library](https://testing-library.com/docs/): são 31 testes em 11 arquivos `.test.tsx`, cada um na pasta do que testa. Eles simulam a API, então não precisam dela ligada.
 
-- **Container**, **Header**, **Footer** e o **campo de senha** (mostrar e ocultar)
+```bash
+npx vitest run
+```
+
+Eles cobrem o comportamento de:
+
+- **Container**, **Header** (incluindo o menu), **Footer** e o **campo de senha** (mostrar e ocultar)
 - **Destinos**, **Detalhes do destino**, **Orçamento** e **Pedidos**
 - **Validação** dos formulários de orçamento e de usuário
-- **Login**, incluindo o botão de demonstração, o link de redefinição de senha e o bloqueio da página de usuários para quem não é Admin
+- **Login**, incluindo o botão de demonstração, o link de redefinição de senha e o redirecionamento para o login quando se abre a página de usuários sem estar logado
 - **Usuários**: contas protegidas não mostram os botões de editar e excluir
+
+Os testes são só do site; a API ainda não tem testes.
 
 ## Acessibilidade básica
 
