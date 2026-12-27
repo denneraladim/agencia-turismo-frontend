@@ -34,14 +34,15 @@ Cada item leva à documentação oficial.
 - **Login**: feito pela [agencia-turismo-api](https://github.com/denneraladim/agencia-turismo-api), com botão para mostrar a senha e, abaixo do "Entrar", o link "Entrar como Admin (demonstração)". Depois de 5 senhas erradas em 15 minutos, o login com senha fica bloqueado até o prazo acabar; o acesso de demonstração continua funcionando
 - **Cadastro**: aberto a qualquer visitante, que entra como Atendente. Esse perfil não vê Pedidos nem Usuários; além das páginas públicas, só troca a própria senha
 - **Pedidos**: lista dos pedidos de orçamento recebidos, só para o Admin, com filtro por situação e botão "Marcar como atendido". Rodando no computador, o Admin também pode excluir, com confirmação
+- **Gerenciar destinos**: área do Admin para ver os destinos e, rodando no computador, cadastrar, editar, ocultar e excluir. No site publicado é somente para consulta, porque qualquer visitante entra como Admin
 - **Usuários**: área restrita para cadastrar (com senha inicial), editar e excluir usuários pela API
 - **Esqueceu a senha?**: funciona só rodando no computador. O projeto não envia e-mail, então o link para criar a nova senha aparece no terminal da API (em um site real, iria por e-mail). No site publicado, essa opção fica escondida
 - **Alterar senha**: o usuário logado troca a própria senha e entra novamente
 - Todos os campos de senha têm o botão de mostrar e ocultar
 - **Validação dos formulários**: a mensagem aparece embaixo de cada campo. O telefone do orçamento tem máscara e exige DDD; no cadastro e em Usuários, o nome precisa ter sobrenome
-- **Rotas protegidas**: Usuários e Pedidos são só para o perfil Admin, Alterar senha exige login; quem não tem permissão vê a tela "Acesso Negado"
+- **Rotas protegidas**: Usuários, Pedidos e Gerenciar destinos são só para o perfil Admin, Alterar senha exige login; quem não tem permissão vê a tela "Acesso Negado"
 - **Página 404** para endereços inexistentes
-- Menu lateral com ícones: no computador fica recolhido e se expande pelo botão ☰ ou ao clicar em um ícone (o primeiro clique abre o menu, o seguinte vai para a página); no celular abre pelo botão flutuante. Mostra "Entrar" ou "Sair" conforme o login, "Pedidos" e "Usuários" apenas para o Admin
+- Menu lateral com ícones: no computador fica recolhido e se expande pelo botão ☰ ou ao clicar em um ícone (o primeiro clique abre o menu, o seguinte vai para a página); no celular abre pelo botão flutuante. Mostra "Entrar" ou "Sair" conforme o login, "Pedidos", "Gerenciar destinos" e "Usuários" apenas para o Admin
 - Ano do rodapé atualizado automaticamente
 
 ## Rotas
@@ -60,6 +61,7 @@ Cada item leva à documentação oficial.
 | `/reserva` | Orçamento | Público |
 | `/contatos` | Contatos | Público |
 | `/pedidos` | Pedidos recebidos | Admin |
+| `/gerenciar-destinos` | Gerenciar destinos | Admin |
 | `/usuarios` | Usuários | Admin |
 | `/senha` | Alterar senha | Admin e Atendente |
 | endereço inexistente | Página 404 | Público |
@@ -146,7 +148,7 @@ src/
 
 Os destinos vêm da tabela `destinos` do banco, pela [agencia-turismo-api](https://github.com/denneraladim/agencia-turismo-api#destinos).
 
-1. Cadastre o destino com `POST /destinos` na API (só em modo de desenvolvimento)
+1. Rodando no computador, entre como Admin e use **Gerenciar destinos** > **+ Novo Destino** (ou `POST /destinos` na API)
 2. Coloque a foto em `src/Components/img/`
 3. Importe a foto em [src/data/fotos.ts](src/data/fotos.ts), usando como chave o mesmo nome do destino
 
@@ -154,7 +156,7 @@ O card, a página de detalhes e a opção no formulário de orçamento são cria
 
 ## Testes unitários
 
-Feitos com [Vitest](https://vitest.dev/) e [React Testing Library](https://testing-library.com/docs/): são 31 testes em 11 arquivos `.test.tsx`, cada um na pasta do que testa. Eles simulam a API, então não precisam dela ligada.
+Feitos com [Vitest](https://vitest.dev/) e [React Testing Library](https://testing-library.com/docs/): são 34 testes em 12 arquivos `.test.tsx`, cada um na pasta do que testa. Eles simulam a API, então não precisam dela ligada.
 
 ```bash
 npx vitest run
@@ -167,6 +169,7 @@ Eles cobrem o comportamento de:
 - **Validação** dos formulários de orçamento e de usuário
 - **Login**, incluindo o botão de demonstração, o link de redefinição de senha e o redirecionamento para o login quando se abre a página de usuários sem estar logado
 - **Usuários**: contas protegidas não mostram os botões de editar e excluir
+- **Gerenciar destinos**: cadastro, validação e a versão somente para consulta
 
 Os testes são só do site; a API ainda não tem testes.
 

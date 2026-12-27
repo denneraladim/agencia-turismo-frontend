@@ -113,6 +113,10 @@
     font-size: 22px;
   }
 
+  > * {
+    flex-shrink: 0;
+  }
+
   .campo {
     display: flex;
     flex-direction: column;
@@ -124,6 +128,26 @@
     flex-direction: column;
     gap: 6px;
     font-weight: 600;
+  }
+
+  textarea {
+    padding: 8px 10px;
+    border: 1px solid c.$color-blue-light;
+    border-radius: 6px;
+    font: inherit;
+    font-weight: 400;
+    resize: vertical;
+  }
+
+  // caixa de marcar ao lado do texto
+  .marcar {
+    flex-direction: row;
+    align-items: center;
+
+    input {
+      width: 20px;
+      height: 20px;
+    }
   }
 
   input,
@@ -192,4 +216,13 @@
 // campo com erro de validação
 .inputError.inputError {
   border-color: #842029;
+}
+
+// valores e botões que não podem se partir na tabela
+.card td.semQuebra {
+  overflow-wrap: normal;
+
+  @include m.from(bp.$breakpoint-md) {
+    white-space: nowrap;
+  }
 }

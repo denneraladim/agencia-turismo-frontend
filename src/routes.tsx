@@ -17,6 +17,7 @@ import RedefinirSenha from "./Pages/RedefinirSenha";
 import Usuarios from "./Pages/Usuarios";
 import AlterarSenha from "./Pages/AlterarSenha";
 import Pedidos from "./Pages/Pedidos";
+import GerenciarDestinos from "./Pages/GerenciarDestinos";
 import PrivateRoutes from "./Routes/PrivateRoutes";
 import { Role } from "./types/roles";
 
@@ -46,6 +47,14 @@ const AppRoutes = () => {
                         element={
                             <PrivateRoutes allowedRoles={[Role.Admin]}>
                                 <Pedidos />
+                            </PrivateRoutes>
+                        }
+                    />
+                    <Route
+                        path="/gerenciar-destinos"
+                        element={
+                            <PrivateRoutes allowedRoles={[Role.Admin]}>
+                                <GerenciarDestinos />
                             </PrivateRoutes>
                         }
                     />
