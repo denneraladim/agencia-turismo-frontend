@@ -44,7 +44,7 @@ const AppRoutes = () => {
                     <Route
                         path="/pedidos"
                         element={
-                            <PrivateRoutes allowedRoles={[Role.Admin, Role.Atendente]}>
+                            <PrivateRoutes allowedRoles={[Role.Admin]}>
                                 <Pedidos />
                             </PrivateRoutes>
                         }

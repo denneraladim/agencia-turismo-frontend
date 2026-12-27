@@ -33,15 +33,15 @@ Cada item leva à documentação oficial.
 - **Privacidade**: explica o que é feito com os dados do orçamento e do cadastro
 - **Login**: feito pela [agencia-turismo-api](https://github.com/denneraladim/agencia-turismo-api), com botão para mostrar a senha e botão "Entrar como Admin (demonstração)"
 - **Cadastro**: aberto a qualquer visitante, que entra como Atendente
-- **Pedidos**: lista dos pedidos de orçamento recebidos, para Admin e Atendente, com filtro por situação e botão "Marcar como atendido". Rodando no computador, o Admin também pode excluir, com confirmação
+- **Pedidos**: lista dos pedidos de orçamento recebidos, só para o Admin, com filtro por situação e botão "Marcar como atendido". Rodando no computador, o Admin também pode excluir, com confirmação
 - **Usuários**: área restrita para cadastrar (com senha inicial), editar e excluir usuários pela API
 - **Esqueceu a senha?**: funciona só rodando no computador. O projeto não envia e-mail, então o link para criar a nova senha aparece no terminal da API (em um site real, iria por e-mail). No site publicado, essa opção fica escondida
 - **Alterar senha**: o usuário logado troca a própria senha e entra novamente
 - Todos os campos de senha têm o botão de mostrar e ocultar
 - **Validação dos formulários**: a mensagem aparece embaixo de cada campo. O telefone do orçamento tem máscara e exige DDD; no cadastro e em Usuários, o nome precisa ter sobrenome
-- **Rotas protegidas**: Usuários é só para o perfil Admin, Pedidos e Alterar senha exigem login; quem não tem permissão vê a tela "Acesso Negado"
+- **Rotas protegidas**: Usuários e Pedidos são só para o perfil Admin, Alterar senha exige login; quem não tem permissão vê a tela "Acesso Negado"
 - **Página 404** para endereços inexistentes
-- Menu lateral com ícones: no computador fica recolhido e se expande pelo botão ☰ ou ao clicar em um ícone (o primeiro clique abre o menu, o seguinte vai para a página); no celular abre pelo botão flutuante. Mostra "Entrar" ou "Sair" conforme o login, "Pedidos" para quem está logado e "Usuários" apenas para o Admin
+- Menu lateral com ícones: no computador fica recolhido e se expande pelo botão ☰ ou ao clicar em um ícone (o primeiro clique abre o menu, o seguinte vai para a página); no celular abre pelo botão flutuante. Mostra "Entrar" ou "Sair" conforme o login, "Pedidos" e "Usuários" apenas para o Admin
 - Ano do rodapé atualizado automaticamente
 
 ## Rotas
@@ -59,7 +59,7 @@ Cada item leva à documentação oficial.
 | `/destinos/:slug` | Detalhes do destino (ex.: `/destinos/ouro-preto`) | Público |
 | `/reserva` | Orçamento | Público |
 | `/contatos` | Contatos | Público |
-| `/pedidos` | Pedidos recebidos | Admin e Atendente |
+| `/pedidos` | Pedidos recebidos | Admin |
 | `/usuarios` | Usuários | Admin |
 | `/senha` | Alterar senha | Admin e Atendente |
 | endereço inexistente | Página 404 | Público |
