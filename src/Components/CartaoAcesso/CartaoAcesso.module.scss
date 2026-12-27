@@ -110,15 +110,21 @@
   }
 }
 
+// ação opcional, com aparência de link para não competir com o botão principal
 .secundario {
-  min-height: 38px;
-  border: 2px solid c.$color-destaque;
-  border-radius: 999px;
+  align-self: center;
+  min-height: 28px;
+  padding: 2px 8px;
+  border: 0;
   background: none;
   color: c.$color-destaque;
   font: inherit;
-  font-size: 0.85rem;
+  font-size: 0.8rem;
   cursor: pointer;
+
+  &:hover {
+    text-decoration: underline;
+  }
 
   &:disabled {
     opacity: 0.6;
