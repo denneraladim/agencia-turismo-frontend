@@ -9,7 +9,8 @@
     "lint": "eslint .",
     "preview": "vite preview",
     "test": "vitest",
-    "test:watch": "vitest --watch"
+    "test:watch": "vitest --watch",
+    "test:cucumber": "node --import tsx node_modules/@cucumber/cucumber/bin/cucumber.js"
   },
   "dependencies": {
     "@hookform/resolvers": "^5.9.2",
@@ -21,11 +22,13 @@
     "yup": "^1.7.1"
   },
   "devDependencies": {
+    "@cucumber/cucumber": "^13.3.0",
     "@eslint/js": "^9.36.0",
     "@testing-library/jest-dom": "^6.9.0",
     "@testing-library/react": "^16.3.0",
     "@testing-library/user-event": "^14.6.1",
     "@types/jest": "^30.0.0",
+    "@types/node": "^22.20.8",
     "@types/react": "^19.1.13",
     "@types/react-dom": "^19.1.9",
     "@vitejs/plugin-react": "^5.0.3",
@@ -34,6 +37,7 @@
     "eslint-plugin-react-refresh": "^0.4.20",
     "globals": "^16.4.0",
     "jsdom": "^27.0.0",
+    "tsx": "^4.23.16",
     "typescript": "~5.8.3",
     "typescript-eslint": "^8.44.0",
     "vite": "^7.1.7",

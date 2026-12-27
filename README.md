@@ -20,6 +20,7 @@ Cada item leva à documentação oficial.
 - [React Hook Form](https://react-hook-form.com/) com [Yup](https://github.com/jquense/yup) (formulários e validação)
 - [Sass](https://sass-lang.com/documentation/) (CSS Modules)
 - [Vitest](https://vitest.dev/) e [React Testing Library](https://testing-library.com/docs/)
+- [Cucumber](https://cucumber.io/docs/) (cenários de teste em português)
 - [ESLint](https://eslint.org/docs/latest/)
 
 ## Funcionalidades
@@ -121,7 +122,8 @@ O login fica em um cookie `httpOnly` criado pela API: o JavaScript do site não 
 | `npm run preview` | Serve a versão de produção localmente |
 | `npm run lint` | Analisa o código com ESLint |
 | `npm run test` | Roda os testes em modo de observação (o mesmo que `npm run test:watch`) |
-| `npx vitest run` | Roda os testes uma única vez |
+| `npx vitest run` | Roda os testes unitários uma única vez |
+| `npm run test:cucumber` | Roda os cenários do Cucumber |
 
 ## Estrutura do projeto
 
@@ -172,6 +174,18 @@ Eles cobrem o comportamento de:
 - **Gerenciar destinos**: cadastro, validação e a simulação do site publicado
 
 Os testes são só do site; a API ainda não tem testes.
+
+## Testes com Cucumber
+
+Os cenários são escritos em português, na pasta [features/](features/), e abrem o site inteiro com a API simulada. São 8 cenários, só dos fluxos principais (o Cucumber pede Node.js 22 ou mais novo):
+
+- **Acesso**: sem login vai para o login, Atendente não entra na área do Admin, entrada de demonstração e senha errada
+- **Orçamento**: envio do pedido e formulário vazio
+- **Gerenciar destinos**: simulação no site publicado e cadastro rodando no computador
+
+```bash
+npm run test:cucumber
+```
 
 ## Acessibilidade básica
 
