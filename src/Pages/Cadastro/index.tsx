@@ -11,6 +11,8 @@ import { useAuth } from "../../contexts/auth";
 import { api, mensagemDe } from "../../services/api";
 import { AVISO_ACORDANDO } from "../../data/useDestinos";
 import { useEsperaServidor } from "../../data/useEsperaServidor";
+import TourGuiado from "../../Components/TourGuiado";
+import { cadastroTour } from "../../tours/cadastroTour";
 
 const textos: [keyof CadastroFormData, string, InputHTMLAttributes<HTMLInputElement>][] = [
     ["nome", "Nome completo", { autoComplete: "name", placeholder: "Digite o seu nome completo" }],
@@ -48,10 +50,11 @@ const Cadastro = () => {
     return (
         <CartaoAcesso titulo="Cadastrar">
             <p className={styles.aviso}>Este é um site de demonstração: não use dados nem senhas reais.</p>
+            <TourGuiado passos={cadastroTour} rotulo="Como criar a conta" />
 
             <form onSubmit={enviar} noValidate>
                 {textos.map(([campo, rotulo, atributos]) => (
-                    <div key={campo} className={styles.campo}>
+                    <div key={campo} className={styles.campo} data-tour={`cadastro-${campo}`}>
                         <label htmlFor={campo}>{rotulo} *</label>
                         <input
                             {...atributos}
@@ -65,20 +68,21 @@ const Cadastro = () => {
                 ))}
 
                 {senhas.map(([campo, rotulo, dica]) => (
-                    <CampoSenha
-                        key={campo}
-                        rotulo={`${rotulo} *`}
-                        placeholder={dica}
-                        autoComplete="new-password"
-                        erro={errors[campo]?.message}
-                        {...register(campo)}
-                    />
+                    <div key={campo} data-tour={`cadastro-${campo}`}>
+                        <CampoSenha
+                            rotulo={`${rotulo} *`}
+                            placeholder={dica}
+                            autoComplete="new-password"
+                            erro={errors[campo]?.message}
+                            {...register(campo)}
+                        />
+                    </div>
                 ))}
 
                 {erro && <div className={styles.erro} role="alert">{erro}</div>}
                 {acordando && <p className={styles.aviso} role="status">{AVISO_ACORDANDO}</p>}
 
-                <button type="submit" className={styles.principal} disabled={isSubmitting}>Registrar gratuitamente</button>
+                <button type="submit" data-tour="cadastro-enviar" className={styles.principal} disabled={isSubmitting}>Registrar gratuitamente</button>
             </form>
 
             <div className={styles.links}>

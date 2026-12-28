@@ -49,6 +49,24 @@ Abra o endereço em um navegador, no computador ou no celular. Não é preciso i
 
 O menu fica na lateral. No computador ele aparece recolhido, só com os ícones: clique em ☰ ou em um ícone para abrir (o clique seguinte leva à página). No celular, toque no botão flutuante ☰. Para fechar, clique fora do menu, no botão de fechar ou pressione **Esc**.
 
+### 3.1 Tour guiado
+
+Algumas telas e formulários têm um botão que mostra o passo a passo, destacando cada parte. O tour só começa quando você clica nele.
+
+| Tela | Botão | O que o tour mostra |
+| --- | --- | --- |
+| Entrar | **Como funciona o login** | E-mail, senha, entrar, Admin de demonstração e criar conta |
+| Cadastrar (criar conta) | **Como criar a conta** | Cada campo e o botão de registrar |
+| Destinos | **Como funciona esta tela** | Os cards dos pacotes |
+| Orçamento | **Como pedir um orçamento** | Nome, telefone, destino e envio |
+| Pedidos (somente Admin) | **Como funciona esta tela** | Filtro, dados do pedido e ações |
+| Gerenciar destinos (somente Admin) | **Como funciona esta tela** | Novo destino, dados e ações |
+| Usuários (somente Admin) | **Como funciona esta tela** | Novo usuário, dados e ações |
+| Formulário de destino (somente Admin) | **Como preencher** | Cada campo do cadastro ou da edição |
+| Formulário de usuário (somente Admin) | **Como preencher** | Cada campo do cadastro ou da edição |
+
+Use **Próximo** e **Anterior** para andar entre os passos e **Concluir** no último. Para sair antes, clique no **X** ou pressione **Esc**. O tour mostra só o que está na tela: sem pedidos na lista, por exemplo, ele explica apenas o filtro.
+
 ---
 
 ## 4. Conhecer a agência e os destinos

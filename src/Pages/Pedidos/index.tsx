@@ -6,6 +6,8 @@ import styles from "../Usuarios/Usuarios.module.scss";
 import type { Pedido } from "../../data/pedidos";
 import { api, mensagemDe } from "../../services/api";
 import { useAuth } from "../../contexts/auth";
+import TourGuiado from "../../Components/TourGuiado";
+import { pedidosTour } from "../../tours/pedidosTour";
 
 const formatarData = (iso: string) =>
     new Date(iso).toLocaleString("pt-BR", { dateStyle: "short", timeStyle: "short" });
@@ -56,7 +58,8 @@ const Pedidos = () => {
                         <h1 id="titulo-pedidos">Pedidos Recebidos</h1>
                         <p>Pedidos de orçamento enviados pelo site (demonstração).</p>
                     </div>
-                    <label>
+                    <TourGuiado passos={pedidosTour} />
+                    <label data-tour="pedidos-filtro">
                         Situação{" "}
                         <select value={filtro} onChange={(e) => setFiltro(e.target.value)}>
                             <option value="todos">Todos</option>
@@ -70,7 +73,7 @@ const Pedidos = () => {
                 {visiveis?.length === 0 && <p>Nenhum pedido nesta situação.</p>}
 
                 {!!visiveis?.length && (
-                    <table>
+                    <table data-tour="pedidos-lista">
                         <thead>
                             <tr>
                                 <th>Data</th>

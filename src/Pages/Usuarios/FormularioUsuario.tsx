@@ -8,6 +8,8 @@ import { schemaUsuario, type UsuarioFormData } from "../../types/usuarioSchema";
 import { api, mensagemDe } from "../../services/api";
 import CampoSenha from "../../Components/CampoSenha";
 import ErroCampo from "../../Components/ErroCampo";
+import TourGuiado from "../../Components/TourGuiado";
+import { formularioUsuarioTour } from "../../tours/formularioUsuarioTour";
 
 type FormularioUsuarioProps = {
     usuario: Usuario;
@@ -46,14 +48,15 @@ const FormularioUsuario = ({ usuario, proprio, onSalvo, onCancelar }: Formulario
             <form className={styles.janela} onSubmit={salvar} noValidate role="dialog" aria-modal="true" aria-labelledby="titulo-formulario">
                 <h2 id="titulo-formulario">{usuario.id ? "Editar Usuário" : "Cadastrar Novo Usuário"}</h2>
                 {erro && <p className={styles.erro} role="alert">{erro}</p>}
-                <div className={styles.campo}>
+                <TourGuiado passos={formularioUsuarioTour} rotulo="Como preencher" />
+                <div className={styles.campo} data-tour="usuario-nome">
                     <label>
                         Nome completo
                         <input autoFocus aria-invalid={Boolean(errors.nome)} className={errors.nome ? styles.inputError : ""} {...register("nome")} />
                     </label>
                     <ErroCampo mensagem={errors.nome?.message} />
                 </div>
-                <div className={styles.campo}>
+                <div className={styles.campo} data-tour="usuario-email">
                     <label>
                         E-mail
                         <input type="email" aria-invalid={Boolean(errors.email)} className={errors.email ? styles.inputError : ""} {...register("email")} disabled={proprio} />
@@ -61,14 +64,16 @@ const FormularioUsuario = ({ usuario, proprio, onSalvo, onCancelar }: Formulario
                     <ErroCampo mensagem={errors.email?.message} />
                 </div>
                 {!usuario.id && (
-                    <CampoSenha
-                        rotulo="Senha inicial (mínimo de 8 caracteres)"
-                        autoComplete="new-password"
-                        erro={errors.senhaInicial?.message}
-                        {...register("senhaInicial")}
-                    />
+                    <div data-tour="usuario-senha">
+                        <CampoSenha
+                            rotulo="Senha inicial (mínimo de 8 caracteres)"
+                            autoComplete="new-password"
+                            erro={errors.senhaInicial?.message}
+                            {...register("senhaInicial")}
+                        />
+                    </div>
                 )}
-                <label>
+                <label data-tour="usuario-funcao">
                     Função
                     <select {...register("funcao")} disabled={proprio}>
                         <option>Atendente</option>
@@ -77,7 +82,7 @@ const FormularioUsuario = ({ usuario, proprio, onSalvo, onCancelar }: Formulario
                 </label>
                 <div className={styles.botoes}>
                     <button type="button" onClick={onCancelar}>Cancelar</button>
-                    <button type="submit" className={styles.principal} disabled={isSubmitting}>Salvar</button>
+                    <button type="submit" data-tour="usuario-salvar" className={styles.principal} disabled={isSubmitting}>Salvar</button>
                 </div>
             </form>
         </div>

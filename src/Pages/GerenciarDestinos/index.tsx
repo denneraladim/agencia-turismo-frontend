@@ -4,6 +4,8 @@ import { formatarDuracao, formatarPreco, type DestinoApi } from "../../data/dest
 import { api, mensagemDe } from "../../services/api";
 import FeedbackModal from "../../Components/FeedbackModal";
 import FormularioDestino from "./FormularioDestino";
+import TourGuiado from "../../Components/TourGuiado";
+import { gerenciarDestinosTour } from "../../tours/gerenciarDestinosTour";
 
 const porNome = (a: DestinoApi, b: DestinoApi) => a.nome.localeCompare(b.nome, "pt-BR");
 
@@ -63,14 +65,15 @@ const GerenciarDestinos = () => {
                                 : "Cadastre e altere os destinos mostrados no site. A foto é incluída pelo código; sem ela, o card aparece só com o texto."}
                         </p>
                     </div>
+                    <TourGuiado passos={gerenciarDestinosTour} />
                     {editavel !== null && (
-                        <button type="button" className={styles.principal} onClick={() => setEditando("novo")}>+ Novo Destino</button>
+                        <button type="button" data-tour="destinos-novo" className={styles.principal} onClick={() => setEditando("novo")}>+ Novo Destino</button>
                     )}
                 </div>
 
                 {erroLista && <p className={styles.erro} role="alert">{erroLista}</p>}
 
-                <table>
+                <table data-tour="destinos-tabela">
                     <thead>
                         <tr>
                             <th>Destino</th>

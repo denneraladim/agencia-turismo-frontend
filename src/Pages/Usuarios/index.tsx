@@ -5,6 +5,8 @@ import { api, mensagemDe } from "../../services/api";
 import { useAuth } from "../../contexts/auth";
 import FeedbackModal from "../../Components/FeedbackModal";
 import FormularioUsuario from "./FormularioUsuario";
+import TourGuiado from "../../Components/TourGuiado";
+import { usuariosTour } from "../../tours/usuariosTour";
 
 const novo: Usuario = { id: 0, nome: "", email: "", funcao: "Atendente" };
 
@@ -55,12 +57,13 @@ const Usuarios = () => {
                         <h1 id="titulo-usuarios">Gerenciamento de Usuários</h1>
                         <p>Visualize e gerencie os acessos do sistema (demonstração). Contas protegidas não podem ser alteradas.</p>
                     </div>
-                    <button type="button" className={styles.principal} onClick={() => setEditando(novo)}>+ Novo Usuário</button>
+                    <TourGuiado passos={usuariosTour} />
+                    <button type="button" data-tour="usuarios-novo" className={styles.principal} onClick={() => setEditando(novo)}>+ Novo Usuário</button>
                 </div>
 
                 {erroLista && <p className={styles.erro} role="alert">{erroLista}</p>}
 
-                <table>
+                <table data-tour="usuarios-lista">
                     <thead>
                         <tr>
                             <th>Nome completo</th>

@@ -1,0 +1,20 @@
+@use "../../styles/colors" as c;
+
+.botao.botao {
+  align-self: center;
+  height: auto;
+  min-height: 36px;
+  padding: 6px 16px;
+  border: 1px solid c.$color-tertiary;
+  border-radius: 999px;
+  background-color: #fff;
+  color: c.$color-tertiary;
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+
+  &:hover {
+    background-color: c.$color-campo;
+  }
+}

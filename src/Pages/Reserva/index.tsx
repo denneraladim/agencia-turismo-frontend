@@ -10,6 +10,8 @@ import styles from "./Reserva.module.scss";
 import { AVISO_ACORDANDO, useDestinos } from "../../data/useDestinos";
 import FeedbackModal from "../../Components/FeedbackModal";
 import { api, mensagemDe } from "../../services/api";
+import TourGuiado from "../../Components/TourGuiado";
+import { reservaTour } from "../../tours/reservaTour";
 
 const Reserva = () => {
     const [enviado, setEnviado] = useState<string | null>(null);
@@ -49,18 +51,19 @@ const Reserva = () => {
     return (
         <section className={styles.reserva} aria-labelledby="titulo-reserva">
             <h1 id="titulo-reserva">Faça seu pedido</h1>
+            <TourGuiado passos={reservaTour} rotulo="Como pedir um orçamento" />
 
             <form onSubmit={enviar} noValidate>
                 <h2>Informações e reservas</h2>
                 <p>Site de demonstração: use dados inventados.</p>
-                <div className={styles.campo}>
+                <div className={styles.campo} data-tour="reserva-nome">
                     <label>
                         Nome
                         <input type="text" autoComplete="name" aria-invalid={Boolean(errors.nome)} className={errors.nome ? styles.inputError : ""} {...register("nome")} />
                     </label>
                     <ErroCampo mensagem={errors.nome?.message} />
                 </div>
-                <div className={styles.campo}>
+                <div className={styles.campo} data-tour="reserva-telefone">
                     <label>
                         Telefone
                         <input
@@ -79,7 +82,7 @@ const Reserva = () => {
                     </label>
                     <ErroCampo mensagem={errors.telefone?.message} />
                 </div>
-                <div className={`${styles.campo} ${styles.campoInteiro}`}>
+                <div className={`${styles.campo} ${styles.campoInteiro}`} data-tour="reserva-destino">
                     <label>
                         Destino
                         <select aria-invalid={Boolean(errors.destino)} className={errors.destino ? styles.inputError : ""} {...register("destino")}>
@@ -90,7 +93,7 @@ const Reserva = () => {
                     <ErroCampo mensagem={errors.destino?.message} />
                 </div>
                 {(erro || erroDestinos) && <p role="alert">{erro || erroDestinos}</p>}
-                <button type="submit" disabled={isSubmitting}>{isSubmitting ? "Enviando..." : "Pedir orçamento"}</button>
+                <button type="submit" data-tour="reserva-enviar" disabled={isSubmitting}>{isSubmitting ? "Enviando..." : "Pedir orçamento"}</button>
             </form>
 
             {enviado !== null && (

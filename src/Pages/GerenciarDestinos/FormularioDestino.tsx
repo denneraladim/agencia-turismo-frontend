@@ -6,6 +6,8 @@ import type { DestinoApi } from "../../data/destinos";
 import { schemaDestino, separarPasseios, type DestinoFormulario } from "../../types/destinoSchema";
 import { api, mensagemDe } from "../../services/api";
 import ErroCampo from "../../Components/ErroCampo";
+import TourGuiado from "../../Components/TourGuiado";
+import { formularioDestinoTour } from "../../tours/formularioDestinoTour";
 
 type FormularioDestinoProps = {
     destino: DestinoApi | null;
@@ -61,9 +63,10 @@ const FormularioDestino = ({ destino, simulacao, onSimulado, onSalvo, onCancelar
             <form className={styles.janela} onSubmit={salvar} noValidate role="dialog" aria-modal="true" aria-labelledby="titulo-destino">
                 <h2 id="titulo-destino">{destino ? "Editar Destino" : "Cadastrar Novo Destino"}</h2>
                 {simulacao && <p>Simulação: você pode preencher e salvar, mas nada é gravado.</p>}
+                <TourGuiado passos={formularioDestinoTour} rotulo="Como preencher" />
                 {erro && <p className={styles.erro} role="alert">{erro}</p>}
                 {campos.map(({ nome, rotulo, tipo }, indice) => (
-                    <div key={nome} className={styles.campo}>
+                    <div key={nome} className={styles.campo} data-tour={`destino-${nome}`}>
                         <label>
                             {rotulo}
                             <input
@@ -77,27 +80,27 @@ const FormularioDestino = ({ destino, simulacao, onSimulado, onSalvo, onCancelar
                         <ErroCampo mensagem={errors[nome]?.message} />
                     </div>
                 ))}
-                <div className={styles.campo}>
+                <div className={styles.campo} data-tour="destino-descricao">
                     <label>
                         Descrição
                         <textarea rows={3} {...register("descricao")} />
                     </label>
                     <ErroCampo mensagem={errors.descricao?.message} />
                 </div>
-                <div className={styles.campo}>
+                <div className={styles.campo} data-tour="destino-passeios">
                     <label>
                         Passeios (um por linha)
                         <textarea rows={3} {...register("passeios")} />
                     </label>
                     <ErroCampo mensagem={errors.passeios?.message} />
                 </div>
-                <label className={styles.marcar}>
+                <label className={styles.marcar} data-tour="destino-ativo">
                     <input type="checkbox" {...register("ativo")} />
                     Mostrar no site
                 </label>
                 <div className={styles.botoes}>
                     <button type="button" onClick={onCancelar}>Cancelar</button>
-                    <button type="submit" className={styles.principal} disabled={isSubmitting}>Salvar</button>
+                    <button type="submit" data-tour="destino-salvar" className={styles.principal} disabled={isSubmitting}>Salvar</button>
                 </div>
             </form>
         </div>
