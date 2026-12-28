@@ -158,7 +158,7 @@ O card, a página de detalhes e a opção no formulário de orçamento são cria
 
 ## Testes unitários
 
-Feitos com [Vitest](https://vitest.dev/) e [React Testing Library](https://testing-library.com/docs/): são 34 testes em 12 arquivos `.test.tsx`, cada um na pasta do que testa. Eles simulam a API, então não precisam dela ligada.
+Feitos com [Vitest](https://vitest.dev/) e [React Testing Library](https://testing-library.com/docs/): são 36 testes em 13 arquivos `.test.tsx` e `.test.ts`, cada um na pasta do que testa. Eles simulam a API, então não precisam dela ligada.
 
 ```bash
 npx vitest run
@@ -172,8 +172,9 @@ Eles cobrem o comportamento de:
 - **Login**, incluindo o botão de demonstração, o link de redefinição de senha e o redirecionamento para o login quando se abre a página de usuários sem estar logado
 - **Usuários**: contas protegidas não mostram os botões de editar e excluir
 - **Gerenciar destinos**: cadastro, validação e a simulação do site publicado
+- **Chamadas à API**: limite de tempo e o aviso quando o servidor demora demais
 
-Os testes são só do site; a API ainda não tem testes.
+Estes testes são só do site. A [API](https://github.com/denneraladim/agencia-turismo-api) tem os próprios testes, das regras de contas.
 
 ## Testes com Cucumber
 
