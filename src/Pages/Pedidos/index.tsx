@@ -1,7 +1,6 @@
 
 
 import { useEffect, useState } from "react";
-// mesma aparência da página de usuários: cartão e tabela
 
 import styles from "../Usuarios/Usuarios.module.scss";
 import type { Pedido } from "../../data/pedidos";

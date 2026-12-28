@@ -2,7 +2,6 @@ import { useEffect, useRef, useState } from "react";
 import { api, ErroConexao } from "../services/api";
 import { DEMORA, INTERVALO, TENTATIVAS } from "./useDestinos";
 
-// Espera a API responder antes de enviar um formulário, para o envio ser feito uma vez só.
 export const useEsperaServidor = () => {
     const [acordando, setAcordando] = useState(false);
     const naTela = useRef(true);
@@ -14,7 +13,6 @@ export const useEsperaServidor = () => {
         };
     }, []);
 
-    // devolve false se a pessoa saiu da página durante a espera
     const esperarServidor = async () => {
         const demora = setTimeout(() => setAcordando(true), DEMORA);
         try {

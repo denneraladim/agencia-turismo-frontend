@@ -3,10 +3,8 @@ import { Link, useLocation, useNavigate } from "react-router-dom";
 import Logo from "../img/logo.svg";
 import styles from "./CartaoAcesso.module.scss";
 
-// cartão das telas de entrar e cadastrar
 const CartaoAcesso = ({ titulo, children }: { titulo: string; children: ReactNode }) => {
     const navegar = useNavigate();
-    // "default" = a página foi aberta direto, então não há para onde voltar
     const { key } = useLocation();
     const voltar = () => (key === "default" ? navegar("/") : navegar(-1));
 

@@ -1,4 +1,3 @@
-// API simulada: responde ao `fetch` do site sem rede e registra o que recebeu.
 export const Funcao = { Admin: 1, Atendente: 2 } as const;
 
 const conta = (nome: string, role: number) => ({ id: role, nome, email: `${role}@agencia.exemplo`, role });
@@ -10,7 +9,6 @@ const gramado = {
 
 export const api = {
   sessao: null as ReturnType<typeof conta> | null,
-  // falso = site publicado, onde os destinos não podem ser alterados
   editavel: false,
   envios: [] as { rota: string; corpo: Record<string, unknown> | undefined }[],
 

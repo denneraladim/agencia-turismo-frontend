@@ -27,7 +27,6 @@
     cursor: pointer;
 }
 
-// celular: fica fora da tela até abrir
 .sidebar {
     position: fixed;
     top: 0;
@@ -87,7 +86,6 @@
     }
 }
 
-// a logo fica no centro da barra e o botão do menu, fora do fluxo, à esquerda
 .topo {
     position: relative;
     display: flex;
@@ -124,7 +122,6 @@
     }
 }
 
-// telas largas: barra estreita só com ícones, que se expande pelo ☰
 @include m.from(bp.$breakpoint-md) {
     .flutuante {
         display: none;
@@ -140,7 +137,6 @@
         }
 
         &:not(.aberto) {
-            // sem a barra de rolagem na barra recolhida; a rolagem continua funcionando
             scrollbar-width: none;
 
             &::-webkit-scrollbar {
@@ -151,7 +147,6 @@
                 display: none;
             }
 
-            // o nome some da tela, mas continua para leitores de tela
             .texto {
                 position: absolute;
                 width: 1px;

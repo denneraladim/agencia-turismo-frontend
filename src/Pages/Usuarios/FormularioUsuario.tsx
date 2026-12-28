@@ -10,9 +10,7 @@ import CampoSenha from "../../Components/CampoSenha";
 import ErroCampo from "../../Components/ErroCampo";
 
 type FormularioUsuarioProps = {
-    // id 0 = usuário novo
     usuario: Usuario;
-    // o próprio usuário logado não troca o e-mail nem a função
     proprio: boolean;
     onSalvo: (salvo: Usuario) => void;
     onCancelar: () => void;

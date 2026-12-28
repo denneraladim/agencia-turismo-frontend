@@ -7,8 +7,6 @@ describe("Footer component", () => {
   it("should render the footer with correct text", () => {
     render(<Footer />);
 
-    // Verifica se o texto está presente
-    
     const footerElement = screen.getByText(/Agencia Turismo/i);
     expect(footerElement).toBeInTheDocument();
   });

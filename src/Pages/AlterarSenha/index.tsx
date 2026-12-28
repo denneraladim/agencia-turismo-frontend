@@ -18,7 +18,6 @@ const campos: [keyof AlterarSenhaFormData, string, string][] = [
 const AlterarSenha = () => {
     const { sair } = useAuth();
     const navegar = useNavigate();
-    // "default" = a página foi aberta direto, então não há para onde voltar
     const { key } = useLocation();
     const voltar = () => (key === "default" ? navegar("/") : navegar(-1));
     const { register, handleSubmit, formState: { errors, isSubmitting } } = useForm<AlterarSenhaFormData>({
@@ -58,7 +57,6 @@ const AlterarSenha = () => {
                 </div>
             </form>
 
-            {/* a API invalida o token antigo, então é preciso entrar de novo */}
             {alterada && (
                 <FeedbackModal titulo="Senha alterada!" mensagem="Entre novamente com a nova senha." onClose={sair} />
             )}

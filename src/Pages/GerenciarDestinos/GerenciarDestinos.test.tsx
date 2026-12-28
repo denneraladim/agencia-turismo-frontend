@@ -30,7 +30,6 @@ describe("GerenciarDestinos", () => {
         fireEvent.click(screen.getByRole("button", { name: "Salvar" }));
 
         expect(await screen.findByText("Simulação concluída!")).toBeInTheDocument();
-        // só as duas buscas da abertura
         expect(fetch).toHaveBeenCalledTimes(2);
     });
 

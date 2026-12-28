@@ -7,7 +7,6 @@ type CampoSenhaProps = Omit<ComponentProps<"input">, "type" | "id"> & {
     erro?: string;
 };
 
-// campo de senha com o botão (olho) de mostrar e ocultar ao lado
 const CampoSenha = ({ rotulo, erro, ...atributos }: CampoSenhaProps) => {
     const id = useId();
     const [visivel, setVisivel] = useState(false);

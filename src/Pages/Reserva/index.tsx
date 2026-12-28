@@ -12,12 +12,10 @@ import FeedbackModal from "../../Components/FeedbackModal";
 import { api, mensagemDe } from "../../services/api";
 
 const Reserva = () => {
-    // nome de quem pediu; null enquanto não houve pedido
     const [enviado, setEnviado] = useState<string | null>(null);
     const [erro, setErro] = useState("");
     const [parametros] = useSearchParams();
     const { destinos, erro: erroDestinos, acordando } = useDestinos();
-    // preenchido quando a pessoa chega pelo card de um destino
     const escolhido = destinos?.find(({ local }) => local === parametros.get("destino"))?.local ?? "";
 
     const {
@@ -31,7 +29,6 @@ const Reserva = () => {
         defaultValues: defaultValuesReserva,
     });
 
-    // os destinos chegam depois da página, então o escolhido é marcado aqui
     useEffect(() => {
         if (escolhido) setValue("destino", escolhido);
     }, [escolhido, setValue]);

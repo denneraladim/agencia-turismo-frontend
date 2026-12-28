@@ -73,7 +73,6 @@
     cursor: pointer;
   }
 
-  // telas largas: duas colunas para o botão caber sem rolar
   @include m.from(bp.$breakpoint-md) {
     gap: 12px;
     padding-block: 12px;
@@ -98,7 +97,6 @@
   }
 }
 
-// campo com erro de validação
 .inputError.inputError {
   border-color: #842029;
 }

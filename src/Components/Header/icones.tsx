@@ -1,4 +1,3 @@
-// ícones de traço, no mesmo estilo usado no Ananias
 const caminhos = {
     menu: "M3 6h18M3 12h18M3 18h18",
     fechar: "M6 6l12 12M18 6L6 18",

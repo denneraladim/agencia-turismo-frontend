@@ -80,7 +80,6 @@ const Login = () => {
                 <small id="conta-detalhe">Acesso de Atendente</small>
             </Link>
 
-            {/* sem envio de e-mail, a recuperação só funciona em desenvolvimento */}
             {import.meta.env.DEV && (
                 <div className={styles.links}>
                     <Link to="/recuperar-senha">Esqueceu a senha?</Link>

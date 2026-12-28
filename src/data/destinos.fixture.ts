@@ -1,4 +1,3 @@
-// destinos de mentira, no formato da API, usados nos testes
 import { vi } from "vitest";
 import type { DestinoApi } from "./destinos";
 
@@ -12,7 +11,6 @@ export const destinosApi: DestinoApi[] = [
     { ...base, id: 5, nome: "Destino desativado", ativo: false },
 ];
 
-// GET /destinos devolve a lista; o resto responde 201
 export const simularApi = () =>
     vi.stubGlobal("fetch", vi.fn((url: string) => Promise.resolve(
         url.endsWith("/destinos")

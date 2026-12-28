@@ -18,7 +18,6 @@ describe('Reserva', () => {
 
     expect(screen.getAllByRole('textbox')).toHaveLength(2);
     await screen.findByRole('option', { name: 'Gramado' });
-    // a opção aparece antes de ser marcada, então espera a marcação
     await waitFor(() => expect(screen.getByLabelText('Destino')).toHaveValue('Gramado'));
 
     fireEvent.change(screen.getByLabelText('Nome'), { target: { value: 'Cliente Teste' } });

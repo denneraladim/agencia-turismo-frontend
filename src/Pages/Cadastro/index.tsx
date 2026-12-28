@@ -75,7 +75,6 @@ const Cadastro = () => {
                     />
                 ))}
 
-                {/* junto do botão, para ser visto sem rolar a página */}
                 {erro && <div className={styles.erro} role="alert">{erro}</div>}
                 {acordando && <p className={styles.aviso} role="status">{AVISO_ACORDANDO}</p>}
 

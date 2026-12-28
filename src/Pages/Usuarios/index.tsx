@@ -12,7 +12,6 @@ const Usuarios = () => {
     const { usuario: logado } = useAuth();
     const [usuarios, setUsuarios] = useState<Usuario[]>([]);
     const [erroLista, setErroLista] = useState("");
-    // usuário no formulário (id 0 = novo); null = formulário fechado
     const [editando, setEditando] = useState<Usuario | null>(null);
     const [excluindo, setExcluindo] = useState<Usuario | null>(null);
     const [aviso, setAviso] = useState<{ titulo: string; mensagem: string } | null>(null);

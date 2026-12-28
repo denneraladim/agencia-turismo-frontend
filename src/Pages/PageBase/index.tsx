@@ -8,7 +8,6 @@ import styles from "./PageBase.module.scss"
 
 const PageBase = () => {
     const { pathname } = useLocation();
-    // cada página nova começa do topo
     useEffect(() => { document.documentElement.scrollTop = 0; }, [pathname]);
 
     return (

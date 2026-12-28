@@ -13,7 +13,6 @@ setDefaultTimeout(15_000);
 Before(() => api.reiniciar());
 After(() => cleanup());
 
-// Dentro do modal aberto, quando houver um; senão, na página toda.
 const area = () => {
   const [modal] = screen.queryAllByRole('dialog');
   return modal ? within(modal) : screen;
@@ -34,7 +33,6 @@ When('abro a página {string}', (caminho: string) => {
 
 When('preencho {string} com {string}', async (rotulo: string, valor: string) => {
   const campo = await screen.findByLabelText(rotulo, { selector: 'input, select, textarea' });
-  // no select, o valor só pode ser escolhido depois que a opção chega da API
   if (campo.tagName === 'SELECT') await screen.findByRole('option', { name: valor });
   fireEvent.change(campo, { target: { value: valor } });
 });

@@ -8,7 +8,6 @@ import AuthProvider from "../../contexts/AuthProvider";
 import RotaPrivada from "../../Routes/PrivateRoutes";
 import { Role } from "../../types/roles";
 
-// acesso usado só pela API de mentira
 const acessoDemo = { email: "admin@agencia.exemplo", senha: "demo123" };
 
 const abrir = (endereco: string) =>
@@ -31,7 +30,6 @@ const entrar = (senha: string, email = acessoDemo.email) => {
     fireEvent.click(screen.getByRole("button", { name: "Entrar" }));
 };
 
-// API de mentira: os testes não dependem do servidor ligado
 const usuarios = [
     { id: 1, nome: "Administrador Demo", email: acessoDemo.email, role: Role.Admin },
     { id: 2, nome: "Ana Souza", email: "ana.souza@agencia.exemplo", role: Role.Atendente },
@@ -40,7 +38,6 @@ const usuarios = [
 const responder = (corpo: unknown, status = 200) =>
     Promise.resolve(new Response(JSON.stringify(corpo), { status }));
 
-// faz o papel do cookie, que o site não enxerga
 let logado = false;
 const entrou = (user: (typeof usuarios)[number]) => {
     logado = true;
@@ -102,7 +99,6 @@ describe("Login", () => {
 
     it("espera o servidor acordar e envia o login uma vez só", async () => {
         vi.useFakeTimers();
-        // só a primeira conferência do servidor o encontra desligado
         let dormindo = true;
         const busca = vi.fn((url: string, opcoes?: RequestInit) => {
             if (!url.endsWith("/health") || !dormindo) return apiFalsa(url, opcoes);

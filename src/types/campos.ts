@@ -2,8 +2,6 @@
 
 import * as yup from "yup";
 
-// regras de campos usadas em mais de um formulário
-
 export const nomeCompleto = yup
     .string()
     .trim()
@@ -39,7 +37,6 @@ export const telefone = yup
         return true;
     });
 
-// mesmos limites da API: de 8 a 72 caracteres (o bcrypt ignora o que passa de 72 bytes)
 export const senhaNova = yup
     .string()
     .required("Informe a senha.")

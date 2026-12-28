@@ -25,7 +25,6 @@ const Header = () => {
         return () => window.removeEventListener("keydown", aoTeclar);
     }, []);
 
-    // barra recolhida (telas largas): o clique no ícone só abre o menu, como no Ananias
     const abrirAntes = (e: MouseEvent<HTMLElement>) => {
         if (menuAberto || !(e.target as Element).closest("a, button")) return;
         e.preventDefault();
@@ -42,7 +41,6 @@ const Header = () => {
 
     return (
         <header>
-            {/* celular: botão flutuante que abre o menu */}
             {!menuAberto && (
                 <button type="button" className={styles.flutuante} aria-label="Abrir menu" onClick={() => setMenuAberto(true)}>
                     <Icone nome="menu" />

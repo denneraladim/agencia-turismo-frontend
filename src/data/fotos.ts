@@ -15,7 +15,6 @@ import fotoParque from "../Components/img/parque municipal bh.png";
 import fotoNoronha from "../Components/img/fernando noronha.png";
 import fotoCaboFrio from "../Components/img/cabo frio.png";
 
-// Cada destino precisa de uma foto aqui
 const fotos: Record<string, string> = {
     "Parque Ibirapuera": fotoIbirapuera,
     "Cataratas do Iguaçu": fotoIguacu,

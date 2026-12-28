@@ -12,7 +12,6 @@ const DetalhesDestino = () => {
     const { destinos, erro, acordando } = useDestinos();
     const destino = destinos?.find(({ local }) => slugDestino(local) === slug);
 
-    // a página abre no topo, mesmo que o card clicado esteja no fim da lista
     useEffect(() => {
         document.documentElement.scrollTop = 0;
     }, [slug]);

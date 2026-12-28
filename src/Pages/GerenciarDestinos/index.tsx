@@ -9,10 +9,8 @@ const porNome = (a: DestinoApi, b: DestinoApi) => a.nome.localeCompare(b.nome, "
 
 const GerenciarDestinos = () => {
     const [destinos, setDestinos] = useState<DestinoApi[]>([]);
-    // no site publicado a API não aceita alterações: o formulário vira simulação
     const [editavel, setEditavel] = useState<boolean | null>(null);
     const [erroLista, setErroLista] = useState("");
-    // "novo" = formulário vazio; null = formulário fechado
     const [editando, setEditando] = useState<DestinoApi | "novo" | null>(null);
     const [excluindo, setExcluindo] = useState<DestinoApi | null>(null);
     const [aviso, setAviso] = useState<{ titulo: string; mensagem: string } | null>(null);

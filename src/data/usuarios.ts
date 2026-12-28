@@ -7,11 +7,9 @@ export interface Usuario {
     nome: string;
     email: string;
     funcao: Funcao;
-    // a API não deixa editar nem excluir
     protegido?: boolean;
 }
 
-// como o usuário chega da API
 export interface UsuarioApi {
     id: number;
     nome: string;

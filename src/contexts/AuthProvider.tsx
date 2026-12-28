@@ -5,14 +5,12 @@ import { api, SESSAO_EXPIRADA } from "../services/api";
 
 const AuthProvider = ({ children }: { children: ReactNode }) => {
     const [usuario, setUsuario] = useState<Usuario | null>(null);
-    // o token fica em um cookie httpOnly: o site não o lê, só pergunta à API quem entrou
     const [carregando, setCarregando] = useState(true);
 
     const esquecer = useCallback(() => setUsuario(null), []);
 
     const sair = useCallback(() => {
         esquecer();
-        // só a API consegue apagar o cookie
         api("/logout", "POST").catch(() => {});
     }, [esquecer]);
 
@@ -21,7 +19,6 @@ const AuthProvider = ({ children }: { children: ReactNode }) => {
         return () => window.removeEventListener(SESSAO_EXPIRADA, esquecer);
     }, [esquecer]);
 
-    // ao recarregar a página, busca de novo quem está logado
     useEffect(() => {
         api<UsuarioApi>("/usuarios/me")
             .then((dados) => setUsuario(paraUsuario(dados)))

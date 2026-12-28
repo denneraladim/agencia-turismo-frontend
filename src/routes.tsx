@@ -40,8 +40,6 @@ const AppRoutes = () => {
                     <Route path="/reserva" element={<Reserva />} />
                     <Route path="/contatos" element={<Contatos />} />
 
-                    {/* privadas */}
-
                     <Route
                         path="/pedidos"
                         element={

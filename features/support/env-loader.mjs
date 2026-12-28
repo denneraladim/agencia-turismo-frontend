@@ -1,7 +1,3 @@
-// Faz nos testes o que o Vite faz no site:
-// 1) arquivos .scss: cada classe CSS vira o próprio nome;
-// 2) imagens importadas viram o caminho do arquivo;
-// 3) `import.meta.env` vira `globalThis.__VITE_ENV__`.
 export async function load(url, context, nextLoad) {
   if (url.endsWith('.scss')) {
     return {

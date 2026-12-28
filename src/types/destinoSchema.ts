@@ -1,13 +1,11 @@
 import * as yup from "yup";
 
-// mesmos limites da API
 const obrigatorio = (mensagem: string, max: number) =>
     yup.string().trim().required(mensagem).max(max, `Use no máximo ${max} caracteres.`);
 
 const inteiro = (mensagem: string, min: number, max: number) =>
     yup.number().typeError(mensagem).required(mensagem).integer("Use um número inteiro.").min(min, mensagem).max(max, mensagem);
 
-// no formulário, cada linha é um passeio
 export const separarPasseios = (texto: string) => texto.split("\n").map((p) => p.trim()).filter(Boolean);
 
 export const schemaDestino = yup.object({

@@ -8,9 +8,7 @@ import { api, mensagemDe } from "../../services/api";
 import ErroCampo from "../../Components/ErroCampo";
 
 type FormularioDestinoProps = {
-    // null = destino novo
     destino: DestinoApi | null;
-    // site publicado: valida o formulário, mas não envia nada
     simulacao: boolean;
     onSimulado: () => void;
     onSalvo: (salvo: DestinoApi) => void;

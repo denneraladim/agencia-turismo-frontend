@@ -4,7 +4,6 @@ import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
 import { simularApi } from '../../data/destinos.fixture';
 import DetalhesDestino from './index';
 
-// espera a API responder
 const abrir = async (caminho: string) => {
   render(
     <MemoryRouter initialEntries={[caminho]}>

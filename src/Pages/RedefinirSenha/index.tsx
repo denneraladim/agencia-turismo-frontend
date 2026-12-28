@@ -10,7 +10,6 @@ import { api, mensagemDe } from "../../services/api";
 import { useAuth } from "../../contexts/auth";
 
 const RedefinirSenha = () => {
-    // o código vem depois do "#", que o navegador não envia ao servidor do site
     const codigo = useLocation().hash.slice(1);
     const { sair } = useAuth();
     const { register, handleSubmit, formState: { errors, isSubmitting } } = useForm<RedefinirSenhaFormData>({
@@ -24,7 +23,7 @@ const RedefinirSenha = () => {
         setErro("");
         try {
             await api("/senha/redefinir", "POST", { codigo, novaSenha: senha });
-            sair(); // a sessão aberta com a senha antiga deixa de valer
+            sair();
             setPronto(true);
         } catch (falha) {
             setErro(mensagemDe(falha));

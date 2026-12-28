@@ -53,7 +53,6 @@
   }
 }
 
-// celular: cada usuário vira um cartão
 .card table {
   width: 100%;
   border-collapse: collapse;
@@ -139,7 +138,6 @@
     resize: vertical;
   }
 
-  // caixa de marcar ao lado do texto
   .marcar {
     flex-direction: row;
     align-items: center;
@@ -213,12 +211,10 @@
   }
 }
 
-// campo com erro de validação
 .inputError.inputError {
   border-color: #842029;
 }
 
-// valores e botões que não podem se partir na tabela
 .card td.semQuebra {
   overflow-wrap: normal;
 
@@ -227,7 +223,6 @@
   }
 }
 
-// texto que só quebra nos espaços, sem cortar palavras ao meio
 .card td.palavraInteira {
   overflow-wrap: break-word;
 }
