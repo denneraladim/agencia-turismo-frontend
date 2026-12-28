@@ -20,6 +20,7 @@ Cada item leva à documentação oficial.
 - [Vite 7](https://vite.dev/)
 - [React Router DOM 7](https://reactrouter.com/)
 - [React Hook Form](https://react-hook-form.com/) com [Yup](https://github.com/jquense/yup) (formulários e validação)
+- [React Joyride](https://react-joyride.com/) (tour guiado)
 - [Sass](https://sass-lang.com/documentation/) (CSS Modules)
 - [Vitest](https://vitest.dev/) e [React Testing Library](https://testing-library.com/docs/)
 - [Cucumber](https://cucumber.io/docs/) (cenários de teste em português)
@@ -44,6 +45,7 @@ Cada item leva à documentação oficial.
 - Todos os campos de senha têm o botão de mostrar e ocultar
 - **Validação dos formulários**: a mensagem aparece embaixo de cada campo. O telefone do orçamento tem máscara e exige DDD; no cadastro e em Usuários, o nome precisa ter sobrenome
 - **Rotas protegidas**: Usuários, Pedidos e Gerenciar destinos são só para o perfil Admin, Alterar senha exige login; quem não tem permissão vê a tela "Acesso Negado"
+- **Tour guiado**: botão que mostra o passo a passo no Login, Cadastro, Destinos, Orçamento, Pedidos, Gerenciar destinos e Usuários, e também dentro dos formulários de destino e de usuário. Só começa quando a pessoa clica
 - **Página 404** para endereços inexistentes
 - Menu lateral com ícones: no computador fica recolhido e se expande pelo botão ☰ ou ao clicar em um ícone (o primeiro clique abre o menu, o seguinte vai para a página); no celular abre pelo botão flutuante. Mostra "Entrar" ou "Sair" conforme o login, "Pedidos", "Gerenciar destinos" e "Usuários" apenas para o Admin
 - Ano do rodapé atualizado automaticamente
@@ -91,7 +93,7 @@ Regras aplicadas na página de detalhes (valores de exemplo):
 
 ## Acesso de demonstração
 
-O acesso "Entrar como Admin (demonstração)" é proposital: permite avaliar a área administrativa (usuários e pedidos) sem pedir senha. A conta é o único Admin inicial, não tem senha no código do site, é protegida contra alteração e, no site publicado, vê os e-mails dos outros usuários escondidos e não edita nem exclui as contas criadas por visitantes em "Criar conta". Os detalhes e limites estão no [README da API](https://github.com/denneraladim/agencia-turismo-api#acesso-de-demonstra%C3%A7%C3%A3o-proposital). Em um sistema real esse acesso não existiria.
+O acesso "Entrar como Admin (demonstração)" é proposital: permite avaliar a área administrativa (usuários, pedidos e destinos) sem pedir senha. A conta é o único Admin inicial, não tem senha no código do site, é protegida contra alteração e, no site publicado, vê os e-mails dos outros usuários escondidos e não edita nem exclui as contas criadas por visitantes em "Criar conta". Os detalhes e limites estão no [README da API](https://github.com/denneraladim/agencia-turismo-api#acesso-de-demonstra%C3%A7%C3%A3o-proposital). Em um sistema real esse acesso não existiria.
 
 ## Como executar
 
@@ -131,7 +133,7 @@ O login fica em um cookie `httpOnly` criado pela API: o JavaScript do site não 
 
 ```text
 src/
-├── Components/   componentes reutilizáveis (Header, Footer, Container, Banner, CartaoAcesso, CardPacote, FeedbackModal, CampoSenha, ErroCampo)
+├── Components/   componentes reutilizáveis (Header, Footer, Container, Banner, CartaoAcesso, CardPacote, FeedbackModal, CampoSenha, ErroCampo, TourGuiado)
 │   └── img/      logo e fotos dos destinos
 ├── Pages/        uma pasta por página, mais o PageBase (layout comum)
 │   └── img/      ilustrações das páginas Home e Sobre
@@ -140,6 +142,7 @@ src/
 ├── utils/        máscara de telefone
 ├── data/         formato dos destinos e busca na API (useDestinos), fotos, usuários, pedidos e dados da agência
 ├── contexts/     sessão do usuário logado
+├── tours/        textos dos passos de cada tour guiado
 ├── services/     comunicação com a API
 ├── styles/       estilos globais, cores, breakpoints e mixins Sass
 ├── App.tsx       componente raiz
