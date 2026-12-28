@@ -10,10 +10,15 @@ const SEM_CONEXAO = "Não foi possível conectar à API. Confira se ela está li
 // a API não respondeu: vale a pena tentar de novo
 export class ErroConexao extends Error {}
 
+// O Render leva cerca de um minuto para ligar e segura o pedido enquanto isso:
+// o limite fica acima desse tempo, só para a tela não esperar para sempre.
+export const TEMPO_LIMITE = 90_000;
+const DEMOROU = "O servidor demorou a responder. Confira se a ação foi concluída antes de tentar de novo.";
+
 // No plano gratuito o Render desliga a API quando ela fica sem uso. Este pedido
 // já começa a religar assim que o site abre.
 export const acordarServidor = () => {
-    fetch(URL_API + "/destinos").catch(() => {});
+    fetch(URL_API + "/destinos", { signal: AbortSignal.timeout(TEMPO_LIMITE) }).catch(() => {});
 };
 
 export const api = async <T>(caminho: string, metodo = "GET", corpo?: unknown): Promise<T> => {
@@ -24,9 +29,11 @@ export const api = async <T>(caminho: string, metodo = "GET", corpo?: unknown): 
             method: metodo,
             headers: corpo === undefined ? undefined : { "Content-Type": "application/json" },
             body: corpo === undefined ? undefined : JSON.stringify(corpo),
+            signal: AbortSignal.timeout(TEMPO_LIMITE),
         });
-    } catch {
-        throw new ErroConexao(SEM_CONEXAO);
+    } catch (falha) {
+        const demorou = (falha as Error | undefined)?.name === "TimeoutError";
+        throw new ErroConexao(demorou ? DEMOROU : SEM_CONEXAO);
     }
 
     // respostas de quando o servidor ainda está ligando
