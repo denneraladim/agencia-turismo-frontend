@@ -65,24 +65,27 @@ const Login = () => {
                 <button type="submit" className={styles.principal} disabled={isSubmitting || entrandoDemo}>Entrar</button>
             </form>
 
-            <button type="button" className={styles.secundario} disabled={isSubmitting || entrandoDemo} onClick={async () => {
+            <button type="button" className={styles.opcao}
+                aria-labelledby="demo-titulo" aria-describedby="demo-detalhe" disabled={isSubmitting || entrandoDemo} onClick={async () => {
                 setEntrandoDemo(true);
                 await acessar(entrarDemo);
                 setEntrandoDemo(false);
             }}>
-                Entrar como Admin (demonstração)
+                <span id="demo-titulo">Entrar como Admin (demonstração)</span>
+                <small id="demo-detalhe">Conheça o sistema completo</small>
             </button>
 
-            <div className={styles.links}>
-                <Link to="/cadastro">Cadastrar</Link>
-                {/* sem envio de e-mail, a recuperação só funciona em desenvolvimento */}
-                {import.meta.env.DEV && (
-                    <>
-                        <span aria-hidden="true">|</span>
-                        <Link to="/recuperar-senha">Esqueceu a senha?</Link>
-                    </>
-                )}
-            </div>
+            <Link to="/cadastro" className={styles.opcao} aria-labelledby="conta-titulo" aria-describedby="conta-detalhe">
+                <span id="conta-titulo">Criar conta</span>
+                <small id="conta-detalhe">Acesso de Atendente</small>
+            </Link>
+
+            {/* sem envio de e-mail, a recuperação só funciona em desenvolvimento */}
+            {import.meta.env.DEV && (
+                <div className={styles.links}>
+                    <Link to="/recuperar-senha">Esqueceu a senha?</Link>
+                </div>
+            )}
         </CartaoAcesso>
     );
 };
