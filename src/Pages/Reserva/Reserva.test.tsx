@@ -1,4 +1,4 @@
-import { render, screen, fireEvent } from '@testing-library/react';
+import { render, screen, fireEvent, waitFor } from '@testing-library/react';
 import { describe, it, expect, afterEach, vi } from 'vitest';
 import { MemoryRouter } from 'react-router-dom';
 import Reserva from './index';
@@ -18,7 +18,8 @@ describe('Reserva', () => {
 
     expect(screen.getAllByRole('textbox')).toHaveLength(2);
     await screen.findByRole('option', { name: 'Gramado' });
-    expect(screen.getByLabelText('Destino')).toHaveValue('Gramado');
+    // a opção aparece antes de ser marcada, então espera a marcação
+    await waitFor(() => expect(screen.getByLabelText('Destino')).toHaveValue('Gramado'));
 
     fireEvent.change(screen.getByLabelText('Nome'), { target: { value: 'Cliente Teste' } });
     fireEvent.change(screen.getByLabelText('Telefone'), { target: { value: '(31) 90000-0000' } });
