@@ -8,23 +8,30 @@ export class ErroConexao extends Error {}
 export const TEMPO_LIMITE = 90_000;
 const DEMOROU = "O servidor demorou a responder. Confira se a ação foi concluída antes de tentar de novo.";
 
+// AbortSignal.timeout não existe antes do Safari 16 (iPhones com iOS 15).
+const sinalComLimite = () => {
+    const controle = new AbortController();
+    setTimeout(() => controle.abort(), TEMPO_LIMITE);
+    return controle.signal;
+};
+
 export const acordarServidor = () => {
-    fetch(URL_API + "/destinos", { signal: AbortSignal.timeout(TEMPO_LIMITE) }).catch(() => {});
+    fetch(URL_API + "/destinos", { signal: sinalComLimite() }).catch(() => {});
 };
 
 export const api = async <T>(caminho: string, metodo = "GET", corpo?: unknown): Promise<T> => {
     let resposta: Response;
+    const sinal = sinalComLimite();
 
     try {
         resposta = await fetch(URL_API + caminho, {
             method: metodo,
             headers: corpo === undefined ? undefined : { "Content-Type": "application/json" },
             body: corpo === undefined ? undefined : JSON.stringify(corpo),
-            signal: AbortSignal.timeout(TEMPO_LIMITE),
+            signal: sinal,
         });
-    } catch (falha) {
-        const demorou = (falha as Error | undefined)?.name === "TimeoutError";
-        throw new ErroConexao(demorou ? DEMOROU : SEM_CONEXAO);
+    } catch {
+        throw new ErroConexao(sinal.aborted ? DEMOROU : SEM_CONEXAO);
     }
 
     if ([502, 503, 504].includes(resposta.status)) throw new ErroConexao(SEM_CONEXAO);
