@@ -163,7 +163,7 @@ O card, a página de detalhes e a opção no formulário de orçamento são cria
 
 ## Testes unitários
 
-Feitos com [Vitest](https://vitest.dev/) e [React Testing Library](https://testing-library.com/docs/): são 36 testes em 13 arquivos `.test.tsx` e `.test.ts`, cada um na pasta do que testa. Eles simulam a API, então não precisam dela ligada.
+Feitos com [Vitest](https://vitest.dev/) e [React Testing Library](https://testing-library.com/docs/): são 37 testes em 13 arquivos `.test.tsx` e `.test.ts`, cada um na pasta do que testa. Eles simulam a API, então não precisam dela ligada.
 
 ```bash
 npx vitest run
